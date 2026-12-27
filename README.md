@@ -83,10 +83,10 @@ The most interactive part of the site - a Mapbox GL map of Israeli checkpoints c
 - **Data persistence** - all checkpoint/film/submission edits are saved to the browser's `localStorage`. Built-in seed data is merged with (not overwritten by) anything saved locally, so shipped content updates are never hidden by stale storage.
 
 ### Visual Analysis (`analysis.html`)
-Film-by-film formal and spatial readings, each with an image/video carousel and a "Details" modal-style writeup of how the film treats checkpoint space.
+Film-by-film entries with image/video carousels. "Details" offers an introduction; the full film page develops the available reading.
 
 ### Film pages (`present.html` and `film.html`)
-Each film in Visual Analysis has a shareable film page, also linked from its map entry. The Present has its own page; the other pages use the film ID in the URL (for example, `film.html?film=film_3`). Existing readings appear where available, and unfinished analyses are identified as coming soon. The map also links to pages for Farha and Children of Shatila.
+Each film in Visual Analysis has a shareable film page, also linked from its map entry. The Present has its own page; the other pages use the film ID in the URL (for example, `film.html?film=film_3`). Four completed readings include an interpretation connecting cinematic form and the body as an archive; unfinished analyses are identified as coming soon. The map also links to pages for Farha and Children of Shatila.
 
 ### Project Presentation (`presentation.html`)
 A ten-slide presentation with speaker notes, fullscreen controls, keyboard navigation, and live embeds of the map and archive pages. Select **Presenter view (P)** to open synchronized speaker notes, slide navigation, and a presentation timer in a separate window; allow pop-ups for the site if prompted.

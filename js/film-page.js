@@ -24,6 +24,8 @@
       'coverage-label': 'Checkpoint coverage',
       'coverage-value': film.coverage || '',
       'reading-heading': 'Film analysis',
+      'embodied-heading': 'The body as an archive',
+      'embodied-reading': film.embodied || '',
       'checkpoints-heading': 'Checkpoints in the archive',
       'excerpt-heading': 'Film excerpt',
       'excerpt-note': 'This short excerpt is included for visual analysis and research, not as a full-length film.',
@@ -40,6 +42,8 @@
       'coverage-label': 'تغطية الحواجز',
       'coverage-value': film.coverageAr || '',
       'reading-heading': 'التحليل البصري',
+      'embodied-heading': 'الجسد كأرشيف',
+      'embodied-reading': film.embodiedAr || '',
       'checkpoints-heading': 'الحواجز في الأرشيف',
       'excerpt-heading': 'مقطع من الفيلم',
       'excerpt-note': 'هذا المقطع القصير للتحليل البصري والبحث، وليس الفيلم الكامل.',
@@ -62,6 +66,7 @@
   }
 
   const reading = document.getElementById('film-reading');
+  document.getElementById('film-embodied').hidden = !film.embodied;
   if (film.note) {
     const note = document.createElement('p');
     note.lang = 'en';
