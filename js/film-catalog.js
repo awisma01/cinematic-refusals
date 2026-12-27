@@ -37,18 +37,25 @@ window.FILM_CATALOG = {
     url: 'film.html?film=film_6',
     title: '3000 Nights', titleAr: '٣٠٠٠ ليلة', director: 'Mai Masri', year: 2015,
     image: 'assets/images/3000_Nights.jpg', video: 'assets/videos/3000nightsclip.mp4',
-    coverage: 'Prison, checkpoints', coverageAr: 'السجن والحواجز',
-    embodied: "I understand Layal's body as an archive not because it offers a complete or transparent record of imprisonment, but because the film attends to experiences a prison record cannot fully hold. Her breathing, restrained hands, pregnancy, and repeated requests to hold her baby connect confinement to care and maternal life. Masri's close framing and use of sound keep those experiences in the foreground. In this reading, the body holds both the pressure of confinement and Layal's persistence within it.",
-    embodiedAr: 'أفهم جسد ليلى كأرشيف، لا لأنه يقدم سجلاً كاملاً أو شفافاً للسجن، بل لأن الفيلم يصغي إلى تجارب لا يستطيع سجل السجن احتواءها بالكامل. يربط تنفسها ويداها المكبلتان وحملها وطلبها المتكرر أن تحمل طفلها بين الحبس والرعاية والأمومة. يُبقي تأطير مصري القريب واستخدامها للصوت هذه التجارب في المقدمة. في هذه القراءة، يحمل الجسد ضغط الحبس وإصرار ليلى داخله معاً.',
+    coverage: 'Primarily a prison', coverageAr: 'السجن بصورة أساسية',
+    coverageLabel: 'Setting', coverageLabelAr: 'المكان',
+    embodied: "I understand Layal's body as an archive not because it offers a complete record of imprisonment, but because the film asks me to pay attention to experiences an institutional record may not hold. Her pregnancy, restraint, and desire to care for her child bring the violence of confinement into the intimate space of motherhood. I read her insistence on care as a form of sumud: not a release from confinement, but a way of sustaining a relationship within it. This is my interpretation of a fictional scene, not a substitute for the testimony that informed the film.",
+    embodiedAr: 'أفهم جسد ليلى كأرشيف، لا لأنه يقدم سجلاً كاملاً للسجن، بل لأن الفيلم يدعوني إلى الانتباه لتجارب قد لا يحتويها السجل المؤسسي. يحمل حملها وتقييدها ورغبتها في رعاية طفلها عنف الحبس إلى المساحة الحميمة للأمومة. أقرأ إصرارها على الرعاية بوصفه شكلاً من الصمود: ليس خروجاً من السجن، بل طريقة للحفاظ على علاقة داخله. هذه قراءتي لمشهد متخيّل، وليست بديلاً عن الشهادات التي استند إليها الفيلم.',
     reading: [
-      "Set within an Israeli prison, 3000 Nights considers how imprisonment shapes the lives of Palestinian women. Layal's pregnancy, body, and desire to care for her child become sites through which confinement and psychological pressure operate.",
-      "In the birth scene, Masri stays close to Layal's bodily experience: her breathing, the sound of chains, and her restrained hands. The absence of music and wide shots keeps our attention on her experience rather than presenting it from a distance.",
-      "Layal continues to ask to hold her baby. I understand this persistence as a form of sumud, expressed through her body and her relationship with her child."
+      "3000 Nights is a fictional film about Layal, a Palestinian teacher imprisoned while pregnant. Mai Masri has said that she drew on the story of a woman who gave birth in prison and on interviews with other women who gave birth in detention. The film transforms experiences shared with the filmmaker into a dramatized story; Layal's scene should not be treated as a direct recording of one person's testimony.",
+      "In the birth scene, I attend to Layal's breathing, her restrained body, and the sound of chains. Framing and sound bring the encounter close to her bodily experience, asking what becomes visible when we do not look at confinement only from the perspective of the institution.",
+      "Joy James's writing on the captive maternal helps me think about care under conditions of captivity. James develops this framework through the distinct histories of Black women and captivity in the United States; I bring it into conversation with Layal's story without treating those histories as interchangeable."
     ],
     readingAr: [
-      'مُضمَّن كاملاً داخل سجن إسرائيلي، يُظهِر الفيلم كيف يقع السجن بشكل مختلف على المرأة الفلسطينية. حبسها يستهدف حملها وجسدها ورغباتها الأمومية كأدوات ضغط نفسي.',
-      'ترفض مصري اللقطات الواسعة في مشهد الولادة، تحبس الكاميرا داخل تجربة ليلى الجسدية: تنفسها، أصوات الأغلال، لقطات مقربة ليدين مكبّلتين. غياب الموسيقى رفض شكلي متعمّد لتجميل اللحظة.',
-      'تواصل ليلى طلب أن تحمل طفلها. أفهم هذا الإصرار بوصفه شكلاً من أشكال الصمود، يتجسد عبر جسدها وعلاقتها بطفلها.'
+      '«٣٠٠٠ ليلة» فيلم روائي عن ليلى، معلمة فلسطينية تُسجن وهي حامل. تقول مي مصري إنها استلهمت الفيلم من قصة امرأة أنجبت في السجن ومن مقابلات مع نساء أخريات أنجبن في الاحتجاز. يحوّل الفيلم تجارب روتها النساء للمخرجة إلى قصة درامية؛ ولا ينبغي اعتبار مشهد ليلى تسجيلاً مباشراً لشهادة شخص واحد.',
+      'في مشهد الولادة، أنتبه إلى تنفس ليلى وجسدها المقيّد وصوت الأغلال. يقرّبنا التأطير والصوت من تجربتها الجسدية، ويدعواننا إلى السؤال عمّا يظهر حين لا ننظر إلى الحبس من منظور المؤسسة وحدها.',
+      'تساعدني كتابة جوي جيمس عن الأمومة الأسيرة على التفكير في الرعاية في ظروف الأسر. تطوّر جيمس هذا الإطار انطلاقاً من تاريخ النساء السود والأسر في الولايات المتحدة؛ أضعه في حوار مع قصة ليلى دون اعتبار هذه التواريخ متطابقة.'
+    ],
+    sourcesNote: "Masri's interview informs the film's background; James provides a theoretical framework. The close reading is my interpretation, not a historical record of a particular birth.",
+    sourcesNoteAr: 'توضح مقابلة مصري خلفية الفيلم، وتقدّم جيمس إطاراً نظرياً. أما القراءة التفصيلية فهي تفسيري للفيلم، وليست سجلاً تاريخياً لولادة بعينها.',
+    sources: [
+      { title: 'Mai Masri interview, Women and Hollywood, 10 September 2015', url: 'https://womenandhollywood.com/tiff-2015-women-directors-meet-mai-masri-3000-nights-7c657f6f47a7/' },
+      { title: 'Joy James, “The Womb of Western Theory,” Carceral Notebooks 12 (2016): 253–96' }
     ]
   },
   film_7: {

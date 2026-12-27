@@ -866,6 +866,8 @@
           <p data-t="dig-p1">Not all surveillance is visible on screen. Israeli control over Palestinian movement also operates through <span class="kw">databases</span>, <span class="kw">permit systems</span>, <span class="kw">biometric capture</span>, and <span class="kw">population registries</span>. These systems can determine where someone is allowed to go before they ever reach a checkpoint.</p>
           <p data-t="dig-p2">Scholars including Helga Tawil-Souri and Virginia Tilley have analyzed this infrastructure, including color-coded IDs, the Oslo-era permit regime, and the population registry that determines who may claim residency in Jerusalem. We can understand these systems through <em><span class="gloss-term" tabindex="0">anticipatory surveillance<span class="gloss-tooltip"><span class="gloss-tooltip-term">anticipatory surveillance</span><span class="gloss-tooltip-def">Control enacted before physical encounter - through databases, permits, and classification systems that determine movement before a body reaches a checkpoint.</span><a class="gloss-tooltip-link" href="glossary.html#term-anticipatory-surveillance">Full definition &rarr;</a></span></span></em>: control that begins before the physical encounter, as when a permit is denied before a person reaches the checkpoint.</p>
           <p data-t="dig-p3">This raises a question for cinema: how do filmmakers represent a system that is often invisible? Palestinian filmmakers can approach it indirectly, through an unanswered call, a document read aloud, or a waiting room whose cause remains offscreen. The database itself may be absent from the image, but its effects remain present.</p>
+          <p data-t="dig-preservation">Digital documentation can create another way for stories to circulate, but being online does not guarantee their preservation. Access depends on electricity, connectivity, platforms, and decisions about what can be seen. Copies can also expose people or circulate without their consent; keeping a record requires care as well as access.</p>
+          <p data-t="dig-source">In its 2023 report, Human Rights Watch documented more than 1,000 cases of removal or other suppression of peaceful content supporting Palestine on Instagram and Facebook during October and November 2023. This finding describes the cases reviewed in that period, not every platform or post. <a href="https://www.hrw.org/report/2023/12/21/metas-broken-promises/systemic-censorship-palestine-content-instagram-and">Read the report</a>.</p>
           <div class="category-grid">
             <div class="category-tag"><strong data-t="cat-permits">Permit systems</strong><span data-t="cat-permits-def">pre-emptive restriction of movement</span></div>
             <div class="category-tag"><strong data-t="cat-bio">Biometrics</strong><span data-t="cat-bio-def">fingerprint, iris, face capture</span></div>
@@ -1306,6 +1308,16 @@
   <button id="scrollTopBtn" aria-label="Scroll to top" style="display:none;position:fixed;bottom:32px;right:32px;z-index:99;background:#288366;color:#fff;border:none;border-radius:50%;width:48px;height:48px;font-size:1.5rem;cursor:pointer;">↑</button>
 
   <script>
+    window.PAGE_T = {
+      en: {
+        'dig-preservation': 'Digital documentation can create another way for stories to circulate, but being online does not guarantee their preservation. Access depends on electricity, connectivity, platforms, and decisions about what can be seen. Copies can also expose people or circulate without their consent; keeping a record requires care as well as access.',
+        'dig-source': 'In its 2023 report, Human Rights Watch documented more than 1,000 cases of removal or other suppression of peaceful content supporting Palestine on Instagram and Facebook during October and November 2023. This finding describes the cases reviewed in that period, not every platform or post. <a href="https://www.hrw.org/report/2023/12/21/metas-broken-promises/systemic-censorship-palestine-content-instagram-and">Read the report</a>.'
+      },
+      ar: {
+        'dig-preservation': 'قد يخلق التوثيق الرقمي طريقة أخرى لتداول القصص، لكن وجودها على الإنترنت لا يضمن حفظها. يعتمد الوصول على الكهرباء والاتصال والمنصات والقرارات التي تحدد ما يمكن رؤيته. وقد تكشف النسخ أشخاصاً أو تتداول دون موافقتهم؛ فحفظ السجل يحتاج إلى العناية بقدر ما يحتاج إلى الوصول.',
+        'dig-source': 'وثّقت هيومن رايتس ووتش في تقريرها لعام ٢٠٢٣ أكثر من ألف حالة إزالة أو تقييد لمحتوى سلمي داعم لفلسطين على إنستغرام وفيسبوك خلال تشرين الأول وتشرين الثاني ٢٠٢٣. تتعلق هذه النتيجة بالحالات التي راجعها التقرير في تلك الفترة، لا بكل منصة أو منشور. <a href="https://www.hrw.org/report/2023/12/21/metas-broken-promises/systemic-censorship-palestine-content-instagram-and">اقرأ التقرير</a>.'
+      }
+    };
     function applyLang(lang) {
       const notice = document.getElementById('translationNotice');
       const englishButton = document.getElementById('btnEN');

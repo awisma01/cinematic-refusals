@@ -21,12 +21,14 @@
       'details-heading': 'Film details',
       'director-label': 'Director',
       'year-label': 'Year',
-      'coverage-label': 'Checkpoint coverage',
+      'coverage-label': film.coverageLabel || 'Checkpoint coverage',
       'coverage-value': film.coverage || '',
       'reading-heading': 'Film analysis',
       'embodied-heading': 'The body as an archive',
       'embodied-reading': film.embodied || '',
       'checkpoints-heading': 'Checkpoints in the archive',
+      'sources-heading': 'Sources and limits',
+      'sources-note': film.sourcesNote || '',
       'excerpt-heading': 'Film excerpt',
       'excerpt-note': 'This short excerpt is included for visual analysis and research, not as a full-length film.',
       'analysis-link': 'Back to Visual Analysis',
@@ -39,12 +41,14 @@
       'details-heading': 'تفاصيل الفيلم',
       'director-label': 'المخرجة',
       'year-label': 'السنة',
-      'coverage-label': 'تغطية الحواجز',
+      'coverage-label': film.coverageLabelAr || 'تغطية الحواجز',
       'coverage-value': film.coverageAr || '',
       'reading-heading': 'التحليل البصري',
       'embodied-heading': 'الجسد كأرشيف',
       'embodied-reading': film.embodiedAr || '',
       'checkpoints-heading': 'الحواجز في الأرشيف',
+      'sources-heading': 'المصادر وحدودها',
+      'sources-note': film.sourcesNoteAr || '',
       'excerpt-heading': 'مقطع من الفيلم',
       'excerpt-note': 'هذا المقطع القصير للتحليل البصري والبحث، وليس الفيلم الكامل.',
       'analysis-link': 'العودة إلى التحليل البصري',
@@ -93,6 +97,20 @@
       list.appendChild(item);
     });
     document.getElementById('film-checkpoints').hidden = false;
+  }
+  if (film.sources && film.sources.length) {
+    const list = document.getElementById('film-sources-list');
+    film.sources.forEach(source => {
+      const item = document.createElement('li');
+      const citation = document.createElement(source.url ? 'a' : 'span');
+      if (source.url) citation.href = source.url;
+      citation.lang = 'en';
+      citation.dir = 'ltr';
+      citation.textContent = source.title;
+      item.appendChild(citation);
+      list.appendChild(item);
+    });
+    document.getElementById('film-sources').hidden = false;
   }
   if (film.video) {
     const video = document.getElementById('film-video');

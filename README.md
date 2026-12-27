@@ -12,7 +12,7 @@ Central to the project is the concept of **sumud** (Palestinian steadfastness an
 
 - **Counter-cartography and the production of space** - Henri Lefebvre, Michel de Certeau, Eyal Weizman's "politics of verticality" (*Hollow Land*)
 - **Surveillance, race, and the gendered gaze** - Simone Browne's *Dark Matters*, Julie Peteet's *Space and Mobility in Palestine* ("carceral time")
-- **Sumud as analytical framework** - Lena Meari, Jane Busse ("sumud as spatial quotidian practice"), Saleem Haddad
+- **Sumud as analytical framework** - Lena Meari, Jan Busse ("sumud as spatial quotidian practice"), Saleem Haddad
 - **Feminist witnessing** - Maria Lugones, Yomaira Figueroa-Vásquez, Nadera Shalhoub-Kevorkian ("infiltrated intimacies")
 
 ### Guiding research questions
@@ -70,10 +70,12 @@ Site-wide images and videos live in this repository's `assets/` directory, under
 Hero section, rotating quote carousel from filmmakers/scholars, and a community callout inviting visitors to contribute stories, films, or checkpoint experiences via the map page.
 
 ### Map (`map.html`)
-The most interactive part of the site - a Mapbox GL map of Israeli checkpoints cross-referenced with the films that depict them.
+The most interactive part of the site - a Mapbox GL map of checkpoints alongside recorded associations with films. A link does not necessarily mean a checkpoint is depicted or was a filming location.
 
-- **Checkpoint & film archive** - left-side panel with tabbed Checkpoints / Films / (admin-only) Submissions views, each with searchable/filterable lists and a detail pane.
-- **Archive trace** - an expandable reading connecting Checkpoint 300, *The Present*, waiting, and the body as an archive; it is an interpretive path, not a travel route or personal testimony.
+- **Checkpoint & film archive** - left-side panel with Checkpoints, Films, Connections, and (admin-only) Submissions views. The checkpoint and film lists have filters and detail panes.
+- **Connections view** - browse the archive's recorded film–checkpoint links and entries without links, including local additions. These associations are not travel routes or proof of filming locations; the view includes all entries regardless of map filters.
+- **Archive trace** - an expandable reading connecting Checkpoint 300, *The Present*, waiting, and the body as an archive; it is an interpretive path, not a travel route or personal testimony. The filmmaker's 2021 interview is cited for the opening sequence's connection to Checkpoint 300, not as evidence of current checkpoint conditions. The trace can be opened directly at `map.html#checkpoint-300-trace`.
+- **Research notes** - checkpoint details and individual connections have spaces for source and information date; connections also have a relationship type. Missing structured information is labeled rather than inferred. Checkpoint descriptions may already contain citations or dates, and the map is not a live status report.
 - **Filters** - checkpoints by type, staffing, associated film, and year (via a draggable year-range timeline); films by genre, checkpoint, and year.
 - **Map popups** - clicking a checkpoint marker shows a small popup card (title, Arabic name, district/type) with a "View Details" button that opens the full detail panel.
 - **Search bar** - live search across both checkpoints and films.
@@ -83,21 +85,23 @@ The most interactive part of the site - a Mapbox GL map of Israeli checkpoints c
 - **Admin mode** - a lock icon unlocks the ability to add/edit/delete checkpoints and films directly and to approve/reject community submissions. Protected by a password prompt (hashed client-side); intended as a lightweight editorial gate, not a security boundary.
 - **Data persistence** - all checkpoint/film/submission edits are saved to the browser's `localStorage`. Built-in seed data is merged with (not overwritten by) anything saved locally, so shipped content updates are never hidden by stale storage.
 
+To add research notes to built-in records, edit the arrays in `map.html`. On a checkpoint, add `research: { source: "citation or reference", date: "date the information describes" }`. On a film, add `connectionResearch: { cp_3: { type: "relationship description", source: "citation or reference", date: "date the information describes" } }`, using the actual linked checkpoint ID. All fields are optional text; leave them absent until supported by research. These fields are displayed by the map but are not editable in the browser's admin forms. Browser-local changes are not published to the site.
+
 ### Visual Analysis (`analysis.html`)
 Film-by-film entries with image/video carousels. "Details" offers an introduction; the full film page develops the available reading.
 
 ### Film pages (`present.html` and `film.html`)
-Each film in Visual Analysis has a shareable film page, also linked from its map entry. The Present has its own page; the other pages use the film ID in the URL (for example, `film.html?film=film_3`). Four completed readings include an interpretation connecting cinematic form and the body as an archive; unfinished analyses are identified as coming soon. The map also links to pages for Farha and Children of Shatila.
+Each film in Visual Analysis has a shareable film page, also linked from its map entry. The Present has its own page; the other pages use the film ID in the URL (for example, `film.html?film=film_3`). Four completed readings include an interpretation connecting cinematic form and the body as an archive; unfinished analyses are identified as coming soon. The 3000 Nights page distinguishes its fictional reading from testimony, links to the filmmaker's interview, and cites a theoretical source. The map also links to pages for Farha and Children of Shatila.
 
 ### Project Presentation (`presentation.html`)
 A ten-slide presentation with speaker notes, fullscreen controls, keyboard navigation, and live embeds of the map and archive pages. Select **Presenter view (P)** to open synchronized speaker notes, slide navigation, and a presentation timer in a separate window; allow pop-ups for the site if prompted.
 Use **Back to site** to return to the homepage.
 
 ### Surveillance Space (`surveillance-space.html`)
-Five typologies of occupation beyond the checkpoint - architectural, digital, temporal, intimate, and cinematic - each paired with film references and glossary-linked terminology.
+Five typologies of occupation beyond the checkpoint - architectural, digital, temporal, intimate, and cinematic - each paired with film references and glossary-linked terminology. The digital section also considers preservation, access, and platform moderation.
 
 ### What's Not Mapped (`not-mapped.html`)
-A reflective piece on the archive's own omissions and gaps, framed as part of its argument rather than a deficiency to hide.
+A reflective piece on omissions, counter-archival practice, and the archive's own gaps, framed as part of its argument rather than a deficiency to hide.
 
 ### Glossary (`glossary.html`)
 Searchable/filterable glossary of key terms (e.g. *anticipatory punishment*, *carceral time*, *politics of verticality*, *sumud*) referenced throughout the site via hover tooltips.
