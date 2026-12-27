@@ -457,6 +457,20 @@
     .cp-detail-eyebrow,.film-detail-eyebrow{color:#195674;}
     .cp-panel-tab.active{color:#195674;border-bottom-color:#195674;}
     .film-list-cp-count,.cp-film-tag{color:#693e6b;}
+    .trace-launch{margin:.75rem .8rem;padding:.7rem .8rem;border:1px solid #195674;border-radius:6px;background:#d8e8ed;color:#195674;font:600 .9rem/1.4 Arial,sans-serif;text-align:start;cursor:pointer;}
+    .trace-launch[hidden]{display:none;}
+    .trace-launch:hover{background:#c9dfe6;}
+    .archive-trace{padding:1.1rem 1.2rem;border-bottom:1px solid var(--panel-rule);background:var(--panel-surface);color:var(--panel-ink);}
+    .archive-trace h3{margin:0 0 .4rem;color:#195674;font:700 1.25rem/1.3 Georgia,serif;}
+    .archive-trace-intro,.archive-trace p{margin:0 0 .7rem;font:400 1rem/1.55 Georgia,serif;}
+    .archive-trace ol{margin:.8rem 0 0;padding-inline-start:1.7rem;}
+    .archive-trace li{padding:0 0 .5rem .15rem;color:#684c2e;font:700 .95rem/1.5 Arial,sans-serif;}
+    .archive-trace li:nth-child(2){color:#1c6045;}
+    .archive-trace li:nth-child(3){color:#913c20;}
+    .archive-trace li:nth-child(4){color:#693e6b;}
+    .archive-trace summary{cursor:pointer;padding:.2rem 0;font:700 1rem/1.4 Arial,sans-serif;}
+    .archive-trace details p{margin:.35rem 0 .55rem;color:var(--panel-ink);}
+    .archive-trace a{color:#195674;text-decoration:underline;text-underline-offset:.15em;}
     .cp-detail-title,.film-detail-title{font:700 1.5rem/1.2 Georgia,serif;color:var(--panel-ink);}
     .cp-detail-arabic,.film-detail-director{font:400 1rem/1.4 Georgia,serif;color:var(--panel-muted);opacity:1;}
     .cp-detail-row,.cp-detail-analysis,.cp-detail-films{font:400 1rem/1.65 Georgia,serif;color:var(--panel-ink);border-color:var(--panel-rule);}
@@ -650,7 +664,7 @@
   <div class="cp-panel-tabs">
     <button class="cp-panel-tab active" data-panel-tab="checkpoints" onclick="switchPanelTab('checkpoints')" data-en="Checkpoints" data-ar="حواجز">Checkpoints</button>
     <button class="cp-panel-tab" data-panel-tab="films" onclick="switchPanelTab('films')" data-en="Films" data-ar="أفلام">Films</button>
-    <button class="cp-panel-tab" id="tabSubmissions" data-panel-tab="submissions" onclick="switchPanelTab('submissions')" style="display:none" data-en="Submissions" data-ar="اقتراحات">Submissions <span id="submissionBadge" style="display:none;background:var(--crimson);color:#fff;font-size:0.5rem;border-radius:10px;padding:0.1rem 0.35rem;margin-left:0.25rem;vertical-align:middle;font-family:'IBM Plex Mono',monospace;"></span></button>
+    <button class="cp-panel-tab" id="tabSubmissions" data-panel-tab="submissions" onclick="switchPanelTab('submissions')" style="display:none"><span data-en="Submissions" data-ar="اقتراحات">Submissions</span> <span id="submissionBadge" style="display:none;background:var(--crimson);color:#fff;font-size:0.5rem;border-radius:10px;padding:0.1rem 0.35rem;margin-left:0.25rem;vertical-align:middle;font-family:'IBM Plex Mono',monospace;"></span></button>
   </div>
 
   <!-- CHECKPOINTS VIEW -->
@@ -698,6 +712,7 @@
     </div>
     <!-- List / Detail -->
     <div class="cp-list-wrap">
+      <button type="button" class="trace-launch" id="traceLaunch" lang="en" dir="ltr" data-en="Follow a trace: Checkpoint 300 and The Present" data-ar="تتبّع الأثر: حاجز ٣٠٠ وفيلم الهدية" onclick="openCheckpointTrace()">Follow a trace: Checkpoint 300 and The Present</button>
       <ul class="cp-list" id="cpList"></ul>
       <div class="cp-empty-state" id="cpEmptyState" style="display:none;" data-en="No checkpoints match your filters." data-ar="ما في حواجز تطابق الفلتر.">No checkpoints match your filters.</div>
     </div>
@@ -1406,6 +1421,7 @@ window.clearCheckpointFilters = function () {
 ══════════════════════════════ */
 function buildList() {
   cpListEl.innerHTML = '';
+  document.getElementById('traceLaunch').hidden = !checkpoints.some(cp => cp.id === 'cp_3');
   checkpoints.forEach(cp => {
     const li = document.createElement('li'); li.className = 'cp-list-item'; li.setAttribute('data-id', cp.id);
     li.setAttribute('data-filter-type', cp.filterType || 'internal'); li.setAttribute('data-filter-staff', cp.filterStaff || 'permanent');
@@ -1560,6 +1576,7 @@ function openCheckpoint(id) {
     : `<div class="cp-panel-carousel" style="display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:rgba(232,245,240,0.35);letter-spacing:0.08em;">No photo yet</div>`;
   detailScroll.innerHTML = photo + `
     <div class="cp-detail-header"><span class="cp-detail-eyebrow">Checkpoint</span><h2 class="cp-detail-title">${cp.title}</h2>${cp.arabic ? `<p class="cp-detail-arabic">${cp.arabic}</p>` : ''}</div>
+    ${cp.id === 'cp_3' ? checkpointTrace() : ''}
     <div class="cp-detail-row"><span class="cp-detail-row-label">Coordinates</span>${lat}, ${lng}</div>
     <div class="cp-detail-row"><span class="cp-detail-row-label">District</span>${cp.district}</div>
     ${cp.staffing ? `<div class="cp-detail-row"><span class="cp-detail-row-label">Staffing</span>${cp.staffing}</div>` : ''}
@@ -1568,8 +1585,60 @@ function openCheckpoint(id) {
     ${linkedFilms.length ? `<div class="cp-detail-films"><span class="cp-detail-row-label">Films</span>${linkedFilms.map(f => `<span class="cp-film-tag" style="cursor:pointer" onclick="openFilmDetail('${f.id}')">${f.title}</span>`).join('')}</div>` : ''}
     ${isAdmin ? `<div class="cp-detail-admin-row"><button class="cp-detail-edit-btn" onclick="editCheckpoint('${cp.id}')">Edit</button><button class="cp-detail-delete-btn" onclick="deleteCheckpoint('${cp.id}')">Delete</button></div>` : ''}
   `;
+  updateTraceLanguage();
   map.flyTo({ center: cp.coords, zoom: 17, essential: true });
 }
+
+function checkpointTrace() {
+  return `
+    <section class="archive-trace" id="checkpoint-trace" aria-labelledby="trace-heading">
+      <h3 id="trace-heading" tabindex="-1" data-en="A trace through the archive" data-ar="أثر عبر الأرشيف">A trace through the archive</h3>
+      <p class="archive-trace-intro" data-en="Follow this reading from a checkpoint to a film and an embodied experience. This is not a travel route or a personal testimony." data-ar="تتبّع هذه القراءة من الحاجز إلى الفيلم والتجربة المعاشة عبر الجسد. هذا ليس مسار سفر ولا شهادة شخصية.">Follow this reading from a checkpoint to a film and an embodied experience. This is not a travel route or a personal testimony.</p>
+      <ol>
+        <li><details open>
+          <summary><span data-en="The checkpoint" data-ar="الحاجز">The checkpoint</span></summary>
+          <p data-en="You are viewing Rachel Crossing, also known as Checkpoint 300, in the archive." data-ar="أنت تتصفّح معبر راحيل، المعروف أيضاً بحاجز ٣٠٠، في الأرشيف.">You are viewing Rachel Crossing, also known as Checkpoint 300, in the archive.</p>
+        </details></li>
+        <li><details>
+          <summary><span data-en="The film" data-ar="الفيلم">The film</span></summary>
+          <p data-en="In Farah Nabulsi's The Present, a father and daughter attempt to cross Checkpoint 300 to buy an anniversary gift." data-ar="في فيلم الهدية لفرح نابلسي، يحاول أب وابنته عبور حاجز ٣٠٠ لشراء هدية ذكرى زواج.">In Farah Nabulsi's The Present, a father and daughter attempt to cross Checkpoint 300 to buy an anniversary gift.</p>
+          <a href="present.html" data-en="Read the film analysis" data-ar="اقرأ تحليل الفيلم">Read the film analysis</a>
+        </details></li>
+        <li><details>
+          <summary><span data-en="Waiting" data-ar="الانتظار">Waiting</span></summary>
+          <p data-en="The film opens with Yusef sleeping on cardboard to hold his place in line. Waiting becomes part of the journey before the crossing itself." data-ar="يفتتح الفيلم بمشهد يوسف نائماً على الكرتون ليحجز مكانه في الطابور. يصبح الانتظار جزءاً من الرحلة قبل العبور نفسه.">The film opens with Yusef sleeping on cardboard to hold his place in line. Waiting becomes part of the journey before the crossing itself.</p>
+        </details></li>
+        <li><details>
+          <summary><span data-en="The body as an archive" data-ar="الجسد كأرشيف">The body as an archive</span></summary>
+          <p data-en="I read Yusef's wait as time lived through the body, not simply counted on a clock. The film helps me consider what an archive of that experience might hold." data-ar="أقرأ انتظار يوسف بوصفه زمناً يعيشه الجسد، لا مجرد وقت تقيسه الساعة. يساعدني الفيلم على التفكير فيما قد يحفظه أرشيف لهذه التجربة.">I read Yusef's wait as time lived through the body, not simply counted on a clock. The film helps me consider what an archive of that experience might hold.</p>
+          <a href="present.html#body-as-archive" data-en="Read the full body-as-archive interpretation" data-ar="اقرأ القراءة الكاملة للجسد كأرشيف">Read the full body-as-archive interpretation</a>
+        </details></li>
+      </ol>
+    </section>`;
+}
+
+function updateTraceLanguage() {
+  const launch = document.getElementById('traceLaunch');
+  const trace = document.getElementById('checkpoint-trace');
+  [launch, trace].filter(Boolean).forEach(el => {
+    el.lang = currentLang;
+    el.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  });
+  if (trace) trace.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = el.getAttribute(currentLang === 'ar' ? 'data-ar' : 'data-en');
+  });
+}
+
+window.openCheckpointTrace = function() {
+  if (!checkpoints.some(cp => cp.id === 'cp_3')) {
+    showToast(currentLang === 'ar' ? 'هذا الأثر غير متاح حالياً.' : 'This trace is currently unavailable.', 'error');
+    return;
+  }
+  openCheckpoint('cp_3');
+  const heading = document.getElementById('trace-heading');
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: 'start' });
+};
 
 window.stepCpPhoto = function(delta) {
   const c = document.querySelector('#cpDetailScroll .cp-panel-carousel'); if (!c) return;
@@ -1903,12 +1972,18 @@ document.addEventListener('click', (e) => {
 
 /* ══ TRANSLATION LAYER FUNCTIONALITY ══ */
 function setupLanguageToggle() {
-  document.getElementById('translateBtn').addEventListener('click', () => {
-    currentLang = currentLang === 'en' ? 'ar' : 'en';
+  function applyMapLanguage(lang) {
+    currentLang = lang;
     document.querySelectorAll('[data-en]').forEach(el => {
       el.textContent = currentLang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
     });
+    updateTraceLanguage();
     buildList();
+    localStorage.setItem('ccc-lang', currentLang);
+  }
+  applyMapLanguage(localStorage.getItem('ccc-lang') === 'ar' ? 'ar' : 'en');
+  document.getElementById('translateBtn').addEventListener('click', () => {
+    applyMapLanguage(currentLang === 'en' ? 'ar' : 'en');
   });
 }
 

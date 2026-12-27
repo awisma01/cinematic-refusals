@@ -73,6 +73,7 @@ Hero section, rotating quote carousel from filmmakers/scholars, and a community 
 The most interactive part of the site - a Mapbox GL map of Israeli checkpoints cross-referenced with the films that depict them.
 
 - **Checkpoint & film archive** - left-side panel with tabbed Checkpoints / Films / (admin-only) Submissions views, each with searchable/filterable lists and a detail pane.
+- **Archive trace** - an expandable reading connecting Checkpoint 300, *The Present*, waiting, and the body as an archive; it is an interpretive path, not a travel route or personal testimony.
 - **Filters** - checkpoints by type, staffing, associated film, and year (via a draggable year-range timeline); films by genre, checkpoint, and year.
 - **Map popups** - clicking a checkpoint marker shows a small popup card (title, Arabic name, district/type) with a "View Details" button that opens the full detail panel.
 - **Search bar** - live search across both checkpoints and films.
