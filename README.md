@@ -43,9 +43,10 @@ cinematic-counter-cartographies-1/
 ├── terms.html                Terms of use
 ├── css/
 │   ├── style.css             Shared base styles (nav, dropdown, mobile overlay, variables)
-│   └── mobile.css            Shared mobile nav drawer styles
+│   ├── mobile.css            Shared mobile nav drawer styles
+│   └── editorial.css         Shared sage palette, typography, and accessibility overrides
 ├── js/
-│   ├── shared.js             Mobile nav open/close wiring (used on most pages)
+│   ├── shared.js             Shared navigation, language toggle, and mobile drawer
 │   └── glossary.js           Glossary search/filter/sidebar logic
 ├── data/
 │   ├── films.json            Placeholder film data (not currently wired into any page)
@@ -58,7 +59,7 @@ cinematic-counter-cartographies-1/
     └── mobile-nav.html        Reference markup for the shared mobile nav overlay
 ```
 
-Site-wide images and videos live **one directory up**, at `../assets/` (shared with other projects in this repo) - `assets/images/` and `assets/videos/`. Reference them from these pages with a leading `../`.
+Site-wide images and videos live in this repository's `assets/` directory, under `assets/images/` and `assets/videos/`. Reference them from pages at the repository root without a leading `../`.
 
 ## Pages & features
 
@@ -86,6 +87,7 @@ A dedicated film page for Farah Nabulsi's 2020 film, with its poster, metadata, 
 
 ### Project Presentation (`presentation.html`)
 A ten-slide presentation with speaker notes, fullscreen controls, keyboard navigation, and live embeds of the map and archive pages. Select **Presenter view (P)** to open synchronized speaker notes, slide navigation, and a presentation timer in a separate window; allow pop-ups for the site if prompted.
+Use **Back to site** to return to the homepage.
 
 ### Surveillance Space (`surveillance-space.html`)
 Five typologies of occupation beyond the checkpoint - architectural, digital, temporal, intimate, and cinematic - each paired with film references and glossary-linked terminology.

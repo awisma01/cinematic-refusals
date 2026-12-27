@@ -89,6 +89,7 @@
     .carousel-nav:hover { background: var(--gold); color: #0a1a18; border-color: var(--gold); transform: translateY(-50%) scale(1.1); }
     .carousel-nav.prev { left: -23px; }
     .carousel-nav.next { right: -23px; }
+    .carousel-toggle { position:absolute; top:1rem; right:1rem; z-index:11; padding:.45rem .7rem; border:1px solid var(--rule); border-radius:999px; background:var(--surface); color:var(--olive); font:600 .85rem Arial,sans-serif; cursor:pointer; }
     .carousel-quotes { position: relative; min-height: 240px; flex: 1; }
     .quote-slide { opacity: 0; position: absolute; top: 0; left: 0; right: 0; pointer-events: none; transition: opacity 0.6s; z-index: 1; }
     .quote-slide.active { opacity: 1; position: relative; pointer-events: auto; z-index: 2; }
@@ -150,7 +151,6 @@
     .entry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
     .entry-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(111,231,193,0.1); border-radius: 14px; padding: 2rem 1.8rem; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
     .entry-card:hover { transform: translateY(-6px); border-color: rgba(230,169,58,0.35); background: rgba(255,255,255,0.05); box-shadow: 0 12px 36px rgba(0,0,0,0.3); }
-    .entry-icon { font-size: 1.4rem; color: var(--gold); opacity: 0.7; margin-bottom: 1rem; display: block; }
     .entry-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: #e8f5f0; margin: 0 0 0.75rem; }
     html[lang="ar"] .entry-card h3 { font-family: 'Amiri', serif; }
     .entry-card p { font-family: 'Cormorant Garamond', serif; font-size: 1rem; line-height: 1.8; color: var(--text-muted); margin: 0 0 1.5rem; flex: 1; }
@@ -238,13 +238,6 @@
       .project-community-module::before { left: 12px; top: 12px; bottom: 12px; width: 6px; }
       .project-community-module .meta-actions { flex-direction: row; gap:0.5rem; justify-content:flex-start; }
     }
-    /* OLIVES */
-    #olive-decor { pointer-events: none; position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 0; }
-    .olive-float { position: absolute; opacity: 0.18; filter: blur(0.5px) drop-shadow(0 2px 8px #4e5a2e33); animation: oliveFloat 18s linear infinite; }
-    .olive-float-1 { left: 7vw; top: 18vh; animation-delay: 0s; }
-    .olive-float-2 { right: 10vw; top: 32vh; animation-delay: 4s; }
-    .olive-float-4 { right: 4vw; bottom: 18vh; animation-delay: 12s; }
-    @keyframes oliveFloat { 0%, 100% { transform: translateY(0) rotate(0deg) scale(1); } 50% { transform: translateY(-30px) rotate(10deg) scale(1.08); } }
     @media (max-width: 900px) {
       .carousel-content { flex-direction: column; }
       .carousel-image { flex: 0 0 auto; width: 100%; height: 220px; }
@@ -283,15 +276,17 @@
     /* keep mobile overlay under the nav when closed */
     .mobile-nav-overlay { z-index: 1250; }
   </style>
+  <link rel="stylesheet" href="css/editorial.css">
  </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav class="topnav" aria-label="Main navigation">
     <a href="index.html" class="brand" data-t="brand">Cinematic Counter‑Cartographies</a>
     <div class="menu">
       <a href="index.html" class="active" data-t="nav-home">Home</a>
       <a href="map.html" data-t="nav-map">Map</a>
       <div class="nav-dropdown">
-        <a class="nav-dropdown-trigger" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false" data-t="nav-archive">Archive <span class="nav-dropdown-arrow">▾</span></a>
+        <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" data-t="nav-archive">Archive <span class="nav-dropdown-arrow" aria-hidden="true">▾</span></button>
         <div class="nav-dropdown-menu">
           <a href="analysis.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-t="nav-analysis">Visual Analysis</span><span class="nav-dropdown-item-desc" data-t="nav-analysis-desc">Film-by-film formal and spatial readings</span></a>
           <a href="surveillance-space.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-t="nav-surveillance">Surveillance Space</span><span class="nav-dropdown-item-desc" data-t="nav-surveillance-desc">Five typologies of occupation beyond the checkpoint</span></a>
@@ -309,20 +304,20 @@
   <!-- HERO (moved to top) -->
   <section class="hero-section">
     <p class="hero-eyebrow" data-t="hero-eyebrow">Research Project</p>
-    <h1 class="hero-main-title" data-t="hero-title">Cinematic <em data-t="hero-title-em">Counter‑</em>Cartographies</h1>
+    <h1 class="hero-main-title" data-t="hero-title">Cinematic <em data-t="hero-title-em">Counter‑</em><wbr>Cartographies</h1>
     <div class="gold-rule"></div>
-    <p class="hero-subtitle" data-t="hero-subtitle">Exploring formal refusal in Palestinian cinema and how filmmakers resist, reimagine, and refuse the surveillance gaze.</p>
+    <p class="hero-subtitle" data-t="hero-subtitle">Tracing how Palestinian women filmmakers use form to refuse the surveillance gaze and make space for Palestinian life.</p>
   </section>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- COMMUNITY MODULE -->
     <div class="project-community-module">
-      <h2 data-t="community-title">About This Project / عن المشروع <span style="font-size:1.2rem;vertical-align:middle;margin-left:0.5rem;">🌿</span></h2>
+      <h2 data-t="community-title">About This Project / عن المشروع</h2>
 
       <div class="community-body">
-        <p data-t="community-p1"><strong>Cinematic Counter-Cartographies</strong> is not just an academic archive. This is a living, growing project for anyone who cares about Palestinian stories, memory, and resistance. I am proud to be part of a scholarly community, but this work is for my people first and that is why you will find much of the site in Arabic too.</p>
+        <p data-t="community-p1"><strong>Cinematic Counter-Cartographies</strong> is a growing archive of Palestinian stories, memory, and resistance. This work comes out of my research, but it is for my people first. I want it to remain open to the communities whose lives and stories make it possible.</p>
 
-        <p data-t="community-p2">If you are Palestinian, Arab, or just curious, this space is for you. Your voice matters here. This is a place you can add your own stories, films, or checkpoint experiences directly to the archive through the map page.</p>
+        <p data-t="community-p2">Whether you are Palestinian, Arab, or learning about this work for the first time, you are welcome here. You can use the map to save a note about a film or a checkpoint experience in your browser.</p>
 
         <hr style="border:none;border-top:1px solid rgba(135,231,111,0.12);margin:1rem 0;">
 
@@ -339,8 +334,9 @@
     <section class="quote-carousel" style="position:relative;z-index:1;">
       <button class="carousel-nav prev" id="quote-prev" aria-label="Previous quote"><span aria-hidden="true">‹</span></button>
       <button class="carousel-nav next" id="quote-next" aria-label="Next quote"><span aria-hidden="true">›</span></button>
+      <button class="carousel-toggle" id="quote-toggle" type="button" aria-label="Pause automatic quote rotation">Pause</button>
       <div class="carousel-content">
-        <div class="carousel-image"><img id="quote-image" src="../assets/images/checkp1.jpg" alt="Quote illustration"></div>
+        <div class="carousel-image"><img id="quote-image" src="assets/images/checkp1.jpg" alt=""></div>
         <div class="carousel-quotes">
           <div class="quote-slide active" data-img="assets/images/central1.jpeg" data-ar="تعسف ما يحدث داخل نقطة التفتيش من حيث سيطرة الجنود على وقت الفلسطينيين يمكن مقارنته بأشكال الحبس الانفرادي.">
             <p class="quote-text">The arbitrariness of what happens inside a checkpoint in terms of soldiers' control of Palestinians' time is further comparable to forms of solitary confinement.</p>
@@ -389,13 +385,13 @@
       <p class="spotlight-eyebrow" data-t="spotlight-eyebrow">Featured Film</p>
       <div class="spotlight-card">
         <div class="spotlight-image">
-          <img src="../assets/images/3000nights.jpg" alt="3000 Nights, Mai Masri, 2015" onerror="this.src='https://picsum.photos/seed/3000nights/900/600'">
+          <img src="assets/images/3000nights.jpg" alt="3000 Nights, Mai Masri, 2015">
           <div class="spotlight-overlay"><span class="spotlight-year">2015</span></div>
         </div>
         <div class="spotlight-content">
           <p class="spotlight-director">Mai Masri</p>
           <h2 class="spotlight-title" data-t="spotlight-title">3000 Nights</h2>
-          <p class="spotlight-body" data-t="spotlight-body">Imprisoned on false charges, a young Palestinian schoolteacher gives birth to her son in an Israeli prison. As she navigates the carceral system, her story becomes one of resistance, solidarity, and survival under occupation.</p>
+          <p class="spotlight-body" data-t="spotlight-body">In Mai Masri's <em>3000 Nights</em>, a Palestinian schoolteacher gives birth after being imprisoned on false charges. Her experience brings the body, motherhood, and solidarity into the space of the prison, where care becomes part of how she resists confinement.</p>
           <blockquote class="spotlight-quote" data-t="spotlight-quote">"The carceral is not a discrete institution but a continuous atmosphere that reorganizes all of life."<cite>- Ruth Wilson Gilmore</cite></blockquote>
           <a href="analysis.html#3000nights" class="spotlight-btn" data-t="spotlight-btn">View Film Analysis →</a>
         </div>
@@ -409,25 +405,21 @@
       <p class="entry-eyebrow" data-t="entry-eyebrow">Where to Begin</p>
       <div class="entry-grid">
         <a href="map.html" class="entry-card">
-          <span class="entry-icon">⬡</span>
           <h3 data-t="entry1-title">Start with the Map</h3>
-          <p data-t="entry1-body">Explore the interactive map of checkpoint sites, films, and stories - add your own experiences or discoveries to the archive.</p>
+          <p data-t="entry1-body">Explore checkpoint sites alongside the films connected to them, and use the map to suggest an addition.</p>
           <span class="entry-link" data-t="entry1-link">Open Map →</span>
         </a>
         <a href="analysis.html" class="entry-card">
-          <span class="entry-icon">◈</span>
           <h3 data-t="entry2-title">Start with a Film</h3>
-          <p data-t="entry2-body">Nine films analyzed for how camera angles, editing, and sound design refuse the surveillance gaze they are forced to document.</p>
+          <p data-t="entry2-body">Explore the films and consider how camera angles, editing, and sound can document surveillance while also refusing its gaze.</p>
           <span class="entry-link" data-t="entry2-link">Open Film Archive →</span>
         </a>
         <a href="surveillance-space.html" class="entry-card">
-          <span class="entry-icon">◎</span>
           <h3 data-t="entry3-title">Start with a Framework</h3>
-          <p data-t="entry3-body">Five typologies of surveillance space - architectural, digital, temporal, intimate, cinematic - that structure occupation beyond the checkpoint.</p>
+          <p data-t="entry3-body">Consider how surveillance operates through architecture, digital systems, time, intimate life, and the camera itself.</p>
           <span class="entry-link" data-t="entry3-link">Enter Framework →</span>
         </a>
         <a href="presentation.html" class="entry-card">
-          <span class="entry-icon">▣</span>
           <h3 data-t="entry4-title">Project Presentation</h3>
           <p data-t="entry4-body">A ten-slide showcase with speaker notes, live site demos, and keyboard navigation.</p>
           <span class="entry-link" data-t="entry4-link">Open Presentation →</span>
@@ -435,14 +427,6 @@
       </div>
     </section>
   </main>
-
-  <!-- OLIVES -->
-  <svg id="olive-svg-def" style="display:none;" xmlns="http://www.w3.org/2000/svg"><symbol id="olive-icon" viewBox="0 0 64 64"><ellipse cx="32" cy="38" rx="18" ry="24" fill="#7a8450" stroke="#4e5a2e" stroke-width="3"/><ellipse cx="38" cy="28" rx="4" ry="10" fill="#b3bc7c" fill-opacity="0.7"/><path d="M32 14 Q34 8 44 8" stroke="#4e5a2e" stroke-width="3" fill="none"/><path d="M32 14 Q28 6 18 10" stroke="#4e5a2e" stroke-width="2.2" fill="none"/><ellipse cx="14" cy="8" rx="7" ry="3" fill="#8fa96b" stroke="#4e5a2e" stroke-width="1.2" transform="rotate(-18 14 8)"/><ellipse cx="20" cy="12" rx="5" ry="7" fill="#7a8450" stroke="#4e5a2e" stroke-width="1.5" transform="rotate(-12 20 12)"/></symbol></svg>
-  <div id="olive-decor">
-    <svg class="olive-float olive-float-1" width="48" height="48"><use href="#olive-icon"/></svg>
-    <svg class="olive-float olive-float-2" width="36" height="36"><use href="#olive-icon"/></svg>
-    <svg class="olive-float olive-float-4" width="32" height="32"><use href="#olive-icon"/></svg>
-  </div>
 
   <footer class="footer">
     © 2025-2026 Cinematic Counter-Cartographies | CHI Fellowship Project | Michigan State University<br>
@@ -485,30 +469,30 @@
       'nav-surveillance-desc': 'Five typologies of occupation beyond the checkpoint',
       'nav-notmapped-desc': 'Omission, gaps, and the politics of refusal',
       'nav-glossary-desc': 'Key terms and theoretical concepts',
-      'community-title': 'About This Project / عن المشروع 🌿',
-      'community-p1': '<strong>Cinematic Counter-Cartographies</strong> is not just an academic archive. This is a living, growing project for anyone who cares about Palestinian stories, memory, and resistance. I am proud to be part of a scholarly community, but this work is for my people first - that is why you will find much of the site in Arabic too.',
-      'community-p2': 'If you are Palestinian, Arab, or just curious, this space is for you. Your voice matters here - you can add your own stories, films, or checkpoint experiences directly to the archive through the map page.',
+      'community-title': 'About This Project / عن المشروع',
+      'community-p1': '<strong>Cinematic Counter-Cartographies</strong> is a growing archive of Palestinian stories, memory, and resistance. This work comes out of my research, but it is for my people first. I want it to remain open to the communities whose lives and stories make it possible.',
+      'community-p2': 'Whether you are Palestinian, Arab, or learning about this work for the first time, you are welcome here. You can use the map to save a note about a film or a checkpoint experience in your browser.',
       'community-ar': '<strong>عن المشروع:</strong><br>"خرائط سينمائية مضادة" مش بس شغل أكاديمي، هو كمان شغل إلنا، لكل فلسطيني وفلسطينية ولكل حدا بحب أو بهمه يعرف قصصنا. صوتكم كتير مهم. بتقدروا تضيفوا أفلام أو قصص أو حتى مواقف صارت معكم عند الحواجز، دغري من صفحة الخريطة.',
       'hero-eyebrow': 'Research Project',
-      'hero-title': 'Cinematic <em>Counter‑</em>Cartographies',
-      'hero-subtitle': 'Exploring formal refusal in Palestinian cinema - how filmmakers resist, reimagine, and refuse the surveillance gaze.',
+      'hero-title': 'Cinematic <em>Counter‑</em><wbr>Cartographies',
+      'hero-subtitle': 'Tracing how Palestinian women filmmakers use form to refuse the surveillance gaze and make space for Palestinian life.',
       'hook-eyebrow': 'The Argument',
       'hook-text': 'Palestinian women filmmakers do not simply document occupation - they devise formal strategies that refuse it. This archive maps how Mai Masri, Annemarie Jacir, and Farah Nabulsi transform checkpoints, carceral spaces, and surveillance infrastructures into sites of cinematic resistance across twenty-five years of Palestinian film.',
       'hook-link': 'Read the full research statement →',
       'spotlight-eyebrow': 'Featured Film',
       'spotlight-title': '3000 Nights',
-      'spotlight-body': 'Imprisoned on false charges, a young Palestinian schoolteacher gives birth to her son in an Israeli prison. As she navigates the carceral system, her story becomes one of resistance, solidarity, and survival under occupation.',
+      'spotlight-body': "In Mai Masri's <em>3000 Nights</em>, a Palestinian schoolteacher gives birth after being imprisoned on false charges. Her experience brings the body, motherhood, and solidarity into the space of the prison, where care becomes part of how she resists confinement.",
       'spotlight-quote': '"The carceral is not a discrete institution but a continuous atmosphere that reorganizes all of life."<cite>- Ruth Wilson Gilmore</cite>',
       'spotlight-btn': 'View Film Analysis →',
       'entry-eyebrow': 'Where to Begin',
-      'entry1-title': 'Start with a Checkpoint',
-      'entry1-body': 'Four case studies - Qalandiya, Huwwara, Rachel, Container - each one a site of resistance and refusal in the cinematic archive.',
-      'entry1-link': 'Enter Checkpoints →',
+      'entry1-title': 'Start with the Map',
+      'entry1-body': 'Explore checkpoint sites alongside the films connected to them, and use the map to suggest an addition.',
+      'entry1-link': 'Open Map →',
       'entry2-title': 'Start with a Film',
-      'entry2-body': 'Nine films analyzed for how camera angles, editing, and sound design refuse the surveillance gaze they are forced to document.',
+      'entry2-body': 'Explore the films and consider how camera angles, editing, and sound can document surveillance while also refusing its gaze.',
       'entry2-link': 'Open Film Archive →',
       'entry3-title': 'Start with a Framework',
-      'entry3-body': 'Five typologies of surveillance space - architectural, digital, temporal, intimate, cinematic - that structure occupation beyond the checkpoint.',
+      'entry3-body': 'Consider how surveillance operates through architecture, digital systems, time, intimate life, and the camera itself.',
       'entry3-link': 'Enter Framework →',
       'entry4-title': 'Project Presentation',
       'entry4-body': 'A ten-slide showcase with speaker notes, live site demos, and keyboard navigation.',
@@ -526,7 +510,7 @@
       'nav-surveillance-desc': 'خمسة أنواع من الاحتلال ما وراء الحاجز',
       'nav-notmapped-desc': 'الحذف والثغرات وسياسة الرفض',
       'nav-glossary-desc': 'المصطلحات الأساسية والمفاهيم النظرية',
-      'community-title': 'عن المشروع / About This Project 🌿',
+      'community-title': 'عن المشروع / About This Project',
       'community-p1': '<strong>الخرائط السينمائية المضادة</strong> مش بس شغل أكاديمي - هو شغل إلنا، لكل فلسطيني وفلسطينية ولكل حدا بهمه يعرف قصصنا وذاكرتنا ومقاومتنا. هاد المشروع لأهلي وناسي أول إشي، مش بس للباحثين.',
       'community-p2': 'إذا كنت فلسطيني أو عربي أو مجرد فضولي، هاد المكان إلك. صوتك مهم هون - بتقدر تضيف قصصك أو أفلام أو تجاربك عند الحواجز مباشرة من صفحة الخريطة.',
       'community-ar': '<strong>About this project:</strong><br>This is a living archive for Palestinian stories, memory, and resistance - open to everyone who wants to understand or contribute.',
@@ -580,47 +564,45 @@
     const slides = document.querySelectorAll('.quote-slide');
     const quoteImg = document.getElementById('quote-image');
     let current = 0, timer = null;
+    const toggle = document.getElementById('quote-toggle');
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = motionPreference.matches;
     function getDuration(idx) { return Math.max(5000, slides[idx].querySelector('.quote-text').innerText.length * 50); }
+    function updateToggle() {
+      toggle.textContent = paused ? 'Play' : 'Pause';
+      toggle.setAttribute('aria-label', paused ? 'Play automatic quote rotation' : 'Pause automatic quote rotation');
+    }
+    function scheduleRotation() {
+      clearInterval(timer);
+      if (!paused) timer = setInterval(() => showSlide((current + 1) % slides.length), getDuration(current));
+    }
+    function pauseRotation() {
+      paused = true;
+      scheduleRotation();
+      updateToggle();
+    }
+    function playRotation() {
+      paused = false;
+      scheduleRotation();
+      updateToggle();
+    }
     function showSlide(idx) {
       slides.forEach((s, i) => s.classList.toggle('active', i === idx));
       current = idx;
       const src = slides[idx].getAttribute('data-img');
-      if (src) quoteImg.src = src.startsWith('../') ? src : `../${src}`;
-      clearInterval(timer);
-      timer = setInterval(() => showSlide((current + 1) % slides.length), getDuration(idx));
+      if (src) quoteImg.src = src;
+      scheduleRotation();
     }
     document.getElementById('quote-next').addEventListener('click', () => showSlide((current + 1) % slides.length));
     document.getElementById('quote-prev').addEventListener('click', () => showSlide((current - 1 + slides.length) % slides.length));
-    const carousel = document.querySelector('.quote-carousel');
-    carousel.addEventListener('mouseenter', () => clearInterval(timer));
-    carousel.addEventListener('mouseleave', () => { timer = setInterval(() => showSlide((current + 1) % slides.length), getDuration(current)); });
+    toggle.addEventListener('click', () => paused ? playRotation() : pauseRotation());
+    motionPreference.addEventListener('change', event => {
+      if (event.matches) pauseRotation();
+    });
+    updateToggle();
     showSlide(0);
   });
 
-  /* ── NAV DROPDOWN ───────────────────────────────────────────── */
-  (function() {
-    const trigger = document.querySelector('.nav-dropdown-trigger');
-    const dropdown = document.querySelector('.nav-dropdown');
-    if (!trigger || !dropdown) return;
-    trigger.addEventListener('click', e => { e.stopPropagation(); const o = dropdown.classList.contains('open'); dropdown.classList.toggle('open', !o); trigger.setAttribute('aria-expanded', String(!o)); });
-    document.addEventListener('click', () => { dropdown.classList.remove('open'); trigger.setAttribute('aria-expanded', 'false'); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { dropdown.classList.remove('open'); trigger.setAttribute('aria-expanded', 'false'); } });
-  })();
-
-  /* ── MOBILE NAV ─────────────────────────────────────────────── */
-  (function() {
-    const btn = document.getElementById('navHamburger');
-    const nav = document.getElementById('mobileNav');
-    const close = document.getElementById('mobileNavClose');
-    if (!btn || !nav) return;
-    function openNav()  { nav.classList.add('open'); btn.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow = 'hidden'; }
-    function closeNav() { nav.classList.remove('open'); btn.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow = ''; }
-    btn.addEventListener('click', openNav);
-    if (close) close.addEventListener('click', closeNav);
-    nav.addEventListener('click', e => { if (e.target === nav) closeNav(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
-  })();
   </script>
   <script src="js/shared.js"></script>
 </body>

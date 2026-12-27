@@ -62,15 +62,17 @@
       .page-hero { padding:4rem 1.25rem 2.5rem; }
     }
   </style>
+  <link rel="stylesheet" href="css/editorial.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav class="topnav" aria-label="Main navigation">
     <a href="index.html" class="brand" data-t="brand">Cinematic Counter‑Cartographies</a>
     <div class="menu">
       <a href="index.html" data-t="nav-home">Home</a>
       <a href="map.html" data-t="nav-map">Map</a>
       <div class="nav-dropdown">
-        <a class="nav-dropdown-trigger" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false" data-t="nav-archive">Archive <span class="nav-dropdown-arrow">▾</span></a>
+        <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" data-t="nav-archive">Archive <span class="nav-dropdown-arrow" aria-hidden="true">▾</span></button>
         <div class="nav-dropdown-menu">
           <a href="analysis.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-t="nav-analysis">Visual Analysis</span><span class="nav-dropdown-item-desc" data-t="nav-analysis-desc">Film-by-film formal and spatial readings</span></a>
           <a href="surveillance-space.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-t="nav-surveillance">Surveillance Space</span><span class="nav-dropdown-item-desc" data-t="nav-surveillance-desc">Five typologies of occupation beyond the checkpoint</span></a>
@@ -87,9 +89,9 @@
     <p class="page-eyebrow" data-t="page-eyebrow">Film study · 2020</p>
     <h1 class="page-title" data-t="film-title">The <em>Present</em></h1>
     <div class="gold-rule"></div>
-    <p class="page-subtitle" data-t="page-subtitle">A father and daughter make an ordinary journey through a landscape structured by waiting, checkpoints, and unequal mobility.</p>
+    <p class="page-subtitle" data-t="page-subtitle">A father and daughter's ordinary journey becomes a way to consider waiting, checkpoints, and unequal mobility.</p>
   </header>
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="film-layout" aria-label="Film and details">
       <figure class="film-video">
         <img src="assets/images/present.jpg" alt="Poster for The Present">
@@ -106,11 +108,11 @@
     </section>
     <article class="analysis-card">
       <h2 data-t="reading-heading">A day shaped by waiting</h2>
-      <p data-t="reading-one">Farah Nabulsi's <em>The Present</em> compresses the spatial logic of occupation into a single day: a father and daughter attempt to cross Checkpoint 300 to buy an anniversary gift. The film opens with Yusef sleeping on cardboard to secure his place in line, an image that captures carceral time before a word of dialogue has been spoken.</p>
+      <p data-t="reading-one">In Farah Nabulsi's <em>The Present</em>, a father and daughter attempt to cross Checkpoint 300 to buy an anniversary gift. What should be an ordinary errand becomes a way to see how occupation shapes a single day. The film opens with Yusef sleeping on cardboard to hold his place in line, showing us the experience of carceral time before a word is spoken.</p>
       <h2 data-t="spatial-heading">Framing and spatial refusal</h2>
-      <p data-t="reading-two">Nabulsi's visual composition draws on the politics of verticality. Overhead shots render the crowd of waiting men as a managed mass. Low-angle shots follow boys scaling the bars to cut the line, small acts of spatial refusal that the camera treats with quiet attention.</p>
+      <p data-t="reading-two">Nabulsi's framing helps me read the checkpoint through the politics of verticality. Overhead shots show the waiting men as a crowd managed from above, while low-angle shots follow boys climbing the bars to move ahead in line. The contrast between these views draws attention to both the structure of control and the ways people move within it.</p>
       <h2 data-t="checkpoints-heading">Checkpoints in the archive</h2>
-      <p data-t="checkpoints-intro">The project associates the film with these mapped sites:</p>
+      <p data-t="checkpoints-intro">In this archive, I connect the film to these mapped sites:</p>
       <ul class="checkpoint-list">
         <li>Qalandiya</li>
         <li>Huwwara</li>
@@ -148,7 +150,7 @@
       en: {
         'page-eyebrow':'Film study · 2020',
         'film-title':'The <em>Present</em>',
-        'page-subtitle':'A father and daughter make an ordinary journey through a landscape structured by waiting, checkpoints, and unequal mobility.',
+        'page-subtitle':"A father and daughter's ordinary journey becomes a way to consider waiting, checkpoints, and unequal mobility.",
         'image-caption':'Poster image · The Present (2020)',
         'details-heading':'Film details',
         'director-label':'Director',
@@ -156,11 +158,11 @@
         'coverage-label':'Checkpoint coverage',
         'coverage-value':'3 of 4 mapped checkpoints',
         'reading-heading':'A day shaped by waiting',
-        'reading-one':"Farah Nabulsi's <em>The Present</em> compresses the spatial logic of occupation into a single day: a father and daughter attempt to cross Checkpoint 300 to buy an anniversary gift. The film opens with Yusef sleeping on cardboard to secure his place in line, an image that captures carceral time before a word of dialogue has been spoken.",
+        'reading-one':"In Farah Nabulsi's <em>The Present</em>, a father and daughter attempt to cross Checkpoint 300 to buy an anniversary gift. What should be an ordinary errand becomes a way to see how occupation shapes a single day. The film opens with Yusef sleeping on cardboard to hold his place in line, showing us the experience of carceral time before a word is spoken.",
         'spatial-heading':'Framing and spatial refusal',
-        'reading-two':"Nabulsi's visual composition draws on the politics of verticality. Overhead shots render the crowd of waiting men as a managed mass. Low-angle shots follow boys scaling the bars to cut the line, small acts of spatial refusal that the camera treats with quiet attention.",
+        'reading-two':"Nabulsi's framing helps me read the checkpoint through the politics of verticality. Overhead shots show the waiting men as a crowd managed from above, while low-angle shots follow boys climbing the bars to move ahead in line. The contrast between these views draws attention to both the structure of control and the ways people move within it.",
         'checkpoints-heading':'Checkpoints in the archive',
-        'checkpoints-intro':'The project associates the film with these mapped sites:',
+        'checkpoints-intro':'In this archive, I connect the film to these mapped sites:',
         'analysis-link':'Back to Visual Analysis',
         'map-link':'Explore the Map'
       },

@@ -693,17 +693,19 @@
     /* keep the language toggle below the nav so it no longer blocks it */
     #langToggle { z-index: 1200; }
   </style>
+  <link rel="stylesheet" href="css/editorial.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav class="topnav" aria-label="Main navigation">
     <a href="index.html" class="brand">Cinematic Counter‑Cartographies</a>
     <div class="menu">
       <a href="index.html">Home</a>
       <a href="map.html">Map</a>
       <div class="nav-dropdown">
-        <a class="nav-dropdown-trigger" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+        <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
           Archive <span class="nav-dropdown-arrow">▾</span>
-        </a>
+        </button>
         <div class="nav-dropdown-menu">
           <a href="analysis.html" class="nav-dropdown-item">
             <span class="nav-dropdown-item-title">Visual Analysis</span>
@@ -754,13 +756,13 @@
   </div>
   <p id="translationNotice" role="status" aria-live="polite" hidden style="position:fixed;top:calc(var(--nav-h,70px) + 62px);right:2.5rem;z-index:1200;max-width:320px;margin:0;padding:0.8rem 1rem;background:rgba(8,28,26,0.98);border:1px solid rgba(111,231,193,0.28);border-radius:8px;color:#e8f5f0;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;line-height:1.5;">Arabic translation is not available on this page yet.</p>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="ss-hero">
       <p class="ss-eyebrow" data-t="t-eyebrow">Research Framework</p>
       <h1 class="ss-hero-title" data-t="t-title">The <em>Space</em> of Surveillance</h1>
       <div class="gold-rule"></div>
       <p class="ss-hero-subtitle" data-t="t-subtitle">
-        Beyond the checkpoint: mapping the architectures, databases, durations, and intimacies through which Palestinian life is rendered legible, trackable, and controllable.
+        Looking beyond the checkpoint to consider how architecture, databases, time, and intimate space shape Palestinian life under surveillance.
       </p>
     </section>
 
@@ -775,13 +777,13 @@
     <section class="ss-intro">
       <div class="ss-intro-card">
         <p data-t="t-intro-1">
-          Checkpoints are the most visible expression of colonial control, but they are only one node in a much wider infrastructure of surveillance. This section maps five <em>typologies</em> of surveillance space that appear across Palestinian cinema from 2000 to 2025.
+          Checkpoints are one of the most visible expressions of colonial control, but they are only one part of a wider infrastructure of surveillance. In this section, I map five <em>typologies</em> of surveillance space that appear across Palestinian cinema from 2000 to 2025.
         </p>
         <p data-t="t-intro-2">
-          Each typology names a distinct register in which Palestinian life is rendered legible to power: the stone and steel of <strong>architectural</strong> enclosure; the algorithmic logic of <strong>digital</strong> biometrics; the weaponized stillness of <strong>temporal</strong> waiting; the occupation of <strong>intimate and domestic</strong> space; and the camera's own complicity, or refusal, as a <strong>cinematic</strong> surveillance apparatus.
+          These typologies help us see how surveillance operates through different spaces: <strong>architectural</strong> enclosure, <strong>digital</strong> systems of classification, the <strong>temporal</strong> experience of waiting, and <strong>intimate and domestic</strong> life. The fifth, <strong>cinematic</strong> space, considers how the camera can reproduce the surveillance gaze or become a way of refusing it.
         </p>
         <p data-t="t-intro-3">
-          Palestinian women filmmakers do not simply represent these spaces. They devise formal strategies, angles, ellipses, duration, offscreen sound, that refuse to reproduce the surveillance gaze even as they document it.
+          More importantly, I am interested in how Palestinian women filmmakers do more than represent these spaces. Through camera angles, ellipses, duration, and offscreen sound, they document surveillance while also finding ways to resist the logic of its gaze.
         </p>
       </div>
     </section>
@@ -800,9 +802,9 @@
       </div>
       <div class="content-grid wide">
         <div class="prose-block">
-          <p data-t="arch-p1">The architecture of Israeli military control is not incidental to surveillance, it <em>is</em> surveillance in material form. Checkpoints are engineered spaces: <span class="kw">turnstiles</span> that click, <span class="kw">caged corridors</span> that funnel bodies into single file, <span class="kw">watchtowers</span> whose sight lines are calculated, <span class="kw">waiting rooms</span> whose sightlessness is equally deliberate.</p>
-          <p data-t="arch-p2">Scholar Eyal Weizman has described this as "the politics of verticality", a three-dimensional sovereignty expressed through walls, barriers, and checkpoints that carve space into zones of visibility and invisibility, passage and prohibition.</p>
-          <p data-t="arch-p3">Palestinian women filmmakers engage this architecture with precise formal awareness. Where surveillance design produces <em>legibility</em> - the readable body, the classified permit - cinema can produce <em>opacity</em>: holding on a wall, refusing the establishing shot, framing a corridor from within rather than surveying it from above.</p>
+          <p data-t="arch-p1">The architecture of Israeli military control is not separate from surveillance; it is one of the ways surveillance takes material form. At a checkpoint, <span class="kw">turnstiles</span>, <span class="kw">caged corridors</span>, <span class="kw">watchtowers</span>, and <span class="kw">waiting rooms</span> organize where bodies can move and what they can see. These structures make control part of the experience of moving through space.</p>
+          <p data-t="arch-p2">Eyal Weizman's concept of "the politics of verticality" helps us understand this control as three-dimensional. Walls, barriers, and checkpoints divide space into places of visibility and invisibility, and into routes where movement is either permitted or prohibited.</p>
+          <p data-t="arch-p3">Palestinian women filmmakers engage this architecture through their formal choices. While surveillance makes bodies and permits <em>legible</em> to power, a film can create <em>opacity</em> by holding on a wall, refusing an establishing shot, or filming a corridor from within rather than from above. The way the space is filmed becomes part of the argument.</p>
           <div class="category-grid">
             <div class="category-tag"><strong data-t="cat-cells">Cells</strong><span data-t="cat-cells-def">detention as spatial syntax</span></div>
             <div class="category-tag"><strong data-t="cat-cameras">Cameras</strong><span data-t="cat-cameras-def">fixed-gaze CCTV infrastructure</span></div>
@@ -831,7 +833,7 @@
           <div class="film-ref-card">
             <p class="film-ref-title">Salt of This Sea (2008)</p>
             <p class="film-ref-dir">dir. Annemarie Jacir</p>
-            <p class="film-ref-note" data-t="arch-film1">The checkpoint corridor becomes a recurring spatial motif - filmed from within, never from the surveillance tower. The caged walkway refuses the overhead gaze.</p>
+            <p class="film-ref-note" data-t="arch-film1">In <em>Salt of This Sea</em>, the checkpoint corridor becomes a recurring spatial motif. By filming the caged walkway from within rather than from the surveillance tower, Jacir shifts our view away from the overhead gaze.</p>
           </div>
           <div class="film-ref-card">
             <p class="film-ref-title">Checkpoint (2003)</p>
@@ -861,9 +863,9 @@
       </div>
       <div class="content-grid wide">
         <div class="prose-block">
-          <p data-t="dig-p1">The most powerful Israeli surveillance of Palestinian life is often invisible on screen: it operates through <span class="kw">databases</span>, <span class="kw">permit systems</span>, <span class="kw">biometric capture</span>, and <span class="kw">population registries</span> that determine movement long before a body reaches a turnstile.</p>
-          <p data-t="dig-p2">Scholars including Helga Tawil-Souri and Virginia Tilley have analyzed this infrastructure: the color-coded ID system, the Oslo-era permit regime, the digital population registry that determines who may claim residency in Jerusalem. These systems operate on a principle of <em><span class="gloss-term" tabindex="0">anticipatory surveillance<span class="gloss-tooltip"><span class="gloss-tooltip-term">anticipatory surveillance</span><span class="gloss-tooltip-def">Control enacted before physical encounter - through databases, permits, and classification systems that determine movement before a body reaches a checkpoint.</span><a class="gloss-tooltip-link" href="glossary.html#term-anticipatory-surveillance">Full definition &rarr;</a></span></span></em>: the permit denied before the checkpoint is reached.</p>
-          <p data-t="dig-p3">Cinema struggles with the digital: data is invisible, non-spectacular. Palestinian filmmakers address this through <em>formal indirection</em> - the unreturned call, the document read aloud, the waiting room whose cause is offscreen. The database appears as absence.</p>
+          <p data-t="dig-p1">Not all surveillance is visible on screen. Israeli control over Palestinian movement also operates through <span class="kw">databases</span>, <span class="kw">permit systems</span>, <span class="kw">biometric capture</span>, and <span class="kw">population registries</span>. These systems can determine where someone is allowed to go before they ever reach a checkpoint.</p>
+          <p data-t="dig-p2">Scholars including Helga Tawil-Souri and Virginia Tilley have analyzed this infrastructure, including color-coded IDs, the Oslo-era permit regime, and the population registry that determines who may claim residency in Jerusalem. We can understand these systems through <em><span class="gloss-term" tabindex="0">anticipatory surveillance<span class="gloss-tooltip"><span class="gloss-tooltip-term">anticipatory surveillance</span><span class="gloss-tooltip-def">Control enacted before physical encounter - through databases, permits, and classification systems that determine movement before a body reaches a checkpoint.</span><a class="gloss-tooltip-link" href="glossary.html#term-anticipatory-surveillance">Full definition &rarr;</a></span></span></em>: control that begins before the physical encounter, as when a permit is denied before a person reaches the checkpoint.</p>
+          <p data-t="dig-p3">This raises a question for cinema: how do filmmakers represent a system that is often invisible? Palestinian filmmakers can approach it indirectly, through an unanswered call, a document read aloud, or a waiting room whose cause remains offscreen. The database itself may be absent from the image, but its effects remain present.</p>
           <div class="category-grid">
             <div class="category-tag"><strong data-t="cat-permits">Permit systems</strong><span data-t="cat-permits-def">pre-emptive restriction of movement</span></div>
             <div class="category-tag"><strong data-t="cat-bio">Biometrics</strong><span data-t="cat-bio-def">fingerprint, iris, face capture</span></div>
@@ -893,7 +895,7 @@
           <div class="film-ref-card">
             <p class="film-ref-title">The Wanted 18 (2014)</p>
             <p class="film-ref-dir">dir. Amer Shomali & Paul Cowan</p>
-            <p class="film-ref-note" data-t="dig-film2">The military order (a document) as the instrument that criminalizes cows. Bureaucratic text as surveillance apparatus.</p>
+            <p class="film-ref-note" data-t="dig-film2">In <em>The Wanted 18</em>, a military order becomes the instrument through which cows are criminalized. The document shows how bureaucratic language can function as part of surveillance and control.</p>
           </div>
           <div class="film-ref-card">
             <p class="film-ref-title">Wajib (2017)</p>
@@ -922,9 +924,9 @@
       </div>
       <div class="content-grid wide">
         <div class="prose-block">
-          <p data-t="temp-p1">The checkpoint is not only a spatial boundary - it is a <em>temporal weapon</em>. Time at the checkpoint is confiscated: hours of waiting, the unpredictable click of the turnstile, the arbitrary extension of delay that teaches people their own subjection to a time they do not control. Tawil-Souri compares this to <span class="kw">solitary confinement</span>, not through walls, but through the suspension of time.</p>
-          <p data-t="temp-p2">This temporal logic extends far beyond the checkpoint itself. The <span class="kw">waiting room</span> - at the permit office, the hospital, the consulate - reproduces the checkpoint's suspension without its steel. <span class="kw">Uncertainty</span> about permit renewal constitutes what scholars call <em>anticipatory punishment</em>: the penalty extracted before any action is taken.</p>
-          <p data-t="temp-p3">Cinema is uniquely positioned to render duration. Palestinian filmmakers use long takes, static cameras, and deliberate slowness not as aesthetic indulgence but as formal argument: this is how long they wait. Time on screen becomes testimony.</p>
+          <p data-t="temp-p1">The checkpoint is not only a spatial boundary; it is also a way of controlling time. Hours of waiting, the unpredictable click of a turnstile, and delays without explanation place Palestinian movement on a timetable determined by others. Helga Tawil-Souri compares this experience to <span class="kw">solitary confinement</span>, drawing attention to how time itself can become a form of confinement.</p>
+          <p data-t="temp-p2">This experience of time extends beyond the checkpoint. A <span class="kw">waiting room</span> at a permit office, hospital, or consulate can reproduce a similar suspension without the visible steel of the checkpoint. <span class="kw">Uncertainty</span> about a permit renewal also becomes a form of <em>anticipatory punishment</em>, where the effects of restriction are felt before any decision is made.</p>
+          <p data-t="temp-p3">Film allows us to consider what this waiting feels like over time. Through long takes, static cameras, and deliberate slowness, Palestinian filmmakers ask viewers to remain with the experience rather than move past it. Duration then becomes part of the film's political argument and a form of testimony.</p>
           <div class="category-grid">
             <div class="category-tag"><strong data-t="cat-waiting2">Waiting</strong><span data-t="cat-waiting2-def">the checkpoint queue as temporal weapon</span></div>
             <div class="category-tag"><strong data-t="cat-delay">Delay</strong><span data-t="cat-delay-def">permit processing as punishment</span></div>
@@ -953,7 +955,7 @@
           <div class="film-ref-card">
             <p class="film-ref-title">Divine Intervention (2002)</p>
             <p class="film-ref-dir">dir. Elia Suleiman</p>
-            <p class="film-ref-note" data-t="temp-film1">Waiting becomes absurdist comedy: static shots of checkpoint stillness accumulate into a political argument about temporal dispossession.</p>
+            <p class="film-ref-note" data-t="temp-film1">In <em>Divine Intervention</em>, Suleiman uses static shots and absurdist comedy to keep the viewer with the experience of waiting. The accumulation of these moments becomes an argument about the loss of control over time.</p>
           </div>
           <div class="film-ref-card">
             <p class="film-ref-title">3000 Nights (2015)</p>
@@ -983,9 +985,9 @@
       </div>
       <div class="content-grid wide">
         <div class="prose-block">
-          <p data-t="int-p1">Occupation does not stop at the checkpoint. It enters the <span class="kw">home</span> through night raids, through the surveillance of family members, through the impossibility of family reunification under permit regimes. It enters the <span class="kw">hospital</span> through permit denials that prevent patients from reaching care.</p>
-          <p data-t="int-p2">Palestinian women filmmakers are particularly attentive to this intimate register of surveillance. Where the checkpoint is legible as political space, the home, hospital, and kitchen are not - yet they are equally under occupation. Filming domesticity becomes an act of counter-mapping.</p>
-          <p data-t="int-p3">This attention constitutes what might be called a <em>politics of the ordinary</em>: the insistence that Palestinian daily life - love, family, food, labor - is both surveyable by power and irreducible to its surveillance logic.</p>
+          <p data-t="int-p1">Occupation does not stop at the checkpoint. It enters the <span class="kw">home</span> through night raids, the surveillance of family members, and permit restrictions that can prevent family reunification. It also shapes access to the <span class="kw">hospital</span> when permit denials prevent patients from reaching care.</p>
+          <p data-t="int-p2">Palestinian women filmmakers draw attention to these intimate spaces and to the ways occupation enters them. While a checkpoint may be immediately recognizable as a political space, a home, hospital, or kitchen can also be shaped by surveillance and control. Filming everyday life in these places becomes a way of mapping occupation differently.</p>
+          <p data-t="int-p3">Here, we can think about a <em>politics of the ordinary</em>: an attention to love, family, food, and labor as parts of Palestinian life that are shaped by power but cannot be reduced to it. These moments matter not because they escape occupation entirely, but because they show that life continues to exceed its limits.</p>
         </div>
         <div class="vocab-card">
           <h4 data-t="key-concepts">Key Concepts</h4>
@@ -1002,7 +1004,7 @@
           <div class="film-ref-card">
             <p class="film-ref-title">3000 Nights (2015)</p>
             <p class="film-ref-dir">dir. Mai Masri</p>
-            <p class="film-ref-note" data-t="int-film1">The prison becomes paradoxically domestic as Layal raises her baby inside. Maternity as refusal of carceral logic.</p>
+            <p class="film-ref-note" data-t="int-film1">In <em>3000 Nights</em>, Layal raises her baby inside an Israeli prison. Masri brings maternity into the carceral space, showing how care and connection persist within confinement.</p>
           </div>
           <div class="film-ref-card">
             <p class="film-ref-title">Farha (2021)</p>
@@ -1036,9 +1038,9 @@
       </div>
       <div class="content-grid wide">
         <div class="prose-block">
-          <p data-t="cin-p1">The camera is itself a surveillance technology. It records, classifies, archives. News footage of checkpoints often adopts the perspective of the watchtower: overhead, scanning, objectifying. The documentary impulse, to show, to witness, to expose, risks reproducing the very gaze it intends to critique.</p>
-          <p data-t="cin-p2">Palestinian women filmmakers develop what we might call <em><span class="gloss-term" tabindex="0">counter-surveillance aesthetics<span class="gloss-tooltip"><span class="gloss-tooltip-term">counter-surveillance aesthetics</span><span class="gloss-tooltip-def">Formal cinematic strategies that refuse to deploy the camera as an instrument of control, averted angles, ellipses, offscreen sound, deliberate withholding.</span><a class="gloss-tooltip-link" href="glossary.html#term-counter-surveillance-aesthetics">Full definition &rarr;</a></span></span></em>: formal strategies that acknowledge the camera's power while refusing to deploy it as an instrument of control. These include the <span class="kw">averted angle</span>, filming beside rather than from above; the <span class="kw">ellipsis</span>, cutting before the moment of violation; <span class="kw">offscreen sound</span>, the checkpoint heard but not shown.</p>
-          <p data-t="cin-p3">Suleiman's formulation is precise: occupation enters the film not as subject but as <em>condition of the image</em>. The counter-surveillance filmmaker does not photograph occupation, she photographs life under it, which is different.</p>
+          <p data-t="cin-p1">The camera itself can function as a technology of surveillance: it records, classifies, and archives. News footage of checkpoints can adopt the perspective of a watchtower, looking down and scanning the space below. This creates a tension in the desire to document and expose violence, since the camera can also reproduce the gaze it is trying to critique.</p>
+          <p data-t="cin-p2">Palestinian women filmmakers develop what I understand as <em><span class="gloss-term" tabindex="0">counter-surveillance aesthetics<span class="gloss-tooltip"><span class="gloss-tooltip-term">counter-surveillance aesthetics</span><span class="gloss-tooltip-def">Formal cinematic strategies that refuse to deploy the camera as an instrument of control, averted angles, ellipses, offscreen sound, deliberate withholding.</span><a class="gloss-tooltip-link" href="glossary.html#term-counter-surveillance-aesthetics">Full definition &rarr;</a></span></span></em>: formal choices that recognize the camera's power while refusing to use it only as an instrument of control. An <span class="kw">averted angle</span> films beside a subject rather than from above; an <span class="kw">ellipsis</span> cuts before a moment of violation; and <span class="kw">offscreen sound</span> allows the checkpoint to be heard without being shown.</p>
+          <p data-t="cin-p3">As Suleiman suggests, occupation can enter a film not as its subject but as a <em>condition of the image</em>. This distinction is important to my reading of these films: the camera may show occupation, but it also remains with the lives unfolding under it. Those lives cannot be understood only through the surveillance that surrounds them.</p>
           <div class="category-grid">
             <div class="category-tag"><strong data-t="cat-angle">Averted angle</strong><span data-t="cat-angle-def">refusing the overhead gaze</span></div>
             <div class="category-tag"><strong data-t="cat-ellipsis">Ellipsis</strong><span data-t="cat-ellipsis-def">cutting before violation</span></div>
@@ -1067,7 +1069,7 @@
           <div class="film-ref-card">
             <p class="film-ref-title">The Present (2020)</p>
             <p class="film-ref-dir">dir. Farah Nabulsi</p>
-            <p class="film-ref-note" data-t="cin-film1">The camera stays with Yusef's face, not the soldier's gun. The violence is formal: we hear it, register it, but the film refuses to give it the image it would want.</p>
+            <p class="film-ref-note" data-t="cin-film1">In <em>The Present</em>, Nabulsi keeps the camera on Yusef's face rather than the soldier's gun. We hear and register the violence, but the film asks us to remain with Yusef's experience of it.</p>
           </div>
           <div class="film-ref-card">
             <p class="film-ref-title">Divine Intervention (2002)</p>
@@ -1092,11 +1094,11 @@
       </div>
       <div class="content-grid wide">
         <div class="prose-block">
-          <p>The concept of the carceral continuum connects all the works in this archive. Hagar Kotef and Merav Amir's analysis shows that checkpoints are never neutral or uniform spaces but operate through gendered logics that position Palestinian women's bodies as especially vulnerable to state control. Strip searches, forced waiting, interrogation about family members, the demand to remove clothing, these are not incidental indignities but part of how occupation disciplines and humiliates Palestinian women by making their bodies the site through which power is enacted.</p>
-          <p>Shalhoub-Kevorkian's work on "<span class="gloss-term" tabindex="0">infiltrated intimacies<span class="gloss-tooltip"><span class="gloss-tooltip-term">infiltrated intimacies</span><span class="gloss-tooltip-def">Shalhoub-Kevorkian: the occupation of domestic and bodily space - night raids, surveillance of family members, governance of birth and reproductive decisions.</span><a class="gloss-tooltip-link" href="glossary.html#term-infiltrated-intimacies">Full definition &rarr;</a></span></span>" extends this analysis into the home. Occupation enters through night raids, through the surveillance of family members, through the impossibility of family reunification under permit regimes. Women live with a constant anticipation of intrusion - the late-night knock, the raid that disrupts the household, the interrogation that redraws the boundaries of privacy. Because Palestinian women artists inhabit these intimate spaces, they can witness from the inside: the fear after a raid, the emotional negotiations families make, the altered routines children develop, the sensory memories that linger after soldiers leave. These forms of knowledge never appear in military archives. They are structurally invisible.</p>
-          <p>The same cultural and religious norms that limit how Palestinian women appear in public create the exact blind spots that Israeli surveillance cannot reach. Browne's insight that surveillance is always racialized and gendered is crucial here: those blind spots become some of the most powerful counter-archival material in the archive. Palestinian women artists turn what surveillance is structurally unable to record into knowledge - <span class="gloss-term" tabindex="0">feminist witnessing<span class="gloss-tooltip"><span class="gloss-tooltip-term">feminist witnessing</span><span class="gloss-tooltip-def">An epistemological practice for seeing and preserving what the surveillance state cannot capture - the intimate, bodily, and relational dimensions of occupation.</span><a class="gloss-tooltip-link" href="glossary.html#term-feminist-witnessing">Full definition &rarr;</a></span></span> as epistemological practice and method for seeing, documenting, and preserving what the surveillance state is literally not designed to capture.</p>
-          <p>Masri witnesses through the body; Shibli witnesses through interior consciousness; Bisan Owda witnesses in real time through social media documentation, claiming the title of Hakawatiya - traditional Arabic oral storyteller - within the context of genocide to position her witnessing within a long tradition of Palestinian cultural memory-making. What they all share is a commitment to working in the spaces surveillance does not see, and turning those moments into records that matter politically.</p>
-          <p>This is how feminist witnessing opens space for imagining Palestinian futures - not by laying out a vision of liberation but by insisting again and again that Palestinian life exceeds what occupation tries to reduce it to. Haddad's formulation of sumud as a radical and daring act of imagination, aligned with Vizenor's concept of <span class="gloss-term" tabindex="0">survivance<span class="gloss-tooltip"><span class="gloss-tooltip-term">survivance</span><span class="gloss-tooltip-def">Vizenor: active presence over absence, the continuities of stories - aligned here with sumud as generative world-making rather than mere survival.</span><a class="gloss-tooltip-link" href="glossary.html#term-survivance">Full definition &rarr;</a></span></span> - active presence over absence, the continuities of stories - frames this generative dimension of the archive. The act of documentation is itself the imagination: not imagining a future abstractly, but insisting daily that there is a future in which this will be remembered and in which these filmmakers will have been witnesses, not just victims.</p>
+          <p>The carceral continuum helps connect the different spaces discussed in this archive. Hagar Kotef and Merav Amir's analysis shows that checkpoints do not operate as neutral or uniform spaces; they also work through gendered forms of control that make Palestinian women's bodies especially vulnerable. Strip searches, forced waiting, demands to remove clothing, and questions about family members are part of how power is exercised through the body.</p>
+          <p>Shalhoub-Kevorkian's work on "<span class="gloss-term" tabindex="0">infiltrated intimacies<span class="gloss-tooltip"><span class="gloss-tooltip-term">infiltrated intimacies</span><span class="gloss-tooltip-def">Shalhoub-Kevorkian: the occupation of domestic and bodily space - night raids, surveillance of family members, governance of birth and reproductive decisions.</span><a class="gloss-tooltip-link" href="glossary.html#term-infiltrated-intimacies">Full definition &rarr;</a></span></span>" extends this analysis into the home. Night raids, the surveillance of family members, and restrictions on family reunification show how occupation can enter spaces understood as private. Palestinian women artists can witness these experiences from within, including the fear after a raid, the negotiations families make, the changes in children's routines, and the memories that remain. These experiences are forms of knowledge that military archives are not structured to hold.</p>
+          <p>Simone Browne's understanding of surveillance as racialized and gendered is important to this reading. Cultural and religious norms can shape how Palestinian women appear in public, while also shaping what is visible to an outside observer. Rather than assuming that surveillance can capture the whole of these experiences, I look to <span class="gloss-term" tabindex="0">feminist witnessing<span class="gloss-tooltip"><span class="gloss-tooltip-term">feminist witnessing</span><span class="gloss-tooltip-def">An epistemological practice for seeing and preserving what the surveillance state cannot capture - the intimate, bodily, and relational dimensions of occupation.</span><a class="gloss-tooltip-link" href="glossary.html#term-feminist-witnessing">Full definition &rarr;</a></span></span> as a way to see, document, and preserve the intimate and relational knowledge that its records leave out.</p>
+          <p>Each artist approaches this witnessing differently. Masri works through the body, while Shibli attends to interior consciousness. Bisan Owda documents in real time through social media, claiming the title of Hakawatiya, or traditional Arabic oral storyteller, in the context of genocide. In different forms, their work creates records of Palestinian experience that matter politically and extend beyond what surveillance sees.</p>
+          <p>For me, feminist witnessing also opens space to think about Palestinian futures. It insists that Palestinian life is more than what occupation attempts to reduce it to. Haddad's understanding of sumud as a radical and daring act of imagination can be read alongside Vizenor's concept of <span class="gloss-term" tabindex="0">survivance<span class="gloss-tooltip"><span class="gloss-tooltip-term">survivance</span><span class="gloss-tooltip-def">Vizenor: active presence over absence, the continuities of stories - aligned here with sumud as generative world-making rather than mere survival.</span><a class="gloss-tooltip-link" href="glossary.html#term-survivance">Full definition &rarr;</a></span></span>, which centers active presence and the continuation of stories. Together, they help me think about documentation as a way of insisting that these experiences will be remembered and that the filmmakers are witnesses, not only victims.</p>
         </div>
         <div class="vocab-card">
           <h4 style="color:rgba(255,255,255,0.55);">Key Concepts</h4>
@@ -1209,7 +1211,7 @@
   </section>
 
   <!-- ACCORDION PANEL -->
-  <div class="wnm-panel" id="wnmPanel" role="region" aria-labelledby="wnmTrigger">
+  <div class="wnm-panel" id="wnmPanel" role="region" aria-labelledby="wnmTrigger" inert>
     <div class="wnm-panel-inner">
 
       <!-- Opening quote -->
@@ -1330,6 +1332,7 @@
       const open = wnmTrigger.getAttribute('aria-expanded') !== 'true';
       wnmTrigger.setAttribute('aria-expanded', String(open));
       wnmPanel.classList.toggle('open', open);
+      wnmPanel.inert = !open;
     });
   </script>
 </body>

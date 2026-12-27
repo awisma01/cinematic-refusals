@@ -115,15 +115,17 @@
     /* keep the mobile overlay under the nav when closed */
     .mobile-nav-overlay { z-index: 1250; }
   </style>
+  <link rel="stylesheet" href="css/editorial.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav class="topnav" aria-label="Main navigation">
     <a href="index.html" class="brand" data-t="brand">Cinematic Counter‑Cartographies</a>
     <div class="menu">
       <a href="index.html" data-t="nav-home">Home</a>
       <a href="map.html" data-t="nav-map">Map</a>
       <div class="nav-dropdown">
-        <a class="nav-dropdown-trigger active" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false" data-t="nav-archive">Archive <span class="nav-dropdown-arrow">▾</span></a>
+        <button type="button" class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false" data-t="nav-archive">Archive <span class="nav-dropdown-arrow" aria-hidden="true">▾</span></button>
         <div class="nav-dropdown-menu">
           <a href="analysis.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-t="nav-analysis">Visual Analysis</span><span class="nav-dropdown-item-desc" data-t="nav-analysis-desc">Film-by-film formal and spatial readings</span></a>
           <a href="surveillance-space.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-t="nav-surveillance">Surveillance Space</span><span class="nav-dropdown-item-desc" data-t="nav-surveillance-desc">Five typologies of occupation beyond the checkpoint</span></a>
@@ -136,11 +138,11 @@
     <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
   </nav>
   <div class="keffiyeh-stripe" aria-hidden="true"></div>
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="page-hero">
       <h1 class="page-title" data-t="page-title">What's <em>Not Mapped</em></h1>
       <div class="gold-rule"></div>
-      <p class="page-lead" data-t="page-lead">The politics of omission, the gaps in the archive, and the formal strategies of withholding that run through Palestinian women's cinema.</p>
+      <p class="page-lead" data-t="page-lead">Thinking through omission, the limits of this archive, and what Palestinian women filmmakers choose not to show.</p>
     </section>
 
     <div class="nm-outer">
@@ -152,38 +154,38 @@
       <div class="prose-card gold-left">
         <span class="prose-eyebrow" data-t="s1-eyebrow">The Argument</span>
         <h2 class="prose-heading" data-t="s1-heading">The <em>Politics of Omission</em></h2>
-        <p data-t="s1-p1">The title of this section names what may be the archive's most important methodological commitment. The politics of omission runs through every film analyzed here. Masri keeps the doctor's face out of focus in <em>3000 Nights</em>. Nabulsi keeps the camera on Yusef's face rather than the soldier's gun in <em>The Present</em>. Shibli's narrator in <em>Minor Detail</em> obsessively recovers an archive that chose not to record.</p>
-        <p data-t="s1-p2">These formal choices are not simply aesthetic. They constitute an epistemological claim: that not everything needs to be made visible to matter, that the right to opacity is a political right, and that the demand for total visibility is itself a form of colonial violence. Édouard Glissant's concept of opacity which is the ethical claim that not all lives need to be fully transparent to be worthy of respect, runs through the archive as both its subject and its formal principle.</p>
-        <p data-t="s1-p3">The counter-surveillance filmmaker does not photograph occupation. She photographs life under it, which is different. This archive is an attempt to trace that difference, across checkpoints, across decades, across the work of filmmakers who have insisted, film by film, that Palestinian life exceeds the frame occupation tries to put around it.</p>
+        <p data-t="s1-p1">What is left outside the frame matters to this project as much as what is shown. In <em>3000 Nights</em>, Masri keeps the doctor's face out of focus. In <em>The Present</em>, Nabulsi keeps the camera on Yusef's face rather than the soldier's gun. Shibli's narrator in <em>Minor Detail</em> works to recover a story that an official archive chose not to preserve.</p>
+        <p data-t="s1-p2">I read these choices as more than aesthetic decisions. Édouard Glissant's concept of opacity helps me think about the right not to be made fully visible or transparent to power. In this context, withholding can challenge the demand that Palestinian lives be exposed in order to matter.</p>
+        <p data-t="s1-p3">These filmmakers may show occupation, but their cameras also remain with life under it. That distinction is important to this archive because Palestinian life cannot be reduced to the structures that attempt to control it.</p>
       </div>
 
       <div class="prose-card teal-left">
         <span class="prose-eyebrow" data-t="s2-eyebrow">Formal Strategies</span>
         <h2 class="prose-heading" data-t="s2-heading">How Filmmakers <em>Withhold</em></h2>
-        <p data-t="s2-intro">Each film in the archive develops its own approach to what it refuses to show. The strategies below are not evasions; they are arguments made through formal choice, using the language of cinema to refuse the logic of surveillance.</p>
+        <p data-t="s2-intro">Each work approaches withholding differently. I consider these choices not as evasions, but as ways that form itself can make an argument about surveillance, witnessing, and what should remain outside the frame.</p>
         <div class="omission-grid">
-          <div class="omission-item"><p class="omission-film">3000 Nights</p><p class="omission-director">Masri, 2015</p><span class="omission-strategy" data-t="strat2">Defocusing</span><p class="omission-desc" data-t="strat2-desc">The doctor's face is not blurred but kept out of focus, reducing the medical encounter to anonymous hands. Medicine becomes an extension of the carceral system rather than a human act.</p></div>
-          <div class="omission-item"><p class="omission-film">The Present</p><p class="omission-director">Nabulsi, 2020</p><span class="omission-strategy" data-t="strat3">Averted angle</span><p class="omission-desc" data-t="strat3-desc">The camera stays on Yusef's face, not the soldier's gun. The violence is formal: heard and felt but refused the image it would want.</p></div>
-          <div class="omission-item"><p class="omission-film">When I Saw You</p><p class="omission-director">Jacir, 2012</p><span class="omission-strategy" data-t="strat4">Unresolved ending</span><p class="omission-desc" data-t="strat4-desc">We do not see whether Tarek crosses. The camera stays with uncertainty, refusing the narrative closure that would turn longing into a contained story.</p></div>
-          <div class="omission-item"><p class="omission-film">Minor Detail</p><p class="omission-director">Shibli, 2017</p><span class="omission-strategy" data-t="strat5">Counter-archival labor</span><p class="omission-desc" data-t="strat5-desc">The narrator recovers what the official archive treated as a minor detail. The novel's act of witnessing is inseparable from what the original record refused to preserve.</p></div>
+          <div class="omission-item"><p class="omission-film">3000 Nights</p><p class="omission-director">Masri, 2015</p><span class="omission-strategy" data-t="strat2">Defocusing</span><p class="omission-desc" data-t="strat2-desc">Masri keeps the doctor's face out of focus, leaving anonymous hands in view. I read this framing as showing medicine's place within the carceral system.</p></div>
+          <div class="omission-item"><p class="omission-film">The Present</p><p class="omission-director">Nabulsi, 2020</p><span class="omission-strategy" data-t="strat3">Averted angle</span><p class="omission-desc" data-t="strat3-desc">Nabulsi keeps the camera on Yusef's face rather than the soldier's gun. The violence remains present through sound and his response, without becoming the focus of the image.</p></div>
+          <div class="omission-item"><p class="omission-film">When I Saw You</p><p class="omission-director">Jacir, 2012</p><span class="omission-strategy" data-t="strat4">Unresolved ending</span><p class="omission-desc" data-t="strat4-desc">We do not see whether Tarek crosses. By staying with uncertainty, Jacir leaves his longing unresolved rather than containing it in an ending.</p></div>
+          <div class="omission-item"><p class="omission-film">Minor Detail</p><p class="omission-director">Shibli, 2017</p><span class="omission-strategy" data-t="strat5">Counter-archival labor</span><p class="omission-desc" data-t="strat5-desc">Shibli's narrator investigates what the official archive treated as a minor detail. Her work of witnessing begins with what that record failed to preserve.</p></div>
         </div>
       </div>
 
       <div class="prose-card gold-left">
         <span class="prose-eyebrow" data-t="s3-eyebrow">Gaps in This Archive</span>
         <h2 class="prose-heading" data-t="s3-heading">What <em>This Archive</em> Does Not Show</h2>
-        <p data-t="s3-intro">Every archive has limits. Part of being transparent about this project's methodology is naming what it cannot yet document, what it has chosen not to include, and what remains outside the frame of its current scope.</p>
+        <p data-t="s3-intro">Every archive has limits, and I want to be clear about this project's own boundaries. Some material remains outside its scope, while other parts are still incomplete and need further work.</p>
         <ul class="gap-list">
           <li data-marker="○" data-t="gap1">Five films in the archive: <em>Wajib</em>, <em>May in the Summer</em>, <em>The Teacher</em>, <em>All That's Left of You</em>, and <em>Pomegranates and Myrrh</em> do not yet have completed close readings. Their inclusion as placeholders names the archive's incompleteness rather than concealing it.</li>
           <li data-marker="○" data-t="gap2">The archive focuses on Palestinian women filmmakers, which means male directors whose work engages checkpoints, Elia Suleiman, Michel Khleifi, Hani Abu-Assad, appear only in supporting references rather than as primary subjects. That boundary is a methodological choice, not a claim that their work is less significant.</li>
           <li data-marker="○" data-t="gap3">The Container checkpoint appears in the geographic archive without film cross-references beyond archive footage with dates TBD. Its inclusion marks a site of control that has not yet received the cinematic attention Qalandiya and Rachel have.</li>
           <li data-marker="○" data-t="gap4">Documentary and social media documentation, including Bisan Owda's real-time witnessing, is referenced in the theoretical framework but not yet integrated as a formal archive category.</li>
-          <li data-marker="○" data-t="gap5">The bilingual Arabic/English translation currently covers the Surveillance Space page. The rest of the site remains English-only, which contradicts the project's commitment to refusing a single language of legibility.</li>
+          <li data-marker="○" data-t="gap5">Arabic translation remains incomplete across the site. Expanding it is an ongoing part of making this project accessible to the communities it is for.</li>
         </ul>
       </div>
 
       <div class="closing-card">
-        <p data-t="closing1">The counter-surveillance filmmaker does not photograph occupation. She photographs life under it. And this archive does not map everything about Palestinian cinema or Palestinian space. It maps how Palestinian women filmmakers have insisted, across twenty-five years and across the specific geography of checkpoint sites, that Palestinian life exceeds the frame occupation tries to put around it.</p>
+        <p data-t="closing1">This archive cannot map everything about Palestinian cinema or Palestinian space. What it can do is bring these films into conversation and consider how Palestinian women filmmakers show that life exceeds the frame occupation tries to place around it. I do not understand every gap as a failure; naming what is missing is also part of being accountable to the work that remains.</p>
       </div>
     </div>
   </main>
@@ -219,27 +221,27 @@
       'brand': 'Cinematic Counter&#8209;Cartographies',
       'eyebrow': '05 / 05',
       'page-title': "What's <em>Not Mapped</em>",
-      'page-lead': "The politics of omission, the gaps in the archive, and the formal strategies of withholding that run through Palestinian women's cinema.",
+      'page-lead': "Thinking through omission, the limits of this archive, and what Palestinian women filmmakers choose not to show.",
       'opening-quote': '"Occupation is total: it enters the film not as a subject but as a condition of the image."',
       's1-eyebrow': 'The Argument', 's1-heading': 'The <em>Politics of Omission</em>',
-      's1-p1': "The politics of omission runs through every film analyzed here. Masri keeps the doctor's face out of focus in <em>3000 Nights</em>. Nabulsi keeps the camera on Yusef's face rather than the soldier's gun in <em>The Present</em>. Shibli's narrator in <em>Minor Detail</em> obsessively recovers an archive that chose not to record.",
-      's1-p2': "These formal choices are not simply aesthetic. They constitute an epistemological claim: that not everything needs to be made visible to matter, that the right to opacity is a political right, and that the demand for total visibility is itself a form of colonial violence.",
-      's1-p3': "The counter-surveillance filmmaker does not photograph occupation. She photographs life under it, which is different.",
+      's1-p1': "What is left outside the frame matters to this project as much as what is shown. In <em>3000 Nights</em>, Masri keeps the doctor's face out of focus. In <em>The Present</em>, Nabulsi keeps the camera on Yusef's face rather than the soldier's gun. Shibli's narrator in <em>Minor Detail</em> works to recover a story that an official archive chose not to preserve.",
+      's1-p2': "I read these choices as more than aesthetic decisions. Édouard Glissant's concept of opacity helps me think about the right not to be made fully visible or transparent to power. In this context, withholding can challenge the demand that Palestinian lives be exposed in order to matter.",
+      's1-p3': "These filmmakers may show occupation, but their cameras also remain with life under it. That distinction is important to this archive because Palestinian life cannot be reduced to the structures that attempt to control it.",
       's2-eyebrow': 'Formal Strategies', 's2-heading': 'How Filmmakers <em>Withhold</em>',
-      's2-intro': "Each film in the archive develops its own approach to what it refuses to show. The strategies below are not evasions; they are arguments made through formal choice, using the language of cinema to refuse the logic of surveillance.",
-      'strat2': 'Defocusing', 'strat2-desc': "The doctor's face is not blurred but kept out of focus, reducing the medical encounter to anonymous hands. Medicine becomes an extension of the carceral system.",
-      'strat3': 'Averted angle', 'strat3-desc': "The camera stays on Yusef's face, not the soldier's gun. The violence is formal: heard and felt but refused the image it would want.",
-      'strat4': 'Unresolved ending', 'strat4-desc': "We do not see whether Tarek crosses. The camera stays with uncertainty, refusing the narrative closure that would turn longing into a contained story.",
-      'strat5': 'Counter-archival labor', 'strat5-desc': "The narrator recovers what the official archive treated as a minor detail. The novel's act of witnessing is inseparable from what the original record refused to preserve.",
+      's2-intro': "Each work approaches withholding differently. I consider these choices not as evasions, but as ways that form itself can make an argument about surveillance, witnessing, and what should remain outside the frame.",
+      'strat2': 'Defocusing', 'strat2-desc': "Masri keeps the doctor's face out of focus, leaving anonymous hands in view. I read this framing as showing medicine's place within the carceral system.",
+      'strat3': 'Averted angle', 'strat3-desc': "Nabulsi keeps the camera on Yusef's face rather than the soldier's gun. The violence remains present through sound and his response, without becoming the focus of the image.",
+      'strat4': 'Unresolved ending', 'strat4-desc': "We do not see whether Tarek crosses. By staying with uncertainty, Jacir leaves his longing unresolved rather than containing it in an ending.",
+      'strat5': 'Counter-archival labor', 'strat5-desc': "Shibli's narrator investigates what the official archive treated as a minor detail. Her work of witnessing begins with what that record failed to preserve.",
       'strat6': 'Static refusal', 'strat6-desc': "Static takes, no dialogue. The surveillance camera's own logic, fixed, patient, recording, is turned first into irony, then into poetry.",
       's3-eyebrow': 'Gaps in This Archive', 's3-heading': 'What <em>This Archive</em> Does Not Show',
-      's3-intro': "Every archive has limits. Part of being transparent about this project's methodology is naming what it cannot yet document.",
+      's3-intro': "Every archive has limits, and I want to be clear about this project's own boundaries. Some material remains outside its scope, while other parts are still incomplete and need further work.",
       'gap1': "Five films in the archive: <em>Wajib</em>, <em>May in the Summer</em>, <em>The Teacher</em>, <em>All That's Left of You</em>, and <em>Pomegranates and Myrrh</em> do not yet have completed close readings. Their inclusion as placeholders names the archive's incompleteness rather than concealing it.",
       'gap2': "The archive focuses on Palestinian women filmmakers, which means male directors whose work engages checkpoints appear only in supporting references. That boundary is a methodological choice, not a claim that their work is less significant.",
       'gap3': "The Container checkpoint appears in the geographic archive without film cross-references beyond archive footage with dates TBD.",
       'gap4': "Documentary and social media documentation, including Bisan Owda's real-time witnessing, is referenced in the theoretical framework but not yet integrated as a formal archive category.",
-      'gap5': "The bilingual Arabic/English translation currently covers the Surveillance Space page. The rest of the site remains English-only, which contradicts the project's commitment to refusing a single language of legibility.",
-      'closing1': "The counter-surveillance filmmaker does not photograph occupation, or at least that is not where her camera stays. She photographs life under it, and the longer I work with these films, the more that distinction feels like the whole argument. This archive maps how Palestinian women filmmakers have insisted, across twenty-five years, that Palestinian life exceeds the frame occupation tries to put around it. What is not mapped here is not absence. I want to be careful with that, because a gap can so easily read as a failure, and I don't read it that way. It is the ongoing work of an archive that understands its own incompleteness as part of its argument. The project continues."
+      'gap5': "Arabic translation remains incomplete across the site. Expanding it is an ongoing part of making this project accessible to the communities it is for.",
+      'closing1': "This archive cannot map everything about Palestinian cinema or Palestinian space. What it can do is bring these films into conversation and consider how Palestinian women filmmakers show that life exceeds the frame occupation tries to place around it. I do not understand every gap as a failure; naming what is missing is also part of being accountable to the work that remains."
     },
     ar: {
       'brand': 'الخرائط السينمائية المضادة',

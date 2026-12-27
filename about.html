@@ -398,15 +398,17 @@
 
   </style>
   <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/editorial.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav class="topnav" aria-label="Main navigation">
     <a href="index.html" class="brand">Cinematic Counter‑Cartographies</a>
     <div class="menu">
       <a href="index.html">Home</a>
       <a href="map.html">Map</a>
       <div class="nav-dropdown">
-        <a class="nav-dropdown-trigger" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">Archive <span class="nav-dropdown-arrow">▾</span></a>
+        <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">Archive <span class="nav-dropdown-arrow" aria-hidden="true">▾</span></button>
         <div class="nav-dropdown-menu">
           <a href="analysis.html" class="nav-dropdown-item">
             <span class="nav-dropdown-item-title">Visual Analysis</span>
@@ -434,12 +436,12 @@
   </nav>
   <div class="keffiyeh-stripe" aria-hidden="true"></div>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="page-hero">
       <p class="page-eyebrow" data-t="page-eyebrow">CHI Fellowship 2025–2026</p>
       <h1 class="page-title" data-t="page-title">About the <em>Project</em></h1>
       <div class="gold-rule"></div>
-      <p class="page-lead" data-t="page-lead">A digital humanities research project mapping cinematic resistance in Palestinian women's filmmaking.</p>
+      <p class="page-lead" data-t="page-lead">A digital humanities project tracing cinematic refusal in Palestinian women's filmmaking.</p>
     </section>
 
     <div class="about-outer">
@@ -448,9 +450,9 @@
       <div class="about-card gold-left">
         <span class="card-eyebrow" data-t="summary-eyebrow">Project Summary</span>
         <h2 class="card-title" data-t="summary-title">Cinematic <em>Counter-Cartographies</em></h2>
-        <p>This project maps how Palestinian women filmmakers, principally Mai Masri, Annemarie Jacir, and Farah Nabulsi, create counter-cartographies through their cinematic treatment of Israeli checkpoints and surveillance infrastructure. Drawing on films released between 2000 and 2025, it argues that film and literature function as complementary counter-cartographic methods: while film captures the materiality of carceral space through architecture, movement, framing, and sound design, literature maps what surveillance cannot document, which is the interior consciousness, embodied memory, and emotional labor that sustain Palestinian life under occupation.</p>
-        <p>Central to the project is the concept of <em>sumud</em>, Palestinian steadfastness and creative persistence, as both a lived philosophy and an analytical framework. The digital archive tracks how sumud operates not as passive endurance but as active spatial, temporal, and cinematic refusal.</p>
-        <p>Methodologically, this is a digital humanities project that combines close formal analysis of film and literary texts with counter-cartographic spatial theory. Each checkpoint functions as a case study: a site that can be mapped geographically, traced across the film archive, and analyzed for how different directors film the same space differently over time. The digital format allows those three registers such as geography, archive, and analysis to exist in conversation rather than in sequence.</p>
+        <p>In this project, I trace how Palestinian women filmmakers, principally Mai Masri, Annemarie Jacir, and Farah Nabulsi, create counter-cartographies through their treatment of Israeli checkpoints and surveillance infrastructure. Drawing on films released between 2000 and 2025, I bring film and literature into conversation as complementary ways of mapping. Film attends to the materiality of carceral space through architecture, movement, framing, and sound; literature helps me consider what surveillance cannot document: interior consciousness, embodied memory, and the emotional labor that sustains Palestinian life under occupation.</p>
+        <p>Central to this work is <em>sumud</em>, Palestinian steadfastness and creative persistence, which I approach as both a lived philosophy and an analytical framework. The archive asks how sumud appears not only as endurance, but also as active spatial, temporal, and cinematic refusal.</p>
+        <p>Methodologically, I bring close readings of film and literature into conversation with counter-cartographic spatial theory. A checkpoint can be approached as a geographic site, traced through the archive, and considered through the different ways filmmakers represent it over time. The digital format allows these forms of reading to exist alongside one another, rather than treating the map as separate from the analysis.</p>
       </div>
 
       <!-- THEORETICAL FRAMEWORK -->
@@ -459,16 +461,16 @@
         <h2 class="card-title" data-t="theory-title">Scholarly <em>Foundations</em></h2>
 
         <p style="font-family:'Oswald',sans-serif;font-size:0.72rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--teal);margin:0 0 0.6rem;">Counter-Cartography and the Production of Space</p>
-        <p>Henri Lefebvre's challenge to move beyond static definitions of space, to see it as a contested product of social relations and power, is foundational here. Palestinian artists are not only contesting space but creating new imaginaries and alternative forms of spatial knowledge that surveillance infrastructures cannot capture. De Certeau's complementary formulation that "what the map cuts up, the story cuts across" positions Palestinian film and literature as acts of spatial refusal: by refusing the spatial logics imposed by occupation, these artists narrate space differently, and the act of re-narration becomes a form of political resistance. Eyal Weizman's concept of the "politics of verticality" in <em>Hollow Land</em> extends this framework materially, theorizing how Israeli control operates three-dimensionally through checkpoint infrastructure, settlement patterns, and aerial surveillance.</p>
+        <p>Henri Lefebvre's understanding of space as a product of social relations and power is foundational to this project. Palestinian artists do not only contest the spaces shaped by occupation; they also create different ways of knowing and imagining them. Michel de Certeau's formulation that "what the map cuts up, the story cuts across" helps me consider film and literature as forms of spatial refusal. Eyal Weizman's "politics of verticality" in <em>Hollow Land</em> extends this framework by showing how Israeli control operates three-dimensionally through checkpoints, settlements, and aerial surveillance.</p>
 
         <p style="font-family:'Oswald',sans-serif;font-size:0.72rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--teal);margin:1.2rem 0 0.6rem;">Surveillance, Race, and the Gendered Gaze</p>
-        <p>Simone Browne's <em>Dark Matters</em> provides the critical lens for understanding how surveillance is always racialized and always gendered, operating differently on different bodies and creating blind spots precisely through those differences. Palestinians do not experience surveillance uniformly: their racialization under occupation produces different levels of scrutiny and forms of vulnerability, and these asymmetries are precisely what Palestinian women filmmakers make visible. Julie Peteet's <em>Space and Mobility in Palestine</em> centers the everyday Palestinian body, showing how the permit system, road closures, and checkpoints are designed to control Palestinian mobility, and through that control, Palestinian life. Peteet's concept of "carceral time", time weaponized through delay, is particularly important for understanding how Palestinian cinema uses duration as a formal argument.</p>
+        <p>Simone Browne's <em>Dark Matters</em> provides a way to think about surveillance as racialized and gendered, rather than as an experience that affects every body in the same way. This matters to my reading of Palestinian women filmmakers and the different forms of scrutiny and vulnerability their films bring into view. Julie Peteet's <em>Space and Mobility in Palestine</em> centers the Palestinian body within systems of permits, road closures, and checkpoints. Her discussion of "carceral time" also helps me consider how delay and duration become formal arguments in cinema.</p>
 
         <p style="font-family:'Oswald',sans-serif;font-size:0.72rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--teal);margin:1.2rem 0 0.6rem;">Sumud: Steadfastness as Analytical Framework</p>
-        <p>Lena Meari's theorization of sumud is central to this project. For Meari, sumud is not passive endurance but active political confrontation, a "political being/becoming and continuous engagement with the flows and constraints of the colonial situation." Jane Busse advances this through her concept of "sumud as a spatial quotidian practice," showing how Palestinians generate alternative spatial knowledge simply by living and creating within occupied space. Saleem Haddad's three-part understanding of sumud, as record-keeping and revitalization, as bearing witness and collective memory, and as a radical and daring act of imagination, organizes the project's analytical framework. Palestinian women filmmakers do all three things simultaneously: they preserve, they witness, and they imagine.</p>
+        <p>Lena Meari's work on sumud is central to this project. For Meari, sumud is not passive endurance but active political confrontation, a "political being/becoming and continuous engagement with the flows and constraints of the colonial situation." Jane Busse's "sumud as a spatial quotidian practice" helps me understand how Palestinians create spatial knowledge through everyday life. I also draw on Saleem Haddad's account of sumud as record-keeping, witnessing and collective memory, and a radical act of imagination. Together, these approaches help me read how filmmakers preserve, witness, and imagine.</p>
 
         <p style="font-family:'Oswald',sans-serif;font-size:0.72rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--teal);margin:1.2rem 0 0.6rem;">Feminist Witnessing</p>
-        <p>Maria Lugones' concept of faithful witnessing frames this project's feminist methodology. To witness faithfully is an active political commitment: standing with oppressed people against powerful institutions, recognizing resistance even when it goes against the grain of dominant common sense, and refusing the narrow worldview that siding with oppression demands. Yomaira Figueroa-Vásquez extends Lugones' thinking by showing how cultural production not only represents faithful witnessing but performs it, literature and film becoming sites where artists build counter-archival records that dominant systems are not structured to recognize. Nadera Shalhoub-Kevorkian's concept of "infiltrated intimacies" shifts the focus from visible militarized spaces into the deeply private zones of Palestinian women's lives, showing how occupation shapes daily routines, relationships, safety, and reproductive decisions. Because women inhabit these intimate spaces, they can witness from the inside, capturing forms of knowledge that neither counter-cartography nor the checkpoint camera can hold.</p>
+        <p>Maria Lugones' concept of faithful witnessing frames my feminist methodology as an active commitment to recognizing resistance and standing with oppressed people. Yomaira Figueroa-Vásquez extends this thinking by considering how cultural production can perform witnessing and build records that dominant archives are not structured to recognize. Nadera Shalhoub-Kevorkian's "infiltrated intimacies" brings this attention into Palestinian women's daily lives, relationships, safety, and reproductive decisions. These approaches help me ask what women artists witness from within intimate spaces, and what those forms of knowledge make visible beyond the checkpoint camera.</p>
       </div>
 
       <!-- RESEARCH QUESTIONS -->
@@ -579,7 +581,7 @@
         <div class="researcher-grid" style="display:grid;grid-template-columns:180px 1fr;gap:2rem;align-items:start;">
           <div style="display:flex;justify-content:center;">
             <div style="width:180px;height:180px;border-radius:50%;overflow:hidden;border:3px solid var(--gold);background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;">
-              <img src="../assets/images/yoyo1.jpeg" alt="Ayaat Ismail" onerror="this.style.display='none';this.parentElement.querySelector('.img-placeholder').style.display='flex';" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;">
+              <img src="assets/images/yoyo1.jpeg" alt="Ayaat Ismail" onerror="this.style.display='none';this.parentElement.querySelector('.img-placeholder').style.display='flex';" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;">
               <div class="img-placeholder" style="display:none;flex-direction:column;align-items:center;gap:0.5rem;opacity:0.4;">
                 <span style="font-size:3rem;">◎</span>
                 <span style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--teal);text-align:center;">Photo<br>coming soon</span>
@@ -588,10 +590,10 @@
           </div>
           <div>
             <p data-t="researcher-bio">
-              I am a PhD student and CHI Fellow at Michigan State University, specializing in Women and Gender Studies and working at the intersection of digital humanities, Palestinian film studies, and feminist surveillance theory. I also hold certificates in Film Studies, Global Studies, and Digital Humanities. My research centers on Palestinian women filmmakers and the formal strategies through which cinema refuses, rather than simply documents, occupation. I am particularly interested in what feminist witnessing makes legible that conventional archives cannot hold.
+              I am a PhD student and CHI Fellow at Michigan State University, specializing in Women and Gender Studies and working across digital humanities, Palestinian film studies, and feminist surveillance theory. I also hold certificates in Film Studies, Global Studies, and Digital Humanities.
             </p>
             <p data-t="researcher-bio2">
-              <em>Cinematic Counter-Cartographies</em> is my most recent and major digital project, an attempt to do scholarship in a form that matches my core argument: that space, story, and resistance cannot be separated. Through this work, I aim to show how digital humanities can illuminate the creative and political strategies of Palestinian women filmmakers, making visible the forms of knowledge and resistance that often remain outside traditional archives.
+              My research centers Palestinian women filmmakers and the formal choices through which cinema can refuse, rather than only document, occupation. <em>Cinematic Counter-Cartographies</em> brings that research into a digital form because I understand space, story, and resistance as connected. I am especially interested in what feminist witnessing helps us see and what conventional archives cannot hold.
             </p>
             <ul style="margin:1.2rem 0 0 0;padding:0 0 0 1.2em;font-size:1rem;color:rgba(232,245,240,0.8);list-style:square;">
               <li><strong>Certificates:</strong> Film Studies, Global Studies, Digital Humanities</li>
@@ -621,28 +623,6 @@
     });
     document.getElementById('scrollTopBtn').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
   
-    // Archive dropdown - click toggle for mobile, hover handles desktop
-    (function() {
-      var trigger = document.querySelector('.nav-dropdown-trigger');
-      var dropdown = document.querySelector('.nav-dropdown');
-      if (!trigger || !dropdown) return;
-      trigger.addEventListener('click', function(e) {
-        e.stopPropagation();
-        var isOpen = dropdown.classList.contains('open');
-        dropdown.classList.toggle('open', !isOpen);
-        trigger.setAttribute('aria-expanded', String(!isOpen));
-      });
-      document.addEventListener('click', function() {
-        dropdown.classList.remove('open');
-        trigger.setAttribute('aria-expanded', 'false');
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-          dropdown.classList.remove('open');
-          trigger.setAttribute('aria-expanded', 'false');
-        }
-      });
-    })();
   </script>
 <!-- MOBILE NAV OVERLAY -->
   <div class="mobile-nav-overlay" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation">
@@ -662,39 +642,13 @@
     </nav>
   </div>
 
-  <!-- MOBILE NAV JS -->
-  <script>
-    (function() {
-      var btn    = document.getElementById('navHamburger');
-      var nav    = document.getElementById('mobileNav');
-      var close  = document.getElementById('mobileNavClose');
-      if (!btn || !nav) return;
-      function openNav() {
-        nav.classList.add('open');
-        btn.classList.add('open');
-        btn.setAttribute('aria-expanded','true');
-        document.body.style.overflow = 'hidden';
-      }
-      function closeNav() {
-        nav.classList.remove('open');
-        btn.classList.remove('open');
-        btn.setAttribute('aria-expanded','false');
-        document.body.style.overflow = '';
-      }
-      btn.addEventListener('click', openNav);
-      if (close) close.addEventListener('click', closeNav);
-      nav.addEventListener('click', function(e) { if (e.target === nav) closeNav(); });
-      document.addEventListener('keydown', function(e) { if (e.key==='Escape') closeNav(); });
-    })();
-  </script>
-
   <script>
   /* ── TRANSLATIONS (about page) ─────────────────────────────── */
   const T_ABOUT = {
     en: {
       'page-eyebrow':     'CHI Fellowship 2025–2026',
       'page-title':       'About the <em>Project</em>',
-      'page-lead':        'A digital humanities research project mapping cinematic resistance in Palestinian women’s filmmaking.',
+      'page-lead':        'A digital humanities project tracing cinematic refusal in Palestinian women’s filmmaking.',
       'summary-eyebrow':  'Project Summary',
       'summary-title':    'Cinematic <em>Counter-Cartographies</em>',
       'theory-eyebrow':   'Theoretical Framework',
@@ -705,8 +659,8 @@
       'fellow-title':     'Fellowship <em>Details</em>',
       'researcher-eyebrow': 'The Researcher',
       'researcher-title': 'Ayaat <em>Ismail</em>',
-      'researcher-bio':   'I am a PhD student and CHI Fellow at Michigan State University, working at the intersection of digital humanities, Palestinian film studies, and feminist surveillance theory. <em>Cinematic Counter-Cartographies</em> is my first major digital project which is an attempt to do scholarship in a form that matches the argument: that space, story, and resistance cannot be separated.',
-      'researcher-bio2':  'My research centers Palestinian women filmmakers and the formal strategies through which cinema refuses, rather than simply documents, occupation. I am particularly interested in what feminist witnessing makes legible that conventional archives cannot hold.',
+      'researcher-bio':   'I am a PhD student and CHI Fellow at Michigan State University, specializing in Women and Gender Studies and working across digital humanities, Palestinian film studies, and feminist surveillance theory. I also hold certificates in Film Studies, Global Studies, and Digital Humanities.',
+      'researcher-bio2':  'My research centers Palestinian women filmmakers and the formal choices through which cinema can refuse, rather than only document, occupation. <em>Cinematic Counter-Cartographies</em> brings that research into a digital form because I understand space, story, and resistance as connected. I am especially interested in what feminist witnessing helps us see and what conventional archives cannot hold.',
     },
     ar: {
       'page-eyebrow':     'زمالة CHI 2025–2026',

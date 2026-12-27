@@ -339,8 +339,10 @@
     /* keep mobile overlay under the nav when closed */
     .mobile-nav-overlay { z-index: 1250; }
   </style>
+  <link rel="stylesheet" href="css/editorial.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <nav class="topnav" aria-label="Main navigation">
     <a href="index.html" class="brand">Cinematic Counter&#8209;Cartographies</a>
@@ -348,7 +350,7 @@
       <a href="index.html">Home</a>
       <a href="map.html">Map</a>
       <div class="nav-dropdown">
-        <a class="nav-dropdown-trigger active" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">Archive <span class="nav-dropdown-arrow">&#9662;</span></a>
+        <button type="button" class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">Archive <span class="nav-dropdown-arrow" aria-hidden="true">&#9662;</span></button>
         <div class="nav-dropdown-menu">
           <a href="analysis.html" class="nav-dropdown-item">
             <span class="nav-dropdown-item-title">Visual Analysis</span>
@@ -376,12 +378,12 @@
   </nav>
   <div class="keffiyeh-stripe" aria-hidden="true"></div>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="page-hero">
       <p class="page-eyebrow">Key Terms</p>
       <h1 class="page-title"><em>Glossary</em></h1>
       <div class="gold-rule"></div>
-      <p class="page-lead">Theoretical concepts, spatial frameworks, and critical vocabulary used across this archive. Terms marked with a dotted underline in the analysis pages link back here.</p>
+      <p class="page-lead">These are the concepts I return to throughout the archive. I bring them together here to explain the ideas behind my readings and how they help me think about film, space, and surveillance. Dotted terms in the analysis pages link back to their definitions.</p>
     </section>
 
     <!-- STICKY CONTROLS -->
@@ -427,8 +429,8 @@
               <span class="term-category political">Political</span>
               <span class="term-source">Peteet; Tawil-Souri</span>
             </div>
-            <p class="term-def">The penalty extracted before any formal act of punishment: the condition of living under constant threat, delay, and uncertainty. At Israeli checkpoints, the unpredictability of crossing times, the possibility of being turned back, and the revocation of permits all constitute forms of punishment that precede any specific violation. Palestinian life under occupation is shaped by this anticipatory logic.</p>
-            <p class="term-usage"><strong>In the archive</strong><em>The Present</em> (Nabulsi, 2020) enacts anticipatory punishment through duration: Yusef sleeps on cardboard the night before to hold his place in line, absorbing the penalty of the checkpoint before he has done anything at all.</p>
+            <p class="term-def">Anticipatory punishment describes the costs imposed before any formal act of punishment. At Israeli checkpoints, uncertain crossing times, the possibility of being turned back, and the loss of permits shape daily life even when no specific violation has occurred. The threat of delay or refusal becomes part of how Palestinians must plan their movements.</p>
+            <p class="term-usage"><strong>In the archive</strong> In <em>The Present</em> (Nabulsi, 2020), Yusef sleeps on cardboard to hold his place in line. The time he spends waiting shows how the checkpoint makes demands on him before he reaches it.</p>
           </div>
 
           <div class="term-card" id="term-anticipatory-surveillance" data-cat="political">
@@ -437,8 +439,8 @@
               <span class="term-category political">Political</span>
               <span class="term-source">Tawil-Souri; Tilley</span>
             </div>
-            <p class="term-def">Control enacted before any physical encounter: through databases, permit systems, and classification systems that determine movement long before a body reaches a checkpoint. The Israeli permit regime, color-coded ID system, and population registry are instruments of anticipatory surveillance. The checkpoint's power begins in an office, not at a gate.</p>
-            <p class="term-usage"><strong>In the archive</strong> The Surveillance Space framework maps anticipatory surveillance as Digital Space, the most invisible and perhaps most powerful form of colonial control.</p>
+            <p class="term-def">Anticipatory surveillance is control exercised before a physical encounter. Databases, permits, and classifications shape who can move and where before a person reaches a checkpoint. The Israeli permit regime, color-coded ID system, and population registry help us see how the checkpoint's reach extends beyond its gate.</p>
+            <p class="term-usage"><strong>In the archive</strong> I use Digital Space in the Surveillance Space framework to consider these less visible systems of control alongside the physical checkpoint.</p>
           </div>
 
           <div class="term-card" id="term-aesthetics-of-urgency" data-cat="cinematic">
@@ -492,8 +494,8 @@
               <span class="term-category spatial">Spatial</span>
               <span class="term-source">Peteet, Space and Mobility in Palestine</span>
             </div>
-            <p class="term-def">Time weaponized through delay: hours of waiting at checkpoints, unpredictable crossing schedules, permit renewal timelines, and the arbitrary extension of detention. Peteet argues that the reorganization of Palestinian time around waiting and uncertainty is itself a form of discipline. It teaches Palestinians that their time is not their own. The checkpoint controls not just where Palestinians go but when.</p>
-            <p class="term-usage"><strong>In the archive</strong> <em>The Present</em> (Nabulsi, 2020) uses carceral time as its central formal argument. The film compresses an entire day into a single errand that should take minutes, showing how the checkpoint swallows ordinary life.</p>
+            <p class="term-def">Carceral time describes how delay becomes a means of control: waiting at checkpoints, facing unpredictable crossing schedules, renewing permits, or experiencing the arbitrary extension of detention. Peteet argues that organizing Palestinian time around waiting and uncertainty is itself a form of discipline. The checkpoint controls not only where people can go, but also when.</p>
+            <p class="term-usage"><strong>In the archive</strong> In <em>The Present</em> (Nabulsi, 2020), an ordinary errand occupies an entire day. The film's attention to waiting makes carceral time part of its account of everyday life.</p>
           </div>
 
           <div class="term-card" id="term-counter-cartography" data-cat="spatial">
@@ -502,8 +504,8 @@
               <span class="term-category spatial">Spatial</span>
               <span class="term-source">de Certeau; Lefebvre</span>
             </div>
-            <p class="term-def">The practice of representing space in ways that refuse or contest official cartographic power. De Certeau writes that "what the map cuts up, the story cuts across": the map produces space as administered and controlled, while narrative and film substitute an embodied, relational, lived geography. Palestinian cultural production is counter-cartographic insofar as it narrates the land from within rather than surveying it from above.</p>
-            <p class="term-usage"><strong>In the archive</strong> <em>Salt of This Sea</em> (Jacir, 2008) is the archive's most explicitly counter-cartographic film. Jacir films West Bank roads as both beautiful and militarized, refusing the military map's reduction of Palestinian geography to security zones.</p>
+            <p class="term-def">Counter-cartography represents space in ways that challenge official maps and the power they exercise. De Certeau writes that "what the map cuts up, the story cuts across": where a map can divide and administer space, stories and films can show how that space is lived. In this project, I use the term to think about Palestinian accounts of land from within rather than only from above.</p>
+            <p class="term-usage"><strong>In the archive</strong> In <em>Salt of This Sea</em> (Jacir, 2008), the West Bank's roads appear as both beautiful and militarized. I read these images as a way of mapping Palestinian geography beyond the military map's security zones.</p>
           </div>
 
           <div class="term-card" id="term-counter-surveillance-aesthetics" data-cat="cinematic">
@@ -512,8 +514,8 @@
               <span class="term-category cinematic">Cinematic</span>
               <span class="term-source">Project framework</span>
             </div>
-            <p class="term-def">Formal cinematic strategies that acknowledge the camera's power while refusing to deploy it as an instrument of control. These include the averted angle (filming beside rather than from above), the ellipsis (cutting before the moment of violation), offscreen sound (the checkpoint heard but not shown), and deliberate withholding. Counter-surveillance aesthetics constitute a political argument made through form rather than content.</p>
-            <p class="term-usage"><strong>In the archive</strong> The Surveillance Space page maps five modes of counter-surveillance aesthetics across the film archive.</p>
+            <p class="term-def">I use counter-surveillance aesthetics to describe formal choices that recognize the camera's power without using it as an instrument of control. These can include an averted angle, an ellipsis that cuts before a violation, offscreen sound, or deliberate withholding. Each choice raises a question about what the camera shows and how it looks.</p>
+            <p class="term-usage"><strong>In the archive</strong> The Surveillance Space page considers five spatial modes alongside these cinematic strategies.</p>
           </div>
 
           <div class="term-card" id="term-chain-of-provenance" data-cat="theoretical">
@@ -570,8 +572,8 @@
               <span class="term-category feminist">Feminist</span>
               <span class="term-source">Lugones; Figueroa-Vásquez; Shalhoub-Kevorkian</span>
             </div>
-            <p class="term-def">An epistemological practice and method for seeing, documenting, and preserving what the surveillance state is not designed to capture: the interrogations, endless waiting, strip searches, verbal harassment, and the many ways occupation infiltrates domestic, emotional, and relational life. Feminist witnessing turns privacy into counter-archival material. It is not simply a woman's perspective on occupation but a distinct way of knowing what dominant archives exclude.</p>
-            <p class="term-usage"><strong>In the archive</strong> <em>3000 Nights</em> (Masri) witnesses through the body; <em>Minor Detail</em> (Shibli) through interior consciousness; Bisan Owda through real-time social media documentation.</p>
+            <p class="term-def">Feminist witnessing is a way of knowing, documenting, and preserving experiences that surveillance and dominant archives can leave out. It attends to interrogation, waiting, strip searches, and harassment, as well as the ways occupation enters domestic, emotional, and relational life. It is not simply a woman's perspective on occupation; it is a method for attending to what those archives exclude.</p>
+            <p class="term-usage"><strong>In the archive</strong> I consider how <em>3000 Nights</em> (Masri) witnesses through the body, <em>Minor Detail</em> (Shibli) through interior consciousness, and Bisan Owda through real-time social media documentation.</p>
           </div>
 
           <div class="term-card" id="term-forensic-image" data-cat="political">
