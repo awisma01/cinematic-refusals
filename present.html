@@ -6,63 +6,8 @@
   <title>The Present - Cinematic Counter-Cartographies</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Oswald:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root { --gold:#c08e49;--teal:#6fe7c1;--nav-h:70px; }
-    html { scroll-behavior:smooth; }
-    body { margin:0;background:linear-gradient(160deg,#1b3c34 0%,#2a5c4c 30%,#357a5a 60%,#23634c 100%);background-attachment:fixed;color:#e8f5f0;font-family:'Cormorant Garamond',Georgia,serif;min-height:100vh;overflow-x:hidden; }
-    html[lang="ar"] body { font-family:'Amiri','Cormorant Garamond',Georgia,serif; }
-    body::before { content:"";position:fixed;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,255,180,0.012) 3px,rgba(0,255,180,0.012) 4px);pointer-events:none;z-index:0; }
-    .topnav { position:sticky;top:0;z-index:1300;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:linear-gradient(180deg,rgba(10,35,33,.98),rgba(10,35,33,.95));box-shadow:0 2px 20px rgba(0,0,0,.3);direction:ltr!important; }
-    .topnav .brand { color:var(--gold);font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:600;letter-spacing:.5px;text-decoration:none; }
-    .topnav .menu { display:flex;gap:.5rem;align-items:center; }
-    .topnav .menu a,.nav-dropdown-trigger { color:#eaf7f2;font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:500;letter-spacing:.3px;text-decoration:none; }
-    .topnav .menu>a { padding:.55rem 1rem;border-radius:6px; }
-    .topnav .menu a:hover,.topnav .menu a.active,.nav-dropdown-trigger:hover { color:var(--gold);background:rgba(230,169,58,.2); }
-    .nav-dropdown { position:relative; }
-    .nav-dropdown-trigger { display:flex;align-items:center;gap:.35rem;padding:.55rem 1rem;border:0;border-radius:6px;background:none;cursor:pointer; }
-    .nav-dropdown-menu { position:absolute;top:calc(100% + 8px);right:0;z-index:1400;min-width:260px;padding:.5rem;border:1px solid rgba(230,169,58,.25);border-radius:12px;background:rgba(8,28,26,.98);opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .22s,transform .22s; }
-    .nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown.open .nav-dropdown-menu { opacity:1;pointer-events:auto;transform:translateY(0); }
-    .nav-dropdown-item { display:flex;flex-direction:column;gap:.2rem;padding:.8rem 1rem;border-radius:8px;color:inherit;text-decoration:none; }
-    .nav-dropdown-item:hover { background:rgba(230,169,58,.1); }
-    .nav-dropdown-item-title { color:#e8f5f0;font-family:'Oswald',sans-serif; }
-    .nav-dropdown-item-desc { color:rgba(232,245,240,.65);font-family:'IBM Plex Mono',monospace;font-size:.67rem; }
-    .keffiyeh-stripe { height:8px;background:repeating-linear-gradient(90deg,#000 0,#000 20px,#ce1126 20px,#ce1126 40px,#007a3d 40px,#007a3d 60px,#fff 60px,#fff 80px); }
-    .page-hero { position:relative;z-index:1;padding:5.5rem 2rem 3rem;text-align:center; }
-    .page-eyebrow { margin:0 0 1rem;color:var(--teal);font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase; }
-    .page-title { margin:0;color:#e8f5f0;font-size:clamp(3rem,8vw,6rem);font-weight:700;line-height:1.05; }
-    .page-title em { color:var(--gold); }
-    .page-subtitle { max-width:760px;margin:1.25rem auto 0;color:rgba(232,245,240,.78);font-size:clamp(1.15rem,2.4vw,1.5rem);font-style:italic; }
-    .gold-rule { width:70px;height:2px;margin:1.6rem auto;background:linear-gradient(90deg,transparent,var(--gold),transparent); }
-    main { position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 1.5rem 5rem; }
-    .film-layout { display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:1.5rem;align-items:start; }
-    .film-video,.film-details,.analysis-card { border:1px solid rgba(111,231,193,.16);border-radius:14px;background:rgba(8,28,26,.62);box-shadow:0 12px 40px rgba(0,0,0,.2); }
-    .film-video { overflow:hidden; }
-    .film-video img { display:block;width:100%;aspect-ratio:16/9;background:#07110f;object-fit:contain; }
-    .film-caption { margin:0;padding:.8rem 1rem;color:rgba(232,245,240,.7);font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em; }
-    .film-details { padding:1.6rem; }
-    .film-details h2,.analysis-card h2 { margin:0 0 1rem;color:#e8f5f0;font-size:1.65rem; }
-    .metadata { margin:0; }
-    .metadata div { padding:.8rem 0;border-top:1px solid rgba(255,255,255,.09); }
-    .metadata dt { color:var(--teal);font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase; }
-    .metadata dd { margin:.25rem 0 0;color:#e8f5f0;font-size:1.15rem; }
-    .analysis-card { margin-top:1.5rem;padding:clamp(1.4rem,4vw,2.5rem); }
-    .analysis-card h2 { margin-top:1.8rem; }
-    .analysis-card h2:first-child { margin-top:0; }
-    .analysis-card p { margin:.8rem 0;color:#e8f5f0;font-size:1.16rem;line-height:1.8; }
-    .checkpoint-list { margin:.75rem 0 0;padding-left:1.25rem;color:#e8f5f0;font-size:1.1rem;line-height:1.8; }
-    .page-links { display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem; }
-    .page-link { display:inline-block;padding:.65rem 1rem;border:1px solid rgba(111,231,193,.35);border-radius:6px;color:var(--teal);font-family:'Oswald',sans-serif;letter-spacing:.06em;text-decoration:none;transition:all .2s; }
-    .page-link:hover { border-color:var(--gold);color:var(--gold);background:rgba(230,169,58,.08); }
-    .footer { position:relative;z-index:1;padding:1.8rem 1rem;text-align:center;color:rgba(232,245,240,.65);font-family:'IBM Plex Mono',monospace;font-size:.72rem;line-height:2; }
-    @media(max-width:760px) {
-      .topnav { padding:1rem 1.2rem; }
-      .topnav .brand { font-size:1.05rem; }
-      .film-layout { grid-template-columns:1fr; }
-      .page-hero { padding:4rem 1.25rem 2.5rem; }
-    }
-  </style>
   <link rel="stylesheet" href="css/editorial.css">
+  <link rel="stylesheet" href="css/film.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>

@@ -51,6 +51,55 @@ window.FILM_CATALOG = {
       'في مشهد الولادة، أنتبه إلى تنفس ليلى وجسدها المقيّد وصوت الأغلال. يقرّبنا التأطير والصوت من تجربتها الجسدية، ويدعواننا إلى السؤال عمّا يظهر حين لا ننظر إلى الحبس من منظور المؤسسة وحدها.',
       'تساعدني كتابة جوي جيمس عن الأمومة الأسيرة على التفكير في الرعاية في ظروف الأسر. تطوّر جيمس هذا الإطار انطلاقاً من تاريخ النساء السود والأسر في الولايات المتحدة؛ أضعه في حوار مع قصة ليلى دون اعتبار هذه التواريخ متطابقة.'
     ],
+    readingThemes: [
+      {
+        label: 'Sound', labelAr: 'الصوت',
+        text: "I read Layal's breathing and the sound of chains as ways to bring confinement close to her bodily experience, rather than looking at imprisonment only from outside.",
+        textAr: 'أقرأ تنفّس ليلى وصوت الأغلال بوصفهما وسيلتين لتقريب الحبس من تجربتها الجسدية، بدلاً من النظر إلى السجن من الخارج فقط.'
+      },
+      {
+        label: 'The body', labelAr: 'الجسد',
+        text: "I read Layal's pregnant, restrained body as an archive: it directs attention to experiences an institutional record may not hold.",
+        textAr: 'أقرأ جسد ليلى الحامل والمقيّد كأرشيف: فهو يوجّه الانتباه إلى تجارب قد لا يحتويها السجل المؤسسي.'
+      },
+      {
+        label: 'Care', labelAr: 'الرعاية',
+        text: 'I read her desire to care for her child as sumud: a way of sustaining a relationship within confinement, not an escape from it.',
+        textAr: 'أقرأ رغبتها في رعاية طفلها بوصفها صموداً: طريقة للحفاظ على علاقة داخل الحبس، لا للخروج منه.'
+      }
+    ],
+    readingNotes: {
+      0: {
+        label: "Source: the filmmaker's account",
+        labelAr: 'المصدر: رواية المخرجة',
+        text: "In an interview, Mai Masri describes the stories and interviews that informed the film. Her account supports the film's background, not a claim that Layal's scene records one person's testimony.",
+        textAr: 'تتحدث مي مصري في مقابلة عن القصص والمقابلات التي استند إليها الفيلم. توضح روايتها خلفية الفيلم، لكنها لا تعني أن مشهد ليلى يسجّل شهادة شخص واحد.',
+        sourceIndex: 0,
+        link: "Read Masri's interview",
+        linkAr: 'اقرأ مقابلة مصري'
+      },
+      1: {
+        label: 'Needs checking: scene details',
+        labelAr: 'يحتاج إلى مراجعة: تفاصيل المشهد',
+        text: 'The breathing, restraint, sound of chains, and framing described here still need to be checked against the full scene. The interview supports the background of the film, not these specific details.',
+        textAr: 'لا تزال تفاصيل التنفس والتقييد وصوت الأغلال والتأطير المذكورة هنا بحاجة إلى مراجعة بمقارنتها بالمشهد الكامل. تدعم المقابلة خلفية الفيلم، لا هذه التفاصيل المحددة.'
+      },
+      2: {
+        label: 'Source and interpretation: theory',
+        labelAr: 'المصدر والتفسير: الإطار النظري',
+        text: "James's work provides a theoretical framework. The connection to Layal is my interpretation, not a claim that James wrote about this film. The cited text still needs to be reviewed directly.",
+        textAr: 'يقدّم عمل جيمس إطاراً نظرياً. أما الصلة بليلى فهي قراءتي، وليست ادعاءً بأن جيمس كتبت عن هذا الفيلم. لا يزال النص المذكور بحاجة إلى مراجعة مباشرة.',
+        sourceIndex: 1,
+        link: 'See the citation',
+        linkAr: 'راجع المرجع'
+      }
+    },
+    embodiedNote: {
+      label: 'Interpretation: the body as an archive',
+      labelAr: 'التفسير: الجسد كأرشيف',
+      text: 'This is my reading of a fictional scene through the ideas of the body as an archive and sumud. It is not a record of a particular birth or a substitute for testimony.',
+      textAr: 'هذه قراءتي لمشهد متخيّل من خلال فكرتَي الجسد كأرشيف والصمود. وهي ليست سجلاً لولادة بعينها ولا بديلاً عن الشهادة.'
+    },
     sourcesNote: "Masri's interview informs the film's background; James provides a theoretical framework. The close reading is my interpretation, not a historical record of a particular birth.",
     sourcesNoteAr: 'توضح مقابلة مصري خلفية الفيلم، وتقدّم جيمس إطاراً نظرياً. أما القراءة التفصيلية فهي تفسيري للفيلم، وليست سجلاً تاريخياً لولادة بعينها.',
     sources: [

@@ -24,6 +24,10 @@
       'coverage-label': film.coverageLabel || 'Checkpoint coverage',
       'coverage-value': film.coverage || '',
       'reading-heading': 'Film analysis',
+      'themes-heading': 'Explore this reading',
+      'themes-intro': 'Choose a focus to see how it shapes my interpretation.',
+      'themes-limit': 'This is my interpretation of a fictional scene. The details of the birth scene still need to be checked against the full film.',
+      'themes-sources': 'See sources and limits',
       'embodied-heading': 'The body as an archive',
       'embodied-reading': film.embodied || '',
       'checkpoints-heading': 'Checkpoints in the archive',
@@ -44,6 +48,10 @@
       'coverage-label': film.coverageLabelAr || 'تغطية الحواجز',
       'coverage-value': film.coverageAr || '',
       'reading-heading': 'التحليل البصري',
+      'themes-heading': 'استكشف هذه القراءة',
+      'themes-intro': 'اختر جانباً لترى كيف يشكّل تفسيري.',
+      'themes-limit': 'هذه قراءتي لمشهد متخيّل. لا تزال تفاصيل مشهد الولادة بحاجة إلى مراجعة بمقارنتها بالفيلم الكامل.',
+      'themes-sources': 'راجع المصادر وحدودها',
       'embodied-heading': 'الجسد كأرشيف',
       'embodied-reading': film.embodiedAr || '',
       'checkpoints-heading': 'الحواجز في الأرشيف',
@@ -70,7 +78,77 @@
   }
 
   const reading = document.getElementById('film-reading');
-  document.getElementById('film-embodied').hidden = !film.embodied;
+  const embodied = document.getElementById('film-embodied');
+  embodied.hidden = !film.embodied;
+  if (film.readingThemes && film.readingThemes.length) {
+    const choices = document.getElementById('theme-choices');
+    const results = document.getElementById('theme-results');
+    const buttons = [];
+    const panels = [];
+    film.readingThemes.forEach((theme, index) => {
+      const labelKey = `theme-${index}-label`;
+      const textKey = `theme-${index}-text`;
+      window.PAGE_T.en[labelKey] = theme.label;
+      window.PAGE_T.ar[labelKey] = theme.labelAr;
+      window.PAGE_T.en[textKey] = theme.text;
+      window.PAGE_T.ar[textKey] = theme.textAr;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.t = labelKey;
+      button.textContent = theme.label;
+      button.setAttribute('aria-controls', `theme-panel-${index}`);
+      const panel = document.createElement('div');
+      panel.className = 'theme-panel';
+      panel.id = `theme-panel-${index}`;
+      const heading = document.createElement('h4');
+      heading.dataset.t = labelKey;
+      heading.textContent = theme.label;
+      const text = document.createElement('p');
+      text.dataset.t = textKey;
+      text.textContent = theme.text;
+      panel.append(heading, text);
+      choices.appendChild(button);
+      results.appendChild(panel);
+      buttons.push(button);
+      panels.push(panel);
+      button.addEventListener('click', () => {
+        buttons.forEach((choice, choiceIndex) => {
+          choice.setAttribute('aria-pressed', String(choiceIndex === index));
+          panels[choiceIndex].hidden = choiceIndex !== index;
+        });
+      });
+    });
+    buttons[0].click();
+    document.getElementById('film-themes').hidden = false;
+  }
+  function appendResearchNote(parent, note, key) {
+    const details = document.createElement('details');
+    details.className = 'research-note';
+    const summary = document.createElement('summary');
+    summary.dataset.t = `${key}-label`;
+    summary.textContent = note.label;
+    const text = document.createElement('p');
+    text.dataset.t = `${key}-text`;
+    text.textContent = note.text;
+    window.PAGE_T.en[`${key}-label`] = note.label;
+    window.PAGE_T.ar[`${key}-label`] = note.labelAr;
+    window.PAGE_T.en[`${key}-text`] = note.text;
+    window.PAGE_T.ar[`${key}-text`] = note.textAr;
+    details.append(summary, text);
+    if (note.sourceIndex !== undefined) {
+      const source = film.sources[note.sourceIndex];
+      const link = document.createElement('a');
+      link.href = source.url || `#film-source-${note.sourceIndex}`;
+      link.dataset.t = `${key}-link`;
+      link.textContent = note.link;
+      window.PAGE_T.en[`${key}-link`] = note.link;
+      window.PAGE_T.ar[`${key}-link`] = note.linkAr;
+      const linkParagraph = document.createElement('p');
+      linkParagraph.appendChild(link);
+      details.appendChild(linkParagraph);
+    }
+    parent.appendChild(details);
+  }
   if (film.note) {
     const note = document.createElement('p');
     note.lang = 'en';
@@ -87,7 +165,11 @@
     paragraph.dataset.t = key;
     paragraph.textContent = text;
     reading.appendChild(paragraph);
+    if (film.readingNotes && film.readingNotes[index]) {
+      appendResearchNote(reading, film.readingNotes[index], `reading-note-${index}`);
+    }
   });
+  if (film.embodiedNote) appendResearchNote(embodied, film.embodiedNote, 'embodied-note');
 
   if (film.checkpoints && film.checkpoints.length) {
     const list = document.getElementById('checkpoint-list');
@@ -100,8 +182,9 @@
   }
   if (film.sources && film.sources.length) {
     const list = document.getElementById('film-sources-list');
-    film.sources.forEach(source => {
+    film.sources.forEach((source, index) => {
       const item = document.createElement('li');
+      item.id = `film-source-${index}`;
       const citation = document.createElement(source.url ? 'a' : 'span');
       if (source.url) citation.href = source.url;
       citation.lang = 'en';
