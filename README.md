@@ -33,6 +33,7 @@ cinematic-counter-cartographies-1/
 ├── map.html                 Interactive Mapbox archive of checkpoints & films (see below)
 ├── analysis.html            Film-by-film visual analysis with video carousels
 ├── present.html             Dedicated film page and spatial reading for The Present (2020)
+├── film.html                Shared page for the other films in the map archive
 ├── presentation.html        Ten-slide project presentation with speaker notes and live demos
 ├── surveillance-space.html  Five typologies of surveillance space (architectural, digital,
 │                             temporal, intimate, cinematic)
@@ -47,6 +48,8 @@ cinematic-counter-cartographies-1/
 │   └── editorial.css         Shared sage palette, typography, and accessibility overrides
 ├── js/
 │   ├── shared.js             Shared navigation, language toggle, and mobile drawer
+│   ├── film-catalog.js       Film page links, metadata, and existing readings
+│   ├── film-page.js          Renders the selected film page
 │   └── glossary.js           Glossary search/filter/sidebar logic
 ├── data/
 │   ├── films.json            Placeholder film data (not currently wired into any page)
@@ -82,8 +85,8 @@ The most interactive part of the site - a Mapbox GL map of Israeli checkpoints c
 ### Visual Analysis (`analysis.html`)
 Film-by-film formal and spatial readings, each with an image/video carousel and a "Details" modal-style writeup of how the film treats checkpoint space.
 
-### The Present (`present.html`)
-A dedicated film page for Farah Nabulsi's 2020 film, with its poster, metadata, formal analysis, and mapped checkpoint references.
+### Film pages (`present.html` and `film.html`)
+Each film in Visual Analysis has a shareable film page, also linked from its map entry. The Present has its own page; the other pages use the film ID in the URL (for example, `film.html?film=film_3`). Existing readings appear where available, and unfinished analyses are identified as coming soon. The map also links to pages for Farha and Children of Shatila.
 
 ### Project Presentation (`presentation.html`)
 A ten-slide presentation with speaker notes, fullscreen controls, keyboard navigation, and live embeds of the map and archive pages. Select **Presenter view (P)** to open synchronized speaker notes, slide navigation, and a presentation timer in a separate window; allow pop-ups for the site if prompted.

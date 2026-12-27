@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function() {
     ['glossary.html', 'nav-glossary', 'nav-glossary-desc'],
     ['presentation.html', 'nav-presentation', 'nav-presentation-desc']
   ];
-  var archiveActive = archiveLinks.some(function(item) { return item[0] === currentPage; }) || currentPage === 'present.html';
+  var archiveActive = archiveLinks.some(function(item) { return item[0] === currentPage; }) || currentPage === 'present.html' || currentPage === 'film.html';
   var menu = document.querySelector('.topnav .menu');
   function navLink(href, key) {
     var active = currentPage === href;

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="htmlRoot">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Film - Cinematic Counter-Cartographies</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/editorial.css">
+  <style>
+    .page-hero{padding-inline:1.5rem;}
+    .page-title{margin:0;}
+    .gold-rule{width:70px;margin:1.5rem auto;}
+    main{max-width:1080px;margin:0 auto;padding:0 1.5rem 5rem;}
+    .film-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:1.5rem;align-items:start;}
+    .film-video,.film-details,.analysis-card{margin:0;border:1px solid var(--rule);border-radius:14px;background:var(--surface);}
+    .film-video{overflow:hidden;}
+    .film-video img,.film-video video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#202b23;}
+    .film-video figcaption{padding:.8rem 1rem;}
+    .film-details,.analysis-card{padding:clamp(1.4rem,4vw,2.5rem);}
+    .metadata{margin:0;}
+    .metadata div{padding:.8rem 0;border-top:1px solid var(--rule);}
+    .metadata dt{font-weight:700;}
+    .metadata dd{margin:.25rem 0 0;}
+    .analysis-card{margin-top:1.5rem;}
+    .analysis-card h2:first-child{margin-top:0;}
+    .page-links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem;}
+    .page-link{display:inline-block;padding:.65rem 1rem;border:1px solid var(--olive);border-radius:6px;color:var(--olive);font:600 .9rem/1.3 Arial,sans-serif;text-decoration:none;}
+    .page-link:hover{background:#dce6d6;}
+    .footer{padding:1.8rem 1rem;text-align:center;}
+    @media(max-width:760px){.film-layout{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="topnav" aria-label="Main navigation">
+    <a href="index.html" class="brand" data-t="brand">Cinematic Counter‑Cartographies</a>
+    <div class="menu"></div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="keffiyeh-stripe" aria-hidden="true"></div>
+  <header class="page-hero">
+    <p class="page-eyebrow" data-t="film-eyebrow">Film archive</p>
+    <h1 class="page-title" id="film-title" data-t="film-title">Film archive</h1>
+    <div class="gold-rule"></div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <p id="film-status" role="status">Loading film information…</p>
+    <noscript><p>JavaScript is required to display film information. <a href="analysis.html">Return to Visual Analysis</a>.</p></noscript>
+    <div id="film-content" hidden>
+      <section class="film-layout" aria-label="Film and details">
+        <figure class="film-video" id="film-image" hidden>
+          <img id="film-poster" alt="">
+          <figcaption data-t="image-caption">Film image</figcaption>
+        </figure>
+        <aside class="film-details">
+          <h2 data-t="details-heading">Film details</h2>
+          <dl class="metadata">
+            <div><dt data-t="director-label">Director</dt><dd id="film-director"></dd></div>
+            <div><dt data-t="year-label">Year</dt><dd id="film-year"></dd></div>
+            <div id="coverage-row" hidden><dt data-t="coverage-label">Checkpoint coverage</dt><dd data-t="coverage-value"></dd></div>
+          </dl>
+        </aside>
+      </section>
+      <article class="analysis-card">
+        <h2 data-t="reading-heading">Film analysis</h2>
+        <div id="film-reading"></div>
+        <div id="film-checkpoints" hidden>
+          <h2 data-t="checkpoints-heading">Checkpoints in the archive</h2>
+          <ul id="checkpoint-list"></ul>
+        </div>
+        <div id="film-excerpt" hidden>
+          <h2 data-t="excerpt-heading">Film excerpt</h2>
+          <p data-t="excerpt-note">This short excerpt is included for visual analysis and research, not as a full-length film.</p>
+          <figure class="film-video"><video id="film-video" controls preload="metadata"></video></figure>
+        </div>
+        <nav class="page-links" aria-label="Related project pages">
+          <a class="page-link" href="analysis.html" data-t="analysis-link">Back to Visual Analysis</a>
+          <a class="page-link" href="map.html" data-t="map-link">Explore the Map</a>
+        </nav>
+      </article>
+    </div>
+    <p id="film-not-found" hidden><a href="analysis.html">Back to Visual Analysis</a></p>
+  </main>
+  <footer class="footer">
+    © 2025-2026 Cinematic Counter-Cartographies | CHI Fellowship Project | Michigan State University<br>
+    <a href="privacy.html" data-t="footer-privacy">Privacy Policy</a>
+    <a href="terms.html" data-t="footer-terms">Terms of Use</a>
+  </footer>
+  <div class="mobile-nav-overlay" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation">
+    <div class="mobile-nav-header">
+      <a href="index.html" class="mobile-nav-brand" data-t="brand">Cinematic Counter‑Cartographies</a>
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close navigation">✕</button>
+    </div>
+    <nav class="mobile-nav-links"></nav>
+  </div>
+  <script src="js/film-catalog.js"></script>
+  <script src="js/film-page.js"></script>
+  <script src="js/shared.js"></script>
+</body>
+</html>

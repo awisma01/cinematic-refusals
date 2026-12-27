@@ -472,6 +472,39 @@
     .map-info-module ul{margin:0 0 .75rem;padding-left:1.2rem;}
     .map-info-module strong{color:var(--panel-olive);}
     .map-info-module #infoModuleClose{background:transparent;border:1px solid var(--panel-olive);color:var(--panel-olive);}
+    .create-backdrop{background:rgb(20 30 23 / 70%);}
+    .create-modal{background:#e9eee2;color:#202b23;border:1px solid #aab8a3;border-radius:10px;box-shadow:0 12px 36px rgb(20 30 23 / 25%);}
+    .create-modal-bar,.create-modal-bar.teal{background:#254c36;}
+    .create-modal-header{background:#d7dfcd;border-bottom:1px solid #aab8a3;}
+    .create-modal-header::before{display:none;}
+    .create-modal-eyebrow{font:700 .8rem/1.3 Arial,sans-serif;letter-spacing:.04em;color:#80392f;opacity:1;}
+    .create-modal h3{font:700 1.5rem/1.2 Georgia,serif;color:#202b23;}
+    .create-modal-close{background:transparent;border-color:#254c36;color:#254c36;}
+    .create-modal-close:hover{background:#c2d2bd;border-color:#254c36;color:#202b23;}
+    .create-modal-body{scrollbar-color:#879b89 transparent;}
+    .create-modal-body::-webkit-scrollbar-thumb{background:#879b89;}
+    .form-label{font:700 .85rem/1.3 Arial,sans-serif;letter-spacing:normal;text-transform:none;color:#254c36;}
+    .form-input,.form-textarea,.form-select{background-color:#f6f8f2;border-color:#879b89;color:#202b23;font:400 1rem/1.4 Georgia,serif;}
+    .form-input::placeholder,.form-textarea::placeholder{color:#526456;opacity:1;}
+    .form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' fill='none'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23254c36' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");}
+    .form-select option{background:#f6f8f2;color:#202b23;}
+    .form-hint{font:400 .9rem/1.5 Georgia,serif;color:#394b3d;}
+    #adminError{color:#80392f!important;}
+    .form-divider{background:#aab8a3;}
+    .suggest-types{display:flex;flex-wrap:wrap;gap:.5rem;}
+    .suggest-type-label,.cp-checkbox-label{font:600 .85rem/1.3 Arial,sans-serif;letter-spacing:normal;text-transform:none;color:#254c36;background:transparent;border-color:#879b89;}
+    .suggest-type-label{min-width:8rem;}
+    .suggest-type-label:hover,.cp-checkbox-label:hover{border-color:#254c36;color:#202b23;background:#dce6d6;}
+    .suggest-type-label.sel-checkpoint,.suggest-type-label.sel-film,.suggest-type-label.sel-experience,.cp-checkbox-label.checked{border-color:#254c36;color:#202b23;background:#c2d2bd;}
+    .suggest-type-label input,.cp-checkbox-label input{accent-color:#254c36!important;}
+    .form-submit,.form-cancel,.form-add-film-btn,.form-film-remove{font:600 .9rem/1.3 Arial,sans-serif;letter-spacing:normal;text-transform:none;border-radius:4px;}
+    .form-submit{background:#254c36;border-color:#254c36;color:#fff;}
+    .form-submit:hover{background:#385344;border-color:#385344;}
+    .form-cancel,.form-add-film-btn,.form-film-remove{background:transparent;border-color:#254c36;color:#254c36;}
+    .form-cancel:hover,.form-add-film-btn:hover,.form-film-remove:hover{background:#dce6d6;border-color:#254c36;color:#202b23;}
+    .create-modal :focus-visible{outline-color:#80392f!important;}
+    .film-page-link{display:inline-block;margin:.8rem 1.2rem;padding:.55rem .8rem;border:1px solid var(--panel-olive);border-radius:4px;color:var(--panel-olive);font:600 .9rem/1.3 Arial,sans-serif;text-decoration:none;}
+    .film-page-link:hover{background:#dce6d6;color:var(--panel-ink);}
     @media(min-width:961px){
       body.panel-open .search-panel{left:max(calc(50% + var(--panel-w)/2 - 210px),calc(var(--panel-w) + 160px));width:min(420px,calc(100vw - var(--panel-w) - 176px));transform:none;}
     }
@@ -867,7 +900,7 @@
       <p class="form-hint">Suggestions are saved only in this browser and are not sent to the project team or shared on the public map. Please do not enter personal information or details that could put anyone at risk.</p>
       <div class="form-group">
         <label class="form-label" data-en="What are you suggesting?" data-ar="شو بتقترح؟">What are you suggesting?</label>
-        <div style="display:flex;gap:0.5rem;">
+        <div class="suggest-types">
           <label class="suggest-type-label" id="sugTypeCheckpointLabel">
             <input type="radio" name="suggestType" value="checkpoint" id="sugTypeCheckpoint" checked style="accent-color:var(--gold);">
             <span data-en="Checkpoint" data-ar="حاجز">Checkpoint</span>
@@ -886,20 +919,20 @@
       <!-- Checkpoint fields -->
       <div id="sugCheckpointFields">
         <div class="form-group">
-          <label class="form-label" data-en="Checkpoint Name" data-ar="اسم الحاجز">Checkpoint Name</label>
+          <label class="form-label" for="sugCpName" data-en="Checkpoint Name" data-ar="اسم الحاجز">Checkpoint Name</label>
           <input class="form-input" id="sugCpName" placeholder="e.g. Huwwara Checkpoint">
         </div>
         <div class="form-group">
-          <label class="form-label" data-en="Arabic Name" data-ar="الاسم بالعربي">Arabic Name</label>
+          <label class="form-label" for="sugCpArabic" data-en="Arabic Name" data-ar="الاسم بالعربي">Arabic Name</label>
           <input class="form-input" id="sugCpArabic" placeholder="حاجز حوارة">
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">District</label>
+            <label class="form-label" for="sugCpDistrict">District</label>
             <input class="form-input" id="sugCpDistrict" placeholder="Nablus">
           </div>
           <div class="form-group">
-            <label class="form-label">Type</label>
+            <label class="form-label" for="sugCpType">Type</label>
             <select class="form-select" id="sugCpType">
               <option value="internal">Internal checkpoint</option>
               <option value="entry">Entry / Exit to Israel</option>
@@ -908,16 +941,16 @@
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Detail / Notes</label>
+          <label class="form-label" for="sugCpDetail">Detail / Notes</label>
           <textarea class="form-textarea" id="sugCpDetail" placeholder="Any additional context…"></textarea>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Latitude</label>
+            <label class="form-label" for="sugCpLat">Latitude</label>
             <input class="form-input" id="sugCpLat" placeholder="32.1234" type="number" step="any">
           </div>
           <div class="form-group">
-            <label class="form-label">Longitude</label>
+            <label class="form-label" for="sugCpLng">Longitude</label>
             <input class="form-input" id="sugCpLng" placeholder="35.2345" type="number" step="any">
           </div>
         </div>
@@ -927,25 +960,25 @@
       <!-- Film fields -->
       <div id="sugFilmFields" style="display:none;">
         <div class="form-group">
-          <label class="form-label">Film Title</label>
+          <label class="form-label" for="sugFilmTitle">Film Title</label>
           <input class="form-input" id="sugFilmTitle" placeholder="Film title">
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Director</label>
+            <label class="form-label" for="sugFilmDirector">Director</label>
             <input class="form-input" id="sugFilmDirector" placeholder="Director">
           </div>
           <div class="form-group">
-            <label class="form-label">Year</label>
+            <label class="form-label" for="sugFilmYear">Year</label>
             <input class="form-input" id="sugFilmYear" placeholder="2005" type="number">
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Country</label>
+          <label class="form-label" for="sugFilmCountry">Country</label>
           <input class="form-input" id="sugFilmCountry" placeholder="Palestine">
         </div>
         <div class="form-group">
-          <label class="form-label">Notes</label>
+          <label class="form-label" for="sugFilmNotes">Notes</label>
           <textarea class="form-textarea" id="sugFilmNotes" placeholder="Why should this film be included?"></textarea>
         </div>
       </div>
@@ -953,20 +986,20 @@
       <!-- Experience fields -->
       <div id="sugExperienceFields" style="display:none;">
         <div class="form-group">
-          <label class="form-label">Title / Headline (optional)</label>
+          <label class="form-label" for="sugExpTitle">Title / Headline (optional)</label>
           <input class="form-input" id="sugExpTitle" placeholder="A brief title for your experience">
         </div>
         <div class="form-group">
-          <label class="form-label">Your Story</label>
+          <label class="form-label" for="sugExpStory">Your Story</label>
           <textarea class="form-textarea" id="sugExpStory" style="min-height:120px;" placeholder="Describe your experience at a checkpoint…"></textarea>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Where?</label>
+            <label class="form-label" for="sugExpWhere">Where?</label>
             <input class="form-input" id="sugExpWhere" placeholder="Checkpoint name or location">
           </div>
           <div class="form-group">
-            <label class="form-label">When?</label>
+            <label class="form-label" for="sugExpWhen">When?</label>
             <input class="form-input" id="sugExpWhen" placeholder="Year or approximate date">
           </div>
         </div>
@@ -974,7 +1007,7 @@
 
       <div class="form-divider"></div>
       <div class="form-group">
-        <label class="form-label">Contact (optional)</label>
+        <label class="form-label" for="sugContact">Contact (optional)</label>
         <input class="form-input" id="sugContact" placeholder="Optional note">
         <span class="form-hint">Stored only in this browser; not sent to the project team.</span>
       </div>
@@ -999,7 +1032,7 @@
     </div>
     <div class="create-modal-body">
       <div class="form-group">
-        <label class="form-label">Password</label>
+        <label class="form-label" for="adminPassword">Password</label>
         <input class="form-input" id="adminPassword" type="password" placeholder="Enter admin password">
         <span class="form-hint" id="adminError" style="display:none;color:var(--crimson);">Incorrect password.</span>
       </div>
@@ -1011,6 +1044,7 @@
   </div>
 </div>
 
+<script src="js/film-catalog.js"></script>
 <script>
 {
   const btn = document.getElementById('hamburgerBtn');
@@ -1549,12 +1583,14 @@ function openFilmDetail(id) {
   highlightFilmOnMap(f.checkpointIds || []);
   activeFilmId = id; openPanel(); switchPanelTab('films'); showFilmDetailView();
   const linkedCps = checkpoints.filter(c => (f.checkpointIds || []).includes(c.id));
+  const filmPage = f.seed && Object.hasOwn(window.FILM_CATALOG, f.id) ? window.FILM_CATALOG[f.id].url : null;
   document.getElementById('filmDetailScroll').innerHTML = `
     <div class="film-detail-header"><span class="film-detail-eyebrow">${f.year}</span><h2 class="film-detail-title">${f.title}</h2>${f.director ? `<p class="film-detail-director">${f.director}</p>` : ''}</div>
     <div class="cp-detail-row"><span class="cp-detail-row-label">Genre</span>${f.genre || '-'}</div>
     <div class="cp-detail-row"><span class="cp-detail-row-label">Country</span>${f.country || '-'}</div>
     <div class="cp-detail-row"><span class="cp-detail-row-label">Synopsis</span>${f.notes}</div>
     ${linkedCps.length ? `<div class="cp-detail-films"><span class="cp-detail-row-label">Checkpoints</span>${linkedCps.map(c => `<span class="cp-film-tag" style="cursor:pointer" onclick="openCheckpoint('${c.id}')">${c.title}</span>`).join('')}</div>` : ''}
+    ${filmPage ? `<a class="film-page-link" href="${filmPage}">Full film page · صفحة الفيلم</a>` : ''}
     ${isAdmin ? `<div class="cp-detail-admin-row"><button class="cp-detail-edit-btn" onclick="editFilm('${f.id}')">Edit</button><button class="cp-detail-delete-btn" onclick="deleteFilm('${f.id}')">Delete</button></div>` : ''}
   `;
 }
