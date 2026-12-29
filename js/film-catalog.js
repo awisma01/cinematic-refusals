@@ -3,17 +3,20 @@ window.FILM_CATALOG = {
     url: 'film.html?film=film_3',
     title: 'Salt of This Sea', titleAr: 'ملح هذا البحر', director: 'Annemarie Jacir', year: 2008,
     image: 'assets/images/salt.jpg', video: 'assets/videos/saltvideo.mp4',
-    coverage: '2 of 4 mapped checkpoints', coverageAr: '٢ من أصل ٤ حواجز مرسومة',
+    coverage: '2 archive links need checking', coverageAr: 'رابطان في الأرشيف يحتاجان إلى مراجعة',
+    coverageLabel: 'Checkpoint links', coverageLabelAr: 'روابط الحواجز',
     checkpoints: ['Qalandiya', 'Rachel Crossing / Bethlehem'],
     embodied: "Thinking of the body as an archive helps me ask what these different conditions of movement hold. Soraya's passport and Emad's ID determine how each can move, but the film also places them within a landscape they experience rather than simply survey. Jacir's movement across roads and hills brings that lived geography into view. I read the contrast between their journeys as a way to connect the political classification of bodies to the experience of place.",
     embodiedAr: 'يساعدني التفكير في الجسد كأرشيف على السؤال عمّا تحمله شروط الحركة المختلفة. يحدد جواز سفر سوريا وهوية عماد كيف يستطيع كل منهما التنقل، لكن الفيلم يضعهما أيضاً في مشهد يعيشان فيه، لا ينظران إليه من بعيد فقط. حركة كاميرا جاسر عبر الطرق والتلال تتيح رؤية هذا المكان المعاش. أقرأ التباين بين رحلتيهما بوصفه صلة بين التصنيف السياسي للأجساد وتجربة المكان.',
     reading: [
       "In Annemarie Jacir's Salt of This Sea, the checkpoint is part of a wider landscape of restricted movement. Soraya, a Palestinian American, and Emad, whose movement is limited by his West Bank ID, do not encounter that landscape on the same terms. Their different documents make the hierarchy of mobility visible.",
-      "Jacir films the West Bank as both beautiful and militarized, without resolving the tension between the two. As the camera moves across hills, olive groves, and settlement roads, I read the film as mapping a lived Palestinian geography that exceeds the military map."
+      "Jacir films the West Bank as both beautiful and militarized, without resolving the tension between the two. As the camera moves across hills, olive groves, and settlement roads, I read the film as mapping a lived Palestinian geography that exceeds the military map.",
+      "The archive links this film to Qalandiya and Checkpoint 300, but neither connection has yet been confirmed as a depiction or filming location. The landscape shots described above and their timestamps still need checking against the film."
     ],
     readingAr: [
       'فيلم جاسر يوسّع إطار أفلام الحواجز إلى المشهد الكامل للضفة الغربية. يدور حول سوريا، فلسطينية أمريكية، وعماد الذي تقيّده بطاقته الهوية من الحركة - ما يُظهِر التسلسل الهرمي للتنقل بشكل مباشر.',
-      'تصوّر جاسر الضفة الغربية جميلةً ومُعسكَرةً في آنٍ واحد دون حل هذا التوتر. التناقض في حرية التنقل بين جواز سفر سوريا الأمريكي وهوية عماد يصبح الحجة المكانية المحورية للفيلم.'
+      'تصوّر جاسر الضفة الغربية جميلةً ومُعسكَرةً في آنٍ واحد دون حل هذا التوتر. التناقض في حرية التنقل بين جواز سفر سوريا الأمريكي وهوية عماد يصبح الحجة المكانية المحورية للفيلم.',
+      'يربط الأرشيف هذا الفيلم بقلنديا وحاجز ٣٠٠، لكن لم يُتحقّق بعد من ظهور أيّ منهما في الفيلم أو استخدامه موقعاً للتصوير. كما تحتاج لقطات المشهد المذكورة أعلاه وتوقيتها إلى مراجعة في الفيلم.'
     ]
   },
   film_4: { url: 'present.html', title: 'The Present' },
@@ -21,16 +24,22 @@ window.FILM_CATALOG = {
     url: 'film.html?film=film_5',
     title: 'When I Saw You', titleAr: 'لما شفتك', director: 'Annemarie Jacir', year: 2012,
     image: 'assets/images/when.jpeg',
-    coverage: '1 of 4 mapped checkpoints', coverageAr: '١ من أصل ٤ حواجز مرسومة',
+    coverage: 'No checkpoint links recorded', coverageAr: 'لا توجد روابط حواجز مسجّلة',
+    coverageLabel: 'Checkpoint links', coverageLabelAr: 'روابط الحواجز',
     embodied: "I read Tarek's longing in relation to the body as an archive: displacement is not only a line on a map, but a condition lived through movement, relationships, and the desire to return. By leaving the question of his crossing unresolved, Jacir does not turn that longing into a completed journey. The ending asks me to stay with persistence and uncertainty rather than treating arrival as the only meaningful outcome.",
     embodiedAr: 'أقرأ شوق طارق من خلال فكرة الجسد كأرشيف: فالاقتلاع ليس مجرد خط على خريطة، بل حالة معاشة من خلال الحركة والعلاقات والرغبة في العودة. حين تترك جاسر سؤال عبوره معلّقاً، لا تحوّل هذا الشوق إلى رحلة مكتملة. تدعوني النهاية إلى البقاء مع الإصرار وعدم اليقين، بدلاً من اعتبار الوصول النتيجة الوحيدة ذات المعنى.',
     reading: [
       'Set in a Jordanian refugee camp in 1967, When I Saw You approaches Palestine as a place across a border, imagined and longed for. Jacir also gives attention to the camp as a lived space, with its own relationships and forms of knowledge.',
-      'The ending does not tell us whether Tarek crosses. Instead, the camera remains with uncertainty. I read this unresolved ending through sumud, where persistence and longing do not have to be resolved into arrival.'
+      'A Screen Daily review describes the ending as a freeze-frame. I read this interruption of movement through sumud: persistence and longing need not be resolved into a completed arrival. The scene and its timestamp still need to be checked against the film.'
     ],
     readingAr: [
       'الفيلم مُضمَّن في مخيم لاجئين أردني عام ١٩٦٧، ويعامل فلسطين كشيء عبر الحدود - مُتخيَّل ومشتاق إليه. جاسر ترفض تصوير المخيم كمؤقت. إنه عالم مُعاش بنسيجه الاجتماعي الخاص.',
-      'تنتهي جاسر دون حل. لا نرى هل عبر طارق أم لا. الكاميرا تبقى مع الغموض - النهاية المعلّقة تُجسّد حجة الفيلم حول الصمود: التحمّل ليس الوصول.'
+      'تصف مراجعة في Screen Daily النهاية بأنها لقطة متجمّدة. أقرأ هذا التعليق للحركة عبر الصمود: لا يلزم أن ينتهي الإصرار والشوق بوصول مكتمل. لا يزال المشهد وتوقيته بحاجة إلى مراجعة في الفيلم.'
+    ],
+    sourcesNote: 'The review describes the ending; this interpretation is provisional until the scene is checked directly.',
+    sourcesNoteAr: 'تصف المراجعة النهاية؛ وتبقى هذه القراءة أولية إلى حين مراجعة المشهد مباشرة.',
+    sources: [
+      { title: 'Review of When I Saw You, Screen Daily, 12 February 2013', url: 'https://www.screendaily.com/when-i-saw-you/5051934.article' }
     ]
   },
   film_6: {

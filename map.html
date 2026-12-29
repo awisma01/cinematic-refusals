@@ -612,7 +612,7 @@
   </div>
   <div class="info-scroll" style="max-height:min(60vh,520px);overflow-y:auto;padding-right:0.3rem;">
     <p>I built this map to place checkpoints alongside Palestinian cinema. Markers bring together location details and any film links recorded in the archive; a link does not by itself establish an appearance or filming location.</p>
-    <p>Checkpoint conditions can change. These entries are not live status reports; sources and dates are still being gathered.</p>
+    <p>Checkpoint conditions can change. These entries and staffing classifications are not live status reports; sources and dates are still being gathered.</p>
     <p><strong>Explore.</strong> Click any marker to view details and analysis. Use the Archive panel to browse and filter checkpoints and films, or search by name or location using the search bar above the map.</p>
     <p><strong>Why it matters.</strong> Space is not neutral. Bringing geography and film together helps me trace how Palestinian filmmakers document, resist, and reimagine the spatial realities of occupation.</p>
     <p><strong>Suggest an addition.</strong> This archive is incomplete, and community knowledge matters to its growth. You can use <strong>+ Suggest</strong> to save a note about:</p>
@@ -1172,13 +1172,13 @@ let activeFilmFilters = { genre: 'all', checkpoint: 'all', year: 'all' };
 
 // Baseline seed data arrays
 let checkpoints = [
-  { id: 'cp_1', coords: [35.2219, 31.8654], title: "Qalandia Checkpoint", arabic: "حاجز قلنديا", district: "Ramallah", type: "Entry / Exit to Israel", filterType: "entry", staffing: "Permanently staffed", filterStaff: "permanent", detail: "Main crossing terminal", analysis: "Appears frequently as an industrial landscape of sorting and control.", films: ["Salt of This Sea", "The Present"], images: ["assets/images/Qalandiya1.jpg", "assets/images/Qalandiya2.jpg", "assets/images/Qalandiya3.jpg", "assets/images/Qalandiya4.jpg"], seed: true },
-  { id: 'cp_2', coords: [35.2345, 32.1234], title: "Huwwara Checkpoint", arabic: "حاجز حوارة", district: "Nablus", type: "Internal checkpoint", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "Southern entry to Nablus", analysis: "Represented as a bottleneck space impeding educational mobility.", films: ["Salt of this Sea", "The Present"], images: ["assets/images/hucheck.jpg"], seed: true },
-  { id: 'cp_3', coords: [35.2033, 31.7046], title: "Rachel Crossing (Checkpoint 300)", arabic: "معبر راحيل (حاجز ٣٠٠)", district: "Bethlehem", type: "Entry / Exit to Israel", filterType: "entry", staffing: "Permanently staffed", filterStaff: "permanent", detail: "Main crossing between Bethlehem and Jerusalem", analysis: "Central site in The Present and Salt of This Sea; associated with anticipatory punishment and carceral time.", films: ["Salt of This Sea", "The Present"], images: ["assets/images/Bethlehem1.jpeg", "assets/images/Bethlehem2.jpeg", "assets/images/Bethlehem3.jpg", "assets/images/Bethlehem4.jpeg", "assets/images/Bethlehem5.jpeg", "assets/images/Bethlehem6.jpeg", "assets/images/Bethlehem7.jpg"], seed: true },
+  { id: 'cp_1', coords: [35.2219, 31.8654], title: "Qalandia Checkpoint", arabic: "حاجز قلنديا", district: "Ramallah", type: "Entry / Exit to Israel", filterType: "entry", staffing: "Permanently staffed", filterStaff: "permanent", detail: "Main crossing terminal", analysis: "The archive's film links to this checkpoint need verification.", films: ["Salt of This Sea", "The Present"], images: ["assets/images/Qalandiya1.jpg", "assets/images/Qalandiya2.jpg", "assets/images/Qalandiya3.jpg", "assets/images/Qalandiya4.jpg"], seed: true },
+  { id: 'cp_2', coords: [35.2345, 32.1234], title: "Huwwara Checkpoint", arabic: "حاجز حوارة", district: "Nablus", type: "Internal checkpoint", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "Southern entry to Nablus", analysis: "The archive's film links and earlier film notes for this checkpoint need verification.", films: ["Salt of this Sea", "The Present"], images: ["assets/images/hucheck.jpg"], seed: true },
+  { id: 'cp_3', coords: [35.2033, 31.7046], title: "Rachel Crossing (Checkpoint 300)", arabic: "معبر راحيل (حاجز ٣٠٠)", district: "Bethlehem", type: "Entry / Exit to Israel", filterType: "entry", staffing: "Previously recorded as permanently staffed; current conditions not verified", filterStaff: "permanent", detail: "Crossing in Bethlehem. B'Tselem documented restricted opening hours in March 2024; this is not a current status report.", analysis: "The opening checkpoint sequence of The Present was filmed here. The archive's link to Salt of This Sea still needs verification.", research: { source: "B'Tselem, restrictions on movement in the West Bank, 20 March 2024", url: "https://www.btselem.org/video/20240305_israel_drastically_restricting_movement_in_the_west_bank_since_start_of_the_gaza_war", date: "March 2024; accessed 29 December 2026" }, films: ["Salt of This Sea", "The Present"], images: ["assets/images/Bethlehem1.jpeg", "assets/images/Bethlehem2.jpeg", "assets/images/Bethlehem3.jpg", "assets/images/Bethlehem4.jpeg", "assets/images/Bethlehem5.jpeg", "assets/images/Bethlehem6.jpeg", "assets/images/Bethlehem7.jpg"], seed: true },
   { id: 'cp_4', coords: [35.1975, 31.6768], title: "Container Checkpoint", arabic: "حاجز الكونتينر", district: "Bethlehem–Hebron road (Wadi Nar)", type: "Internal checkpoint", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "Junction checkpoint linking Bethlehem and Hebron districts", analysis: "Present in the geographic archive without direct film cross-references; marks a gap between mapped space and cinematic representation.", films: [], images: [], seed: true },
   { id: 'cp_5', coords: [35.5428, 31.8784], title: "Allenby Bridge", arabic: "جسر اللنبي", district: "Jericho", type: "Border Crossing", filterType: "entry", staffing: "Permanently staffed", filterStaff: "permanent", detail: "Border crossing between the West Bank and Jordan.", analysis: "", films: [], images: [], seed: true },
-  { id: 'cp_6', coords: [34.2820, 31.2290], title: "Kerem Shalom", arabic: "معبر كرم أبو سالم", district: "Rafah", type: "Border Crossing", filterType: "entry", staffing: "Permanently staffed / goods", filterStaff: "permanent", detail: "The main goods crossing between Israel and the Gaza Strip. Israel currently operates two additional crossings: Zikim Crossing in the north and Kisufim Crossing in the center of the Strip. Israel does not operate these two crossings simultaneously but on an alternating basis, meaning that at any given moment, no more than two goods crossings are open. (Source: Gisha).", analysis: "", films: [], images: [], seed: true },
-  { id: 'cp_7', coords: [34.2455, 31.2394], title: "Rafah", arabic: "معبر رفح", district: "Rafah", type: "Border Crossing", filterType: "entry", staffing: "Permanently staffed", filterStaff: "permanent", detail: "A border crossing between the Gaza Strip and Egypt in the city of Rafah. On May 7, 2024, the Israeli military seized the Gaza side of the crossing, destroyed a large part of it, and put it out of commission. During the ceasefire in early 2025, the crossing was reopened in an extremely limited capacity for travel by wounded Palestinians. On March 18, Israel shut it down once again. On February 2, 2026, the crossing was reopened once more on a very limited scale as part of a \u201cceasefire agreement\u201d, and it currently allows very restricted movement of patients and their escorts (up to 150 a day) to Egypt, as well as the return of Gaza residents who left the Strip during the war (up to 50 a day). (Source: Gisha).", analysis: "", films: [], images: [], seed: true },
+  { id: 'cp_6', coords: [34.2820, 31.2290], title: "Kerem Shalom", arabic: "معبر كرم أبو سالم", district: "Rafah", type: "Border Crossing", filterType: "entry", staffing: "Previously recorded as permanently staffed for goods; current conditions not verified", filterStaff: "permanent", detail: "Goods crossing between Israel and the Gaza Strip. An undated archive note attributed to Gisha described Zikim and Kisufim operating on an alternating basis; its source and date still need verification. This is not a current status report.", analysis: "", films: [], images: [], seed: true },
+  { id: 'cp_7', coords: [34.2455, 31.2394], title: "Rafah", arabic: "معبر رفح", district: "Rafah", type: "Border Crossing", filterType: "entry", staffing: "Previously recorded as permanently staffed; current conditions not verified", filterStaff: "permanent", detail: "A border crossing between the Gaza Strip and Egypt. The archive records a limited reopening on 2 February 2026 and attributes details of restricted movement to Gisha; the complete source and current conditions still need checking. This is not a live status report.", analysis: "", films: [], images: [], seed: true },
   { id: 'cp_8', coords: [35.2203, 31.9606], title: "Ein Siniya", arabic: "عين سينيا", district: "Ramallah and al-Bira", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "After 7 October 2023: The military installed a checkpoint on the way to the village, where random checks are carried out – mostly from 7:00 A.M. to 9:00 A.M., and again in the afternoon from 2:30 P.M. to 4:30 P.M.", analysis: "", films: [], images: [], seed: true },
   { id: 'cp_9', coords: [34.9739, 31.4142], title: "a-Dhahiriyah (Main Entrance)", arabic: "الظاهرية (المدخل الرئيسي)", district: "Hebron", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "The military closes the gate from 5:00 P.M. to 5:00 A.M.", analysis: "", films: [], images: [], seed: true },
   { id: 'cp_10', coords: [35.2897, 31.9531], title: "a-Taybah", arabic: "الطيبة", district: "Ramallah and al-Bira", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "After 7 October 2023: The military installed a checkpoint on the way to the village, where random checks are carried out – mostly from 7:00 A.M. to 9:00 A.M., and again in the afternoon from 2:30 P.M. to 4:30 P.M.", analysis: "", films: [], images: [], seed: true },
@@ -1195,9 +1195,20 @@ let checkpoints = [
   { id: 'cp_21', coords: [35.279, 31.976], title: "Yabrud - Silwad", arabic: "يبرود - سلواد", district: "Ramallah and al-Bira", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "After 7 October 2023: The military installed a checkpoint on the way to the village, where random checks are carried out – mostly from 7:00 A.M. to 9:00 A.M., and again in the afternoon from 2:30 P.M. to 4:30 P.M.", analysis: "", films: [], images: [], seed: true }
 ];
 
+const historicalCheckpointIds = new Set(['cp_1', 'cp_2', 'cp_4', 'cp_8', 'cp_10', 'cp_11', 'cp_12', 'cp_13', 'cp_14', 'cp_15', 'cp_17', 'cp_18', 'cp_19', 'cp_20', 'cp_21']);
+checkpoints.forEach(cp => {
+  if (historicalCheckpointIds.has(cp.id)) {
+    cp.research = {
+      source: "B'Tselem, restrictions on movement in the West Bank, 20 March 2024. Historical context only; later entry details and current conditions need checking.",
+      url: "https://www.btselem.org/video/20240305_israel_drastically_restricting_movement_in_the_west_bank_since_start_of_the_gaza_war",
+      date: "March 2024; accessed 29 December 2026"
+    };
+  }
+});
+
 let films = [
-  { id: 'film_3', title: "Salt of This Sea", director: "Annemarie Jacir", year: 2008, country: "Palestine", genre: "Narrative feature", notes: "Explores structural and spatial return barriers across Qalandiya and Rachel/Bethlehem.", checkpointIds: ["cp_1", "cp_3"], seed: true },
-  { id: 'film_4', title: "The Present", director: "Farah Nabulsi", year: 2020, country: "Palestine", genre: "Short film", notes: "A father and daughter encounter checkpoints while shopping for an anniversary gift.", checkpointIds: ["cp_1", "cp_2", "cp_3"], connectionResearch: { cp_3: { type: "Filming location for the opening checkpoint sequence", source: "Farah Nabulsi interview, Awards Daily, 13 April 2021" } }, seed: true },
+  { id: 'film_3', title: "Salt of This Sea", director: "Annemarie Jacir", year: 2008, country: "Palestine", genre: "Narrative feature", notes: "Explores barriers to return and movement. The archive's links to Qalandiya and Rachel/Bethlehem need verification.", checkpointIds: ["cp_1", "cp_3"], seed: true },
+  { id: 'film_4', title: "The Present", director: "Farah Nabulsi", year: 2020, country: "Palestine", genre: "Short film", notes: "A father and daughter encounter checkpoints while shopping for an anniversary gift.", checkpointIds: ["cp_1", "cp_2", "cp_3"], connectionResearch: { cp_3: { verified: true, type: "Filming location for the opening checkpoint sequence", source: "Farah Nabulsi interview, Awards Daily, 13 April 2021", url: "https://www.awardsdaily.com/2021/04/13/farah-nabulsi-interview/", date: "2021 interview; accessed 29 December 2026" } }, seed: true },
   { id: 'film_5', title: "When I Saw You", director: "Annemarie Jacir", year: 2012, country: "Palestine", genre: "Narrative feature", notes: "Set in a Jordanian refugee camp in 1967; treats Palestine as something across a border.", checkpointIds: [], seed: true },
   { id: 'film_6', title: "3000 Nights", director: "Mai Masri", year: 2015, country: "Palestine", genre: "Narrative feature", notes: "Set entirely within an Israeli prison; examines how imprisonment lands differently on Palestinian women.", checkpointIds: [], seed: true },
   { id: 'film_7', title: "The Teacher", director: "Farah Nabulsi", year: 2023, country: "Palestine", genre: "Narrative feature", notes: "Analysis coming soon.", checkpointIds: [], seed: true },
@@ -1567,7 +1578,9 @@ function buildConnectionsView() {
         details.dataset.checkpointId = cp.id;
         details.open = openResearch.has(JSON.stringify([film.id, cp.id]));
         const summary = document.createElement('summary');
-        summary.textContent = isAr ? 'تفاصيل الرابط' : 'Connection details';
+        summary.textContent = research.verified
+          ? (isAr ? 'تفاصيل الرابط المدعوم بمصدر' : 'Connection details · sourced')
+          : (isAr ? 'تفاصيل الرابط · يحتاج إلى مراجعة' : 'Connection details · needs checking');
         details.appendChild(summary);
         [
           [isAr ? 'نوع العلاقة' : 'Relationship type', research.type],
@@ -1577,7 +1590,15 @@ function buildConnectionsView() {
           const row = document.createElement('p');
           const name = document.createElement('strong');
           name.textContent = label + ': ';
-          row.append(name, document.createTextNode(value || (isAr ? 'غير مسجّل بعد' : 'Not recorded yet')));
+          row.appendChild(name);
+          if (label === (isAr ? 'المصدر' : 'Source') && value && /^https:\/\//i.test(research.url || '')) {
+            const link = document.createElement('a');
+            link.href = research.url;
+            link.textContent = value;
+            row.appendChild(link);
+          } else {
+            row.appendChild(document.createTextNode(value || (isAr ? 'غير مسجّل بعد' : 'Not recorded yet')));
+          }
           details.appendChild(row);
         });
         item.appendChild(details);
@@ -1791,7 +1812,15 @@ function renderCheckpointResearch(cp) {
     const row = document.createElement('p');
     const name = document.createElement('strong');
     name.textContent = label + ': ';
-    row.append(name, document.createTextNode(value || (isAr ? 'غير مسجّل بشكل منفصل بعد؛ قد ترد معلومات في التفاصيل أعلاه.' : 'Not recorded separately yet; see details above for any information.')));
+    row.appendChild(name);
+    if (label === (isAr ? 'المصدر' : 'Source') && value && /^https:\/\//i.test(research.url || '')) {
+      const link = document.createElement('a');
+      link.href = research.url;
+      link.textContent = value;
+      row.appendChild(link);
+    } else {
+      row.appendChild(document.createTextNode(value || (isAr ? 'غير مسجّل بشكل منفصل بعد؛ قد ترد معلومات في التفاصيل أعلاه.' : 'Not recorded separately yet; see details above for any information.')));
+    }
     section.appendChild(row);
   });
 }
@@ -1805,6 +1834,8 @@ function checkpointTrace() {
         <li><details open>
           <summary><span data-en="The checkpoint" data-ar="الحاجز">The checkpoint</span></summary>
           <p data-en="You are viewing Rachel Crossing, also known as Checkpoint 300, in the archive." data-ar="أنت تتصفّح معبر راحيل، المعروف أيضاً بحاجز ٣٠٠، في الأرشيف.">You are viewing Rachel Crossing, also known as Checkpoint 300, in the archive.</p>
+          <p data-en="B'Tselem documented restrictions here in March 2024. Conditions may have changed; this archive is not a live status report." data-ar="وثّقت بتسيلم قيوداً هنا في آذار ٢٠٢٤. قد تكون الظروف تغيّرت؛ هذا الأرشيف ليس تقريراً آنياً عن وضع الحاجز.">B'Tselem documented restrictions here in March 2024. Conditions may have changed; this archive is not a live status report.</p>
+          <a href="https://www.btselem.org/video/20240305_israel_drastically_restricting_movement_in_the_west_bank_since_start_of_the_gaza_war" data-en="Source: B'Tselem, 20 March 2024" data-ar="المصدر: بتسيلم، ٢٠ آذار ٢٠٢٤">Source: B'Tselem, 20 March 2024</a>
         </details></li>
         <li><details>
           <summary><span data-en="The film" data-ar="الفيلم">The film</span></summary>
@@ -1815,12 +1846,12 @@ function checkpointTrace() {
         </details></li>
         <li><details>
           <summary><span data-en="Waiting" data-ar="الانتظار">Waiting</span></summary>
-          <p data-en="Early in the film, Yusef lies on cardboard while waiting to cross. Waiting becomes part of the journey before the crossing itself." data-ar="في بداية الفيلم، يستلقي يوسف على الكرتون منتظراً العبور. يصبح الانتظار جزءاً من الرحلة قبل العبور نفسه.">Early in the film, Yusef lies on cardboard while waiting to cross. Waiting becomes part of the journey before the crossing itself.</p>
+          <p data-en="In the opening, Yusef lies on cardboard while waiting to cross. A review describes this moment; its exact timestamp still needs checking against the film." data-ar="في الافتتاح، يستلقي يوسف على الكرتون منتظراً العبور. تصف مراجعة هذه اللحظة؛ ولا يزال توقيتها الدقيق بحاجة إلى مراجعة في الفيلم.">In the opening, Yusef lies on cardboard while waiting to cross. A review describes this moment; its exact timestamp still needs checking against the film.</p>
           <a href="https://www.jadaliyya.com/Details/42152" data-en="Source: review of The Present, Jadaliyya" data-ar="المصدر: مراجعة فيلم الهدية، جدلية">Source: review of The Present, Jadaliyya</a>
         </details></li>
         <li><details>
           <summary><span data-en="The body as an archive" data-ar="الجسد كأرشيف">The body as an archive</span></summary>
-          <p data-en="I read Yusef's wait as time lived through the body, not simply counted on a clock. Thinking of the body as an archive helps me ask how that time and pressure become visible in posture and movement. This is my interpretation of the film, not a substitute for lived testimony." data-ar="أقرأ انتظار يوسف بوصفه زمناً يعيشه الجسد، لا مجرد وقت تقيسه الساعة. يساعدني التفكير في الجسد كأرشيف على السؤال عن ظهور ذلك الزمن والضغط في وضعية الجسد وحركته. هذه قراءتي للفيلم، وليست بديلاً عن شهادة معاشة.">I read Yusef's wait as time lived through the body, not simply counted on a clock. Thinking of the body as an archive helps me ask how that time and pressure become visible in posture and movement. This is my interpretation of the film, not a substitute for lived testimony.</p>
+          <p data-en="I read Yusef's posture as a way the film makes waiting visible as time lived through the body, not simply counted on a clock. The framing of crowded bars places that bodily experience within a system that organizes movement. This is my interpretation of a fictional character, not a substitute for lived testimony." data-ar="أقرأ وضعية يوسف بوصفها طريقة يجعل بها الفيلم الانتظار مرئياً كزمن يعيشه الجسد، لا مجرد وقت تقيسه الساعة. ويضع تأطير القضبان المزدحمة تلك التجربة الجسدية ضمن نظام ينظّم الحركة. هذه قراءتي لشخصية متخيّلة، وليست بديلاً عن شهادة معاشة.">I read Yusef's posture as a way the film makes waiting visible as time lived through the body, not simply counted on a clock. The framing of crowded bars places that bodily experience within a system that organizes movement. This is my interpretation of a fictional character, not a substitute for lived testimony.</p>
           <a href="present.html#body-as-archive" data-en="Read the full body-as-archive interpretation" data-ar="اقرأ القراءة الكاملة للجسد كأرشيف">Read the full body-as-archive interpretation</a>
         </details></li>
       </ol>
