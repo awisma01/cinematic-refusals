@@ -69,19 +69,21 @@
     /* SEARCH */
     .search-panel{position:fixed;top:calc(var(--nav-h) + 16px);left:50%;transform:translateX(-50%);z-index:100;width:420px;max-width:calc(100vw - 32px);transition:left 0.42s cubic-bezier(0.4,0,0.2,1);}
     body.panel-open .search-panel{left:calc(50% + var(--panel-w)/2);}
-    .search-inner{background:rgba(10,35,33,0.94);border:1px solid rgba(111,231,193,0.22);border-radius:12px;padding:0.7rem 0.9rem;display:flex;align-items:center;gap:0.6rem;box-shadow:0 6px 24px rgba(0,0,0,0.45);}
-    .search-inner input{flex:1;border:none;background:transparent;font-family:'IBM Plex Mono',monospace;font-size:0.84rem;font-weight:300;color:#e8f5f0;outline:none;letter-spacing:0.04em;}
-    .search-inner input::placeholder{color:rgba(232,245,240,0.3);}
-    .search-inner button{font-family:'Oswald',sans-serif;font-size:0.72rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;padding:0.42rem 1rem;border-radius:6px;background:rgba(230,169,58,0.15);border:1px solid rgba(230,169,58,0.45);color:var(--gold);cursor:pointer;transition:all 0.2s;white-space:nowrap;}
-    .search-inner button:hover{background:rgba(230,169,58,0.3);}
-    #searchResults{position:absolute;top:calc(100% + 6px);left:0;right:0;background:rgba(10,35,33,0.97);border:1px solid rgba(111,231,193,0.15);border-radius:10px;list-style:none;margin:0;padding:0.4rem 0;z-index:101;max-height:260px;overflow-y:auto;display:none;box-shadow:0 10px 32px rgba(0,0,0,0.5);}
-    #searchResults li{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:300;padding:0.7rem 1.1rem;cursor:pointer;color:rgba(232,245,240,0.75);border-bottom:1px solid rgba(255,255,255,0.05);transition:background 0.18s,color 0.18s;display:flex;align-items:center;gap:0.5rem;}
+    .search-inner{background:#e9eee2;border:1px solid #aab8a3;border-radius:6px;padding:0.55rem 0.65rem;display:flex;align-items:center;gap:0.55rem;box-shadow:0 6px 24px rgba(32,43,35,0.22);}
+    .search-icon{font-family:Georgia,serif;font-size:1.05rem;line-height:1;color:#254c36;flex-shrink:0;}
+    .search-inner input{flex:1;min-width:0;border:none;background:transparent;font-family:Arial,sans-serif;font-size:0.84rem;font-weight:400;color:#202b23;outline:none;letter-spacing:0;}
+    .search-inner input::placeholder{color:#394b3d;opacity:0.78;}
+    .search-inner button{font-family:Arial,sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.02em;padding:0.48rem 0.9rem;border-radius:4px;background:#254c36;border:1px solid #254c36;color:#fffdf8;cursor:pointer;transition:background 0.2s,border-color 0.2s;white-space:nowrap;}
+    .search-inner button:hover{background:#385344;border-color:#385344;}
+    .search-inner:focus-within{border-color:#254c36;box-shadow:0 0 0 3px rgba(37,76,54,0.12),0 6px 24px rgba(32,43,35,0.22);}
+    #searchResults{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#e9eee2;border:1px solid #aab8a3;border-radius:6px;list-style:none;margin:0;padding:0.4rem 0;z-index:101;max-height:260px;overflow-y:auto;display:none;box-shadow:0 10px 32px rgba(32,43,35,0.28);}
+    #searchResults li{font-family:Arial,sans-serif;font-size:0.78rem;font-weight:400;padding:0.7rem 1.1rem;cursor:pointer;color:#394b3d;border-bottom:1px solid #c1cbb9;transition:background 0.18s,color 0.18s;display:flex;align-items:center;gap:0.5rem;}
     #searchResults li:last-child{border-bottom:none;}
-    #searchResults li:hover{background:rgba(230,169,58,0.1);color:var(--gold);}
-    #searchResults li.divider{font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(232,245,240,0.2);background:rgba(0,0,0,0.15);cursor:default;}
+    #searchResults li:hover{background:#dce6d6;color:#202b23;}
+    #searchResults li.divider{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:#394b3d;background:#dfe7d8;cursor:default;}
     .result-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
-    li.cp-result .result-dot{background:var(--gold);}
-    li.place-result .result-dot{background:var(--teal);}
+    li.cp-result .result-dot{background:#684c2e;}
+    li.place-result .result-dot{background:#195674;}
 
     /* MAP STYLE TOGGLE */
     .map-style-toggle{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;background:rgba(10,35,33,0.93);border:1px solid rgba(111,231,193,0.15);border-radius:10px;display:flex;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,0.4);transition:left 0.42s cubic-bezier(0.4,0,0.2,1);}
@@ -92,9 +94,9 @@
     .map-style-btn:hover:not(.active){color:rgba(232,245,240,0.7);}
 
     /* LEGEND */
-    .map-legend{position:fixed;bottom:24px;right:20px;z-index:100;background:rgba(10,35,33,0.93);border:1px solid rgba(111,231,193,0.15);border-radius:12px;padding:1rem 1.3rem;box-shadow:0 6px 24px rgba(0,0,0,0.45);min-width:165px;}
-    .legend-title{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:0.32em;text-transform:uppercase;color:rgba(232,245,240,0.28);margin:0 0 0.8rem;}
-    .legend-row{display:flex;align-items:center;gap:0.65rem;margin-bottom:0.55rem;font-family:'Oswald',sans-serif;font-size:0.75rem;font-weight:400;color:rgba(232,245,240,0.6);}
+    .map-legend{position:fixed;bottom:24px;right:20px;z-index:100;background:#e9eee2;border:1px solid #aab8a3;border-radius:6px;padding:0.9rem 1.1rem;box-shadow:0 6px 24px rgba(32,43,35,0.22);min-width:165px;}
+    .legend-title{font-family:Arial,sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#394b3d;margin:0 0 0.75rem;}
+    .legend-row{display:flex;align-items:center;gap:0.65rem;margin-bottom:0.55rem;font-family:Arial,sans-serif;font-size:0.78rem;font-weight:400;color:#202b23;}
     .legend-row:last-child{margin-bottom:0;}
     .legend-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
     .legend-dot.curated{background:#4ec87a;border:2px solid #267a48;}
@@ -366,12 +368,12 @@
     }
     .map-popup-meta{font-size:0.78rem;color:#dce8e3;}
     .map-popup-arabic{font-size:0.95rem;opacity:1;}
-    .search-inner input{font-size:1rem;}
-    .search-inner input::placeholder{color:#b7cbc2;}
+    .search-inner input{font-size:0.84rem;}
+    .search-inner input::placeholder{color:#394b3d;opacity:0.78;}
     .search-inner button,.map-style-btn{font-size:0.78rem;}
     .map-style-btn{color:#dce8e3;}
-    .map-legend .legend-title{font-size:0.82rem;letter-spacing:0.18em;color:#cbdcd5;}
-    .map-legend .legend-row{font-size:0.9rem;color:#f0f5f2;}
+    .map-legend .legend-title{font-size:0.72rem;letter-spacing:0.14em;color:#394b3d;}
+    .map-legend .legend-row{font-size:0.78rem;color:#202b23;}
     .cp-panel-heading{font-size:0.78rem;color:#dce8e3;}
     .cp-panel-tab{font-size:0.76rem;color:#dce8e3;}
     .cp-filter-tab{font-size:0.78rem;color:#dce8e3;}
@@ -642,6 +644,7 @@
 <!-- SEARCH -->
 <div class="search-panel">
   <div class="search-inner">
+    <span class="search-icon" aria-hidden="true">⌕</span>
     <input type="text" id="searchInput" aria-label="Search checkpoints or places" placeholder="Search checkpoints or places…" autocomplete="off" />
     <button id="searchBtn">Search</button>
   </div>
