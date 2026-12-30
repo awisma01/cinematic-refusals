@@ -9,15 +9,19 @@
 var NAV_T = {
   en: {
     'nav-home':'Home','nav-map':'Map','nav-archive':'Archive',
-    'nav-checkpoints':'Checkpoints','nav-analysis':'Visual Analysis',
-    'nav-surveillance':'Surveillance Space','nav-notmapped':"What's Not Mapped",
+    'nav-checkpoints':'Checkpoints','nav-analysis':'Read the Films',
+    'nav-surveillance':'Explore Surveillance','nav-notmapped':'Read the Limits',
     'nav-glossary':'Glossary','nav-presentation':'Project Presentation','nav-about':'About',
-    'nav-analysis-desc':'Film-by-film formal and spatial readings',
-    'nav-surveillance-desc':'Five typologies of occupation beyond the checkpoint',
-    'nav-notmapped-desc':'Omission, gaps, and the politics of refusal',
-    'nav-glossary-desc':'Key terms and theoretical concepts',
+    'nav-analysis-desc':'Follow films through formal and spatial readings',
+    'nav-surveillance-desc':'See how surveillance operates across architecture, time, and the camera',
+    'nav-notmapped-desc':'Understand gaps, omissions, and the archive’s limits',
+    'nav-glossary-desc':'Search key terms and theoretical concepts',
     'nav-presentation-desc':'Ten-slide project showcase',
     'footer-privacy':'Privacy Policy','footer-terms':'Terms of Use',
+    'continue-label':'Continue the journey',
+    'continue-map':'Map','continue-connections':'Place–Film Connections',
+    'continue-analysis':'Read the Films','continue-surveillance':'Explore Surveillance',
+    'continue-limits':'Read the Limits','continue-glossary':'Search the Terms',
     'brand':'Cinematic Counter\u2011Cartographies'
   },
   ar: {
@@ -25,9 +29,9 @@ var NAV_T = {
     'nav-map':'\u0627\u0644\u062e\u0631\u064a\u0637\u0629',
     'nav-archive':'\u0627\u0644\u0623\u0631\u0634\u064a\u0641',
     'nav-checkpoints':'\u0627\u0644\u062d\u0648\u0627\u062c\u0632',
-    'nav-analysis':'\u0627\u0644\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0628\u0635\u0631\u064a',
-    'nav-surveillance':'\u0641\u0636\u0627\u0621 \u0627\u0644\u0645\u0631\u0627\u0642\u0628\u0629',
-    'nav-notmapped':'\u0645\u0627 \u0644\u0645 \u064a\u064f\u0631\u0633\u064e\u0645',
+    'nav-analysis':'اقرأ تحليلات الأفلام',
+    'nav-surveillance':'استكشف أشكال المراقبة',
+    'nav-notmapped':'اقرأ حدود الأرشيف',
     'nav-glossary':'\u0642\u0627\u0645\u0648\u0633 \u0627\u0644\u0645\u0635\u0637\u0644\u062d\u0627\u062a',
     'nav-presentation':'\u0639\u0631\u0636 \u0627\u0644\u0645\u0634\u0631\u0648\u0639',
     'nav-about':'\u0639\u0646 \u0627\u0644\u0645\u0634\u0631\u0648\u0639',
@@ -38,6 +42,10 @@ var NAV_T = {
     'nav-presentation-desc':'\u0639\u0631\u0636 \u0627\u0644\u0645\u0634\u0631\u0648\u0639 \u0641\u064a \u0639\u0634\u0631 \u0634\u0631\u0627\u0626\u062d',
     'footer-privacy':'\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629',
     'footer-terms':'\u0634\u0631\u0648\u0637 \u0627\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645',
+    'continue-label':'تابع الرحلة',
+    'continue-map':'الخريطة','continue-connections':'صلات المكان والفيلم',
+    'continue-analysis':'اقرأ تحليلات الأفلام','continue-surveillance':'استكشف أشكال المراقبة',
+    'continue-limits':'اقرأ حدود الأرشيف','continue-glossary':'ابحث في المصطلحات',
     'brand':'\u0627\u0644\u062e\u0631\u0627\u0626\u0637 \u0627\u0644\u0633\u064a\u0646\u0645\u0627\u0626\u064a\u0629 \u0627\u0644\u0645\u0636\u0627\u062f\u0629'
   }
 };
@@ -70,6 +78,12 @@ window.applyLang = function(lang) {
     var off = 'background:transparent;color:rgba(232,245,240,0.42);';
     btnEN.style.cssText = (isAr ? off : on) + 'font-family:Oswald,sans-serif;font-size:0.72rem;letter-spacing:0.08em;font-weight:600;padding:0.3rem 0.65rem;border:none;cursor:pointer;transition:all 0.2s;';
     btnAR.style.cssText = (isAr ? on : off) + 'font-family:Amiri,serif;font-size:0.88rem;font-weight:600;padding:0.3rem 0.65rem;border:none;cursor:pointer;transition:all 0.2s;';
+  }
+  var translationButton = document.getElementById('translateBtn');
+  if (translationButton) {
+    translationButton.textContent = isAr
+      ? 'Arabic — partial / English'
+      : 'English / Arabic — partial';
   }
 
   try { localStorage.setItem('ccc-lang', lang); } catch(e) {}
@@ -106,6 +120,31 @@ document.addEventListener('DOMContentLoaded', function() {
           '><span class="nav-dropdown-item-title" data-t="' + item[1] + '">' + NAV_T.en[item[1]] +
           '</span><span class="nav-dropdown-item-desc" data-t="' + item[2] + '">' + NAV_T.en[item[2]] + '</span></a>';
       }).join('') + '</div></div>' + navLink('about.html', 'nav-about');
+  }
+
+  /* ── CONTINUE JOURNEY ─────────────────────────────────────── */
+  var journey = {
+    'index.html': [['map.html', 'continue-map']],
+    'map.html': [['map.html#connections', 'continue-connections']],
+    'analysis.html': [['surveillance-space.html', 'continue-surveillance']],
+    'present.html': [['surveillance-space.html', 'continue-surveillance']],
+    'film.html': [['surveillance-space.html', 'continue-surveillance']],
+    'surveillance-space.html': [['not-mapped.html', 'continue-limits']],
+    'not-mapped.html': [['glossary.html', 'continue-glossary']],
+    'glossary.html': [['map.html', 'continue-map']],
+    'about.html': [['analysis.html', 'continue-analysis']]
+  };
+  var footer = document.querySelector('footer.footer');
+  if (footer && journey[currentPage]) {
+    var strip = document.createElement('nav');
+    strip.className = 'continue-journey';
+    strip.setAttribute('aria-label', 'Continue the journey');
+    strip.innerHTML = '<span class="continue-label" data-t="continue-label">Continue the journey</span>' +
+      journey[currentPage].map(function(item) {
+        return '<a href="' + item[0] + '" data-t="' + item[1] + '">' +
+          NAV_T.en[item[1]] + '</a>';
+      }).join('');
+    footer.parentNode.insertBefore(strip, footer);
   }
 
   /* Build the map-style drawer + backdrop from the page's existing #mobileNav links */
@@ -157,13 +196,13 @@ document.addEventListener('DOMContentLoaded', function() {
     /* Buttons - onclick calls the global applyLang */
     wrap.innerHTML =
       '<button id="btnEN" onclick="applyLang(\'en\')" ' +
-        'style="font-family:Oswald,sans-serif;font-size:0.72rem;letter-spacing:0.08em;' +
+        'style="font-family:Oswald,sans-serif;font-size:0.68rem;letter-spacing:0.02em;' +
         'font-weight:600;padding:0.3rem 0.65rem;border:none;cursor:pointer;' +
-        'background:#e6a93a;color:#0a2321;transition:all 0.2s;">EN</button>' +
+        'background:#e6a93a;color:#0a2321;transition:all 0.2s;" title="English">English</button>' +
       '<button id="btnAR" onclick="applyLang(\'ar\')" ' +
-        'style="font-family:Amiri,serif;font-size:0.88rem;font-weight:600;' +
+        'style="font-family:Amiri,serif;font-size:0.72rem;font-weight:600;' +
         'padding:0.3rem 0.65rem;border:none;cursor:pointer;' +
-        'background:transparent;color:rgba(232,245,240,0.42);transition:all 0.2s;">&#1593;</button>';
+        'background:transparent;color:rgba(232,245,240,0.42);transition:all 0.2s;" title="Arabic — partial">Arabic — partial</button>';
 
     var hamburger = document.getElementById('navHamburger');
     if (hamburger) navEl.insertBefore(wrap, hamburger);
@@ -175,7 +214,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var tb = document.createElement('button');
     tb.id = 'translateBtn';
     tb.className = 'translate-btn';
-    tb.textContent = '\u0639\u0631\u0628\u064a / EN';
+    tb.textContent = 'English / Arabic — partial';
     tb.addEventListener('click', function() {
       applyLang(document.documentElement.lang === 'ar' ? 'en' : 'ar');
     });
@@ -185,6 +224,47 @@ document.addEventListener('DOMContentLoaded', function() {
   /* Remove any old standalone #langToggle divs left over from old pages */
   var old = document.getElementById('langToggle');
   if (old) old.remove();
+
+  /* ── FIRST-VISIT GUIDE ────────────────────────────────────── */
+  var guideDismissed = false;
+  try { guideDismissed = localStorage.getItem('ccc-first-visit-dismissed') === 'true'; } catch(e) {}
+  if (!guideDismissed && !document.getElementById('firstVisitGuide')) {
+    if (!document.getElementById('firstVisitGuideStyles')) {
+      var style = document.createElement('style');
+      style.id = 'firstVisitGuideStyles';
+      style.textContent = [
+        '.first-visit-guide{position:fixed;z-index:1800;right:20px;bottom:20px;width:min(360px,calc(100vw - 40px));',
+        'background:#eff3ea;border:1px solid #879b89;border-radius:10px;box-shadow:0 12px 32px rgba(20,30,23,.28);',
+        'padding:.85rem 1rem;color:#202b23;font:400 .82rem/1.45 Arial,sans-serif}',
+        '.first-visit-guide h2{margin:0 30px .45rem 0;font:700 1rem/1.3 Georgia,serif;color:#195674}',
+        '.first-visit-guide ol{margin:.25rem 0 .15rem;padding-inline-start:1.25rem}',
+        '.first-visit-guide li{margin:.18rem 0}',
+        '.first-visit-guide button{position:absolute;top:.55rem;right:.55rem;width:28px;height:28px;',
+        'border:1px solid #879b89;border-radius:50%;background:transparent;color:#254c36;cursor:pointer}',
+        '@media(max-width:600px){.first-visit-guide{right:12px;bottom:12px;width:calc(100vw - 24px)}}'
+      ].join('');
+      document.head.appendChild(style);
+    }
+    var guide = document.createElement('aside');
+    guide.id = 'firstVisitGuide';
+    guide.className = 'first-visit-guide';
+    guide.setAttribute('aria-label', 'How to explore the archive');
+    guide.innerHTML =
+      '<button type="button" id="dismissFirstVisitGuide" aria-label="Dismiss guide">×</button>' +
+      '<h2>How to explore</h2>' +
+      '<ol>' +
+      '<li>Search or choose a marker.</li>' +
+      '<li>Open a checkpoint or film.</li>' +
+      '<li>Use Connections for relationships.</li>' +
+      '<li>Open source details in the panel.</li>' +
+      '<li>Use “Suggest a correction or addition” to contribute.</li>' +
+      '</ol>';
+    document.body.appendChild(guide);
+    document.getElementById('dismissFirstVisitGuide').addEventListener('click', function() {
+      guide.remove();
+      try { localStorage.setItem('ccc-first-visit-dismissed', 'true'); } catch(e) {}
+    });
+  }
 
   /* Restore saved language preference */
   var savedLang = 'en';

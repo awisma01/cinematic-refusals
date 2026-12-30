@@ -38,9 +38,11 @@ For each film, watch the relevant scene, record the timestamp, describe a specif
 ## 5. Document sources and dates
 
 - [ ] For every checkpoint, record the source, link, publication date, date the information describes, and date you checked it.
+- [x] Add dated historical sources for Allenby Bridge, Kerem Shalom, Rafah, Hermesh and Kh. Sarra; record unknown publication dates rather than guessing.
 - [ ] Prioritize claims about staffing, opening hours and crossing conditions; replace undated “currently” claims with dated descriptions.
 - [ ] Cite film scenes, filmmaker interviews and theoretical texts for the claims they actually support.
 - [ ] Check names, coordinates and film metadata; retain uncertainty where evidence is incomplete.
+- [x] Record and correct the Hermesh and Kh. Sarra marker discrepancies using matching B'Tselem records, pending independent verification. See the [research audit](./RESEARCH-AUDIT.md).
 - [ ] Update both English and Arabic versions and check that map entries, film pages and analysis pages agree.
 - [ ] Publish verified research in the site files: browser-local map edits alone are not published.
 

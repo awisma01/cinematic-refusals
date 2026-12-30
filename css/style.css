@@ -159,3 +159,19 @@ img,video{ max-width:100%; height:auto; display:block; }
 .mobile-nav-brand{ font-family:'Oswald',sans-serif; font-size:1rem; color:var(--gold); text-decoration:none; }
 
 /* continue with your other rules below... */
+.continue-journey{
+  max-width:1120px;margin:0 auto 2.5rem;padding:.9rem 1.2rem;
+  display:flex;align-items:center;justify-content:center;gap:.8rem;flex-wrap:wrap;
+  border-top:1px solid rgba(111,231,193,.12);border-bottom:1px solid rgba(111,231,193,.12);
+  color:#dce8e3;font-family:'IBM Plex Mono',monospace;
+}
+.continue-journey .continue-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65;}
+.continue-journey a{
+  color:#6fe7c1;text-decoration:none;border:1px solid rgba(111,231,193,.24);
+  border-radius:999px;padding:.45rem .8rem;font:600 .78rem/1 Arial,sans-serif;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.continue-journey a:hover{background:rgba(230,169,58,.1);border-color:#e6a93a;color:#e6a93a;}
+@media(max-width:600px){
+  .continue-journey{margin-inline:1rem;justify-content:flex-start;}
+}

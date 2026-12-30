@@ -155,7 +155,7 @@
     note.textContent = film.note;
     reading.appendChild(note);
   }
-  const paragraphs = film.reading || ['Analysis coming soon.'];
+  const paragraphs = film.reading || ['Analysis coming soon'];
   const paragraphsAr = film.readingAr || ['التحليل قادم قريباً'];
   paragraphs.forEach((text, index) => {
     const key = `film-reading-${index}`;

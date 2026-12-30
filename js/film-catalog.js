@@ -3,7 +3,7 @@ window.FILM_CATALOG = {
     url: 'film.html?film=film_3',
     title: 'Salt of This Sea', titleAr: 'ملح هذا البحر', director: 'Annemarie Jacir', year: 2008,
     image: 'assets/images/salt.jpg', video: 'assets/videos/saltvideo.mp4',
-    coverage: '2 archive links need checking', coverageAr: 'رابطان في الأرشيف يحتاجان إلى مراجعة',
+    coverage: 'Needs research · 2 links need checking', coverageAr: 'يحتاج إلى بحث · رابطان يحتاجان إلى مراجعة',
     coverageLabel: 'Checkpoint links', coverageLabelAr: 'روابط الحواجز',
     checkpoints: ['Qalandiya', 'Rachel Crossing / Bethlehem'],
     embodied: "Thinking of the body as an archive helps me ask what these different conditions of movement hold. Soraya's passport and Emad's ID determine how each can move, but the film also places them within a landscape they experience rather than simply survey. Jacir's movement across roads and hills brings that lived geography into view. I read the contrast between their journeys as a way to connect the political classification of bodies to the experience of place.",
@@ -113,7 +113,7 @@ window.FILM_CATALOG = {
     sourcesNoteAr: 'توضح مقابلة مصري خلفية الفيلم، وتقدّم جيمس إطاراً نظرياً. أما القراءة التفصيلية فهي تفسيري للفيلم، وليست سجلاً تاريخياً لولادة بعينها.',
     sources: [
       { title: 'Mai Masri interview, Women and Hollywood, 10 September 2015', url: 'https://womenandhollywood.com/tiff-2015-women-directors-meet-mai-masri-3000-nights-7c657f6f47a7/' },
-      { title: 'Joy James, “The Womb of Western Theory,” Carceral Notebooks 12 (2016): 253–96' }
+      { title: 'Joy James, “The Womb of Western Theory,” Carceral Notebooks 12 (2016): 253–96', url: 'https://sites.williams.edu/jjames/files/2019/05/WombofWesternTheory2016.pdf' }
     ]
   },
   film_7: {

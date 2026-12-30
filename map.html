@@ -86,6 +86,13 @@
     li.place-result .result-dot{background:#195674;}
 
     /* MAP STYLE TOGGLE */
+    .advanced-map-tools{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;}
+    body.panel-open .advanced-map-tools{left:calc(50% + var(--panel-w)/2);}
+    .advanced-map-tools summary{list-style:none;background:rgba(10,35,33,0.93);border:1px solid rgba(111,231,193,0.15);border-radius:10px;padding:.5rem .8rem;color:rgba(232,245,240,.65);font:600 .62rem/1 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35);}
+    .advanced-map-tools summary::-webkit-details-marker{display:none;}
+    .advanced-map-tools[open] summary{border-radius:10px 10px 0 0;}
+    .advanced-map-tools .map-style-toggle{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:.35rem;}
+    .advanced-map-tools .map-legend{position:relative;bottom:auto;right:auto;min-width:180px;margin:.35rem .4rem .4rem;background:#e9eee2;box-shadow:none;}
     .map-style-toggle{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;background:rgba(10,35,33,0.93);border:1px solid rgba(111,231,193,0.15);border-radius:10px;display:flex;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,0.4);transition:left 0.42s cubic-bezier(0.4,0,0.2,1);}
     body.panel-open .map-style-toggle{left:calc(50% + var(--panel-w)/2);}
     .map-style-btn{font-family:'Oswald',sans-serif;font-size:0.62rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;padding:0.5rem 1rem;border:none;background:transparent;color:rgba(232,245,240,0.4);cursor:pointer;transition:all 0.2s;border-right:1px solid rgba(111,231,193,0.1);}
@@ -146,6 +153,10 @@
     .cp-panel-tab:hover:not(.active){color:rgba(232,245,240,0.6);}
 
     /* Filter tabs */
+    .advanced-filters summary{list-style:none;padding:.25rem 0;color:var(--panel-muted);font:700 .72rem/1.4 Arial,sans-serif;cursor:pointer;}
+    .advanced-filters summary::-webkit-details-marker{display:none;}
+    .advanced-filters summary::after{content:'+';float:right;font-size:.9rem;}
+    .advanced-filters[open] summary::after{content:'−';}
     .cp-filter-section{padding:0.6rem 0.8rem 0.5rem;border-bottom:1px solid rgba(111,231,193,0.08);background:rgba(0,0,0,0.14);flex-shrink:0;}
     .cp-filter-tabs{display:flex;border:1px solid rgba(111,231,193,0.14);border-radius:7px;overflow:hidden;margin-bottom:0.55rem;}
     .cp-filter-tab{flex:1;padding:0.32rem 0;font-family:'Oswald',sans-serif;font-size:0.62rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;background:transparent;border:none;border-right:1px solid rgba(111,231,193,0.1);color:rgba(232,245,240,0.32);cursor:pointer;transition:all 0.18s;}
@@ -459,9 +470,6 @@
     .cp-detail-eyebrow,.film-detail-eyebrow{color:#195674;}
     .cp-panel-tab.active{color:#195674;border-bottom-color:#195674;}
     .film-list-cp-count,.cp-film-tag{color:#693e6b;}
-    .trace-launch{margin:.75rem .8rem;padding:.7rem .8rem;border:1px solid #195674;border-radius:6px;background:#d8e8ed;color:#195674;font:600 .9rem/1.4 Arial,sans-serif;text-align:start;cursor:pointer;}
-    .trace-launch[hidden]{display:none;}
-    .trace-launch:hover{background:#c9dfe6;}
     .archive-trace{padding:1.1rem 1.2rem;border-bottom:1px solid var(--panel-rule);background:var(--panel-surface);color:var(--panel-ink);}
     .archive-trace h3{margin:0 0 .4rem;color:#195674;font:700 1.25rem/1.3 Georgia,serif;}
     .archive-trace-intro,.archive-trace p{margin:0 0 .7rem;font:400 1rem/1.55 Georgia,serif;}
@@ -474,6 +482,23 @@
     .archive-trace details p{margin:.35rem 0 .55rem;color:var(--panel-ink);}
     .archive-trace a{color:#195674;text-decoration:underline;text-underline-offset:.15em;}
     .archive-trace details a{display:block;margin:.4rem 0;}
+    .trace-graph{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:.35rem;margin:.75rem 0 1rem;}
+    .trace-node{min-width:54px;padding:.5rem .55rem;border:1px solid #879b89;border-radius:999px;background:#edf2e9;text-align:center;font:700 .72rem/1.2 Arial,sans-serif;color:#254c36;}
+    .trace-node.checkpoint{border-color:#195674;color:#195674;background:#d8e8ed;}
+    .trace-node.film{border-color:#693e6b;color:#693e6b;background:#eadfec;}
+    .trace-node.reading{border-color:#913c20;color:#913c20;background:#eaded6;}
+    .trace-line{height:1px;background:repeating-linear-gradient(90deg,#879b89 0,#879b89 5px,transparent 5px,transparent 9px);}
+    .trace-follow-btn{margin:.25rem .25rem .55rem 0;padding:.35rem .55rem;border:1px solid #195674;border-radius:5px;background:#d8e8ed;color:#195674;font:700 .78rem/1.35 Arial,sans-serif;cursor:pointer;}
+    .trace-follow-btn:hover{background:#c9dfe6;}
+    .archive-intro{margin:.6rem .8rem;padding:.55rem .7rem;border-left:3px solid #195674;background:#d8e8ed;color:#254c36;font:400 .82rem/1.45 Arial,sans-serif;}
+    .first-visit-guide{position:fixed;z-index:1800;right:20px;bottom:20px;width:min(360px,calc(100vw - 40px));background:#eff3ea;border:1px solid #879b89;border-radius:10px;box-shadow:0 12px 32px rgba(20,30,23,.28);padding:.85rem 1rem;color:#202b23;font:400 .82rem/1.45 Arial,sans-serif;}
+    .first-visit-guide h2{margin:0 30px .45rem 0;font:700 1rem/1.3 Georgia,serif;color:#195674;}
+    .first-visit-guide ol{margin:.25rem 0 .15rem;padding-inline-start:1.25rem;}
+    .first-visit-guide li{margin:.18rem 0;}
+    .first-visit-guide button{position:absolute;top:.55rem;right:.55rem;width:28px;height:28px;border:1px solid #879b89;border-radius:50%;background:transparent;color:#254c36;cursor:pointer;}
+    @media(max-width:600px){.first-visit-guide{right:12px;bottom:12px;width:calc(100vw - 24px)}}
+    .checkpoint-research details{border:1px solid var(--panel-rule);border-radius:6px;padding:.55rem .7rem;background:var(--panel-surface);}
+    .checkpoint-research summary{cursor:pointer;color:#195674;font:700 .82rem/1.4 Arial,sans-serif;}
     .connections-view{flex:1;min-height:0;overflow-y:auto;padding:1rem 1.2rem;color:var(--panel-ink);scrollbar-color:#879b89 transparent;}
     .connections-view h2{margin:0 0 .45rem;color:#195674;font:700 1.35rem/1.3 Georgia,serif;}
     .connections-view h3{margin:1rem 0 .5rem;color:#693e6b;font:700 1.05rem/1.3 Arial,sans-serif;}
@@ -570,10 +595,10 @@
     <div class="nav-dropdown">
       <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="archiveMenu"><span data-en="Archive" data-ar="الأرشيف">Archive</span> <span class="nav-dropdown-arrow" aria-hidden="true">▾</span></button>
       <div class="nav-dropdown-menu" id="archiveMenu">
-        <a href="analysis.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-en="Visual Analysis" data-ar="التحليل البصري">Visual Analysis</span><span class="nav-dropdown-item-desc" data-en="Film-by-film formal and spatial readings" data-ar="قراءة كل فيلم شكلياً ومكانياً">Film-by-film formal and spatial readings</span></a>
-        <a href="surveillance-space.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-en="Surveillance Space" data-ar="مساحة المراقبة">Surveillance Space</span><span class="nav-dropdown-item-desc" data-en="Five typologies of occupation beyond the checkpoint" data-ar="خمس أنواع للاحتلال ما بعد الحاجز">Five typologies of occupation beyond the checkpoint</span></a>
-        <a href="not-mapped.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-en="What's Not Mapped" data-ar="شو ما رُسِم">What's Not Mapped</span><span class="nav-dropdown-item-desc" data-en="Omission, gaps, and the politics of refusal" data-ar="الفجوات وسياسة قول لا">Omission, gaps, and the politics of refusal</span></a>
-        <a href="glossary.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-en="Glossary" data-ar="قاموس المصطلحات">Glossary</span><span class="nav-dropdown-item-desc" data-en="Key terms and theoretical concepts" data-ar="المصطلحات الأساسية والأفكار النظرية">Key terms and theoretical concepts</span></a>
+        <a href="analysis.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-en="Read the Films" data-ar="اقرأ تحليلات الأفلام">Read the Films</span><span class="nav-dropdown-item-desc" data-en="Follow films through formal and spatial readings" data-ar="تابع الأفلام عبر القراءات الشكلية والمكانية">Follow films through formal and spatial readings</span></a>
+        <a href="surveillance-space.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-en="Explore Surveillance" data-ar="استكشف أشكال المراقبة">Explore Surveillance</span><span class="nav-dropdown-item-desc" data-en="See how surveillance operates across architecture, time, and the camera" data-ar="اكتشف كيف تظهر المراقبة عبر العمارة والزمن والكاميرا">See how surveillance operates across architecture, time, and the camera</span></a>
+        <a href="not-mapped.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-en="Read the Limits" data-ar="اقرأ حدود الأرشيف">Read the Limits</span><span class="nav-dropdown-item-desc" data-en="Understand gaps, omissions, and the archive's limits" data-ar="افهم الثغرات والحذف وحدود الأرشيف">Understand gaps, omissions, and the archive's limits</span></a>
+        <a href="glossary.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-en="Glossary" data-ar="قاموس المصطلحات">Glossary</span><span class="nav-dropdown-item-desc" data-en="Search key terms and theoretical concepts" data-ar="ابحث في المصطلحات الأساسية والمفاهيم النظرية">Search key terms and theoretical concepts</span></a>
         <a href="presentation.html" class="nav-dropdown-item"><span class="nav-dropdown-item-title" data-en="Project Presentation" data-ar="عرض المشروع">Project Presentation</span><span class="nav-dropdown-item-desc" data-en="Ten-slide project showcase" data-ar="عرض المشروع في عشر شرائح">Ten-slide project showcase</span></a>
       </div>
     </div>
@@ -593,16 +618,16 @@
   <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
   <a href="map.html" class="active" aria-current="page" data-en="Map" data-ar="الخريطة">Map</a>
   <span class="mobile-nav-section-label" data-en="Archive" data-ar="الأرشيف">Archive</span>
-  <a href="analysis.html" class="mobile-nav-sub" data-en="Visual Analysis" data-ar="التحليل البصري">Visual Analysis</a>
-  <a href="surveillance-space.html" class="mobile-nav-sub" data-en="Surveillance Space" data-ar="مساحة المراقبة">Surveillance Space</a>
-  <a href="not-mapped.html" class="mobile-nav-sub" data-en="What's Not Mapped" data-ar="شو ما رُسِم">What's Not Mapped</a>
+  <a href="analysis.html" class="mobile-nav-sub" data-en="Read the Films" data-ar="اقرأ تحليلات الأفلام">Read the Films</a>
+  <a href="surveillance-space.html" class="mobile-nav-sub" data-en="Explore Surveillance" data-ar="استكشف أشكال المراقبة">Explore Surveillance</a>
+  <a href="not-mapped.html" class="mobile-nav-sub" data-en="Read the Limits" data-ar="اقرأ حدود الأرشيف">Read the Limits</a>
   <a href="glossary.html" class="mobile-nav-sub" data-en="Glossary" data-ar="قاموس المصطلحات">Glossary</a>
   <a href="presentation.html" class="mobile-nav-sub" data-en="Project Presentation" data-ar="عرض المشروع">Project Presentation</a>
   <a href="about.html" data-en="About" data-ar="عن المشروع">About</a>
 </nav>
 
 <!-- TRANSLATE BUTTON -->
-<button id="translateBtn" style="position:fixed;z-index:1200;background:rgba(10,35,33,0.92);color:var(--teal);border:1px solid rgba(111,231,193,0.3);border-radius:8px;padding:0.45rem 1rem;font-family:'Oswald',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.1em;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,0.2);transition:background 0.2s,border-color 0.2s;">عربي / EN</button>
+<button id="translateBtn" style="position:fixed;z-index:1200;background:rgba(10,35,33,0.92);color:var(--teal);border:1px solid rgba(111,231,193,0.3);border-radius:8px;padding:0.45rem 1rem;font-family:'Oswald',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.1em;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,0.2);transition:background 0.2s,border-color 0.2s;">English / Arabic — partial</button>
 
 <!-- INFO MODULE -->
 <div class="map-info-module hidden" id="infoModule">
@@ -612,7 +637,7 @@
   </div>
   <div class="info-scroll" style="max-height:min(60vh,520px);overflow-y:auto;padding-right:0.3rem;">
     <p>I built this map to place checkpoints alongside Palestinian cinema. Markers bring together location details and any film links recorded in the archive; a link does not by itself establish an appearance or filming location.</p>
-    <p>Checkpoint conditions can change. These entries and staffing classifications are not live status reports; sources and dates are still being gathered.</p>
+    <p data-en="Checkpoint conditions can change. These entries and staffing classifications are not live status reports; sources and dates are still being gathered. Marker locations may be approximate and must not be used for navigation." data-ar="قد تتغير ظروف الحواجز. هذه المدخلات وتصنيفات وجود الجنود ليست تقارير آنية؛ ولا يزال جمع المصادر والتواريخ جارياً. قد تكون مواقع العلامات تقريبية ويجب عدم استخدامها للملاحة.">Checkpoint conditions can change. These entries and staffing classifications are not live status reports; sources and dates are still being gathered. Marker locations may be approximate and must not be used for navigation.</p>
     <p><strong>Explore.</strong> Click any marker to view details and analysis. Use the Archive panel to browse and filter checkpoints and films, or search by name or location using the search bar above the map.</p>
     <p><strong>Why it matters.</strong> Space is not neutral. Bringing geography and film together helps me trace how Palestinian filmmakers document, resist, and reimagine the spatial realities of occupation.</p>
     <p><strong>Suggest an addition.</strong> This archive is incomplete, and community knowledge matters to its growth. You can use <strong>+ Suggest</strong> to save a note about:</p>
@@ -622,6 +647,7 @@
       <li><strong>A correction:</strong> an inaccurate detail, a missing place name, or a better spelling.</li>
     </ul>
     <p>Suggestions are saved only in this browser; they are not sent to me or shared on the public map. Please avoid entering personal information or details that could put anyone at risk. Original Palestinian place names and sources are especially welcome.</p>
+    <button id="adminLockBtn" onclick="toggleAdminLock()" style="display:none;background:transparent;border:1px solid rgba(111,231,193,.24);border-radius:6px;padding:.35rem .55rem;color:rgba(232,245,240,.55);font:600 .68rem/1 Arial,sans-serif;cursor:pointer;" aria-label="Open admin login">Editor login</button>
   </div>
 </div>
 
@@ -651,22 +677,36 @@
   <ul id="searchResults"></ul>
 </div>
 
-<!-- MAP STYLE TOGGLE -->
-<div class="map-style-toggle">
-  <button class="map-style-btn active" data-style="streets">Streets</button>
-  <button class="map-style-btn" data-style="satellite">Satellite</button>
-  <button class="map-style-btn" data-style="dark">Dark</button>
-</div>
+<aside class="first-visit-guide" id="firstVisitGuide" aria-label="How to explore the map">
+  <button type="button" id="dismissFirstVisitGuide" aria-label="Dismiss guide">×</button>
+  <h2>How to explore</h2>
+  <ol>
+    <li>Search or choose a marker.</li>
+    <li>Open a checkpoint or film.</li>
+    <li>Use Connections for relationships.</li>
+    <li>Open source details in the panel.</li>
+    <li>Use “Suggest a correction or addition” to contribute.</li>
+  </ol>
+</aside>
+
+<!-- ADVANCED MAP CONTROLS -->
+<details class="advanced-map-tools">
+  <summary data-en="Map options" data-ar="خيارات الخريطة">Map options</summary>
+  <div class="map-style-toggle">
+    <button class="map-style-btn active" data-style="streets">Streets</button>
+    <button class="map-style-btn" data-style="satellite">Satellite</button>
+    <button class="map-style-btn" data-style="dark">Dark</button>
+  </div>
+  <div class="map-legend">
+    <p class="legend-title">Marker Key</p>
+    <div class="legend-row"><span class="legend-dot placeholder"></span>Real checkpoint</div>
+    <div class="legend-row"><span class="legend-dot film"></span>Linked to a film</div>
+    <div class="legend-row"><span class="legend-dot community"></span>Community</div>
+    <div class="legend-row"><span class="legend-dot pending"></span>Pending</div>
+  </div>
+</details>
 
 <!-- LEGEND -->
-<div class="map-legend">
-  <p class="legend-title">Marker Key</p>
-  <div class="legend-row"><span class="legend-dot placeholder"></span>Real checkpoint</div>
-  <div class="legend-row"><span class="legend-dot film"></span>Linked to a film in the archive</div>
-  <div class="legend-row"><span class="legend-dot community"></span>Community</div>
-  <div class="legend-row"><span class="legend-dot pending"></span>Pending</div>
-</div>
-
 <!-- MAP CLICK HINT -->
 <div class="map-click-hint" id="mapClickHint">Click map to place marker</div>
 
@@ -680,10 +720,9 @@
   <div class="cp-panel-header">
     <span class="cp-panel-heading" data-en="Archive" data-ar="الأرشيف">Archive</span>
     <div class="cp-panel-add-btns">
-      <button class="cp-add-btn suggest" onclick="openModal('suggestModal')" data-en="+ Suggest" data-ar="+ اقترح">+ Suggest</button>
+      <button class="cp-add-btn suggest" onclick="openModal('suggestModal')" data-en="Suggest a correction or addition" data-ar="اقترح تصحيحاً أو إضافة" title="Suggest a correction or addition">Suggest a correction or addition</button>
       <button class="cp-add-btn checkpoint" id="addCheckpointBtn" onclick="requireAdmin(openAddCheckpointModal)" style="display:none" data-en="+ Checkpoint" data-ar="+ حاجز">+ Checkpoint</button>
       <button class="cp-add-btn film" id="addFilmBtn" onclick="requireAdmin(openAddFilmModal)" style="display:none" data-en="+ Film" data-ar="+ فيلم">+ Film</button>
-      <button id="adminLockBtn" onclick="toggleAdminLock()" title="Admin" style="cursor:pointer;transition:opacity 0.2s;" aria-label="Open admin login">Admin</button>
     </div>
   </div>
 
@@ -697,8 +736,10 @@
 
   <!-- CHECKPOINTS VIEW -->
   <div id="checkpointsView" class="cp-panel-inner cp-panel-view-list">
+    <p class="archive-intro" data-en="Search or choose a place. A link records an archive connection, not a travel route or proof of a filming location." data-ar="ابحث أو اختر مكاناً. يدوّن الرابط صلة في الأرشيف فقط، وليس مسار سفر أو دليلاً على تصوير مشهد في الموقع.">Search or choose a place. A link records an archive connection, not a travel route or proof of a filming location.</p>
     <!-- Filters -->
-    <div class="cp-filter-section">
+    <details class="cp-filter-section advanced-filters">
+      <summary data-en="Advanced filters" data-ar="مرشحات متقدمة">Advanced filters</summary>
       <div class="cp-filter-tabs">
         <button class="cp-filter-tab active" data-tab="type">Type</button>
         <button class="cp-filter-tab" data-tab="staffing">Staffing</button>
@@ -732,7 +773,7 @@
           <div class="timeline-marks" id="timelineMarks"></div>
         </div>
       </div>
-    </div>
+    </details>
     <!-- Filter summary -->
     <div class="filter-summary" id="cpFilterSummary">
       <span class="filter-summary-label" data-en="Filtered:" data-ar="مفلتر:">Filtered:</span>
@@ -740,7 +781,6 @@
     </div>
     <!-- List / Detail -->
     <div class="cp-list-wrap">
-      <button type="button" class="trace-launch" id="traceLaunch" lang="en" dir="ltr" data-en="Follow a trace: Checkpoint 300 and The Present" data-ar="تتبّع الأثر: حاجز ٣٠٠ وفيلم الهدية" onclick="openCheckpointTrace()">Follow a trace: Checkpoint 300 and The Present</button>
       <ul class="cp-list" id="cpList"></ul>
       <div class="cp-empty-state" id="cpEmptyState" style="display:none;" data-en="No checkpoints match your filters." data-ar="ما في حواجز تطابق الفلتر.">No checkpoints match your filters.</div>
     </div>
@@ -753,7 +793,8 @@
 
   <!-- FILMS VIEW -->
   <div id="filmsView" style="display:none;flex:1;overflow:hidden;flex-direction:column;" class="cp-panel-inner cp-panel-view-list">
-    <div class="cp-filter-section">
+    <details class="cp-filter-section advanced-filters">
+      <summary data-en="Advanced filters" data-ar="مرشحات متقدمة">Advanced filters</summary>
       <div class="cp-filter-tabs">
         <button class="cp-filter-tab active" data-film-tab="genre">Genre</button>
         <button class="cp-filter-tab" data-film-tab="checkpoint">Checkpoint</button>
@@ -769,7 +810,7 @@
       </div>
       <div class="cp-filter-pane" id="film-filter-checkpoint"></div>
       <div class="cp-filter-pane" id="film-filter-year"></div>
-    </div>
+    </details>
     <div class="filter-summary" id="filmFilterSummary">
       <span class="filter-summary-label">Filtered:</span>
       <span id="filmFilterTags" style="display:flex;flex-wrap:wrap;gap:0.35rem;"></span>
@@ -956,7 +997,7 @@
     <div class="create-modal-header">
       <div>
         <span class="create-modal-eyebrow">Community Contribution</span>
-        <h3 data-en="Suggest an Addition" data-ar="اقترح إضافة">Suggest an Addition</h3>
+        <h3 data-en="Suggest a correction or addition" data-ar="اقترح تصحيحاً أو إضافة">Suggest a correction or addition</h3>
       </div>
       <button class="create-modal-close" data-close="suggestModal">✕</button>
     </div>
@@ -1172,13 +1213,13 @@ let activeFilmFilters = { genre: 'all', checkpoint: 'all', year: 'all' };
 
 // Baseline seed data arrays
 let checkpoints = [
-  { id: 'cp_1', coords: [35.2219, 31.8654], title: "Qalandia Checkpoint", arabic: "حاجز قلنديا", district: "Ramallah", type: "Entry / Exit to Israel", filterType: "entry", staffing: "Permanently staffed", filterStaff: "permanent", detail: "Main crossing terminal", analysis: "The archive's film links to this checkpoint need verification.", films: ["Salt of This Sea", "The Present"], images: ["assets/images/Qalandiya1.jpg", "assets/images/Qalandiya2.jpg", "assets/images/Qalandiya3.jpg", "assets/images/Qalandiya4.jpg"], seed: true },
-  { id: 'cp_2', coords: [35.2345, 32.1234], title: "Huwwara Checkpoint", arabic: "حاجز حوارة", district: "Nablus", type: "Internal checkpoint", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "Southern entry to Nablus", analysis: "The archive's film links and earlier film notes for this checkpoint need verification.", films: ["Salt of this Sea", "The Present"], images: ["assets/images/hucheck.jpg"], seed: true },
-  { id: 'cp_3', coords: [35.2033, 31.7046], title: "Rachel Crossing (Checkpoint 300)", arabic: "معبر راحيل (حاجز ٣٠٠)", district: "Bethlehem", type: "Entry / Exit to Israel", filterType: "entry", staffing: "Previously recorded as permanently staffed; current conditions not verified", filterStaff: "permanent", detail: "Crossing in Bethlehem. B'Tselem documented restricted opening hours in March 2024; this is not a current status report.", analysis: "The opening checkpoint sequence of The Present was filmed here. The archive's link to Salt of This Sea still needs verification.", research: { source: "B'Tselem, restrictions on movement in the West Bank, 20 March 2024", url: "https://www.btselem.org/video/20240305_israel_drastically_restricting_movement_in_the_west_bank_since_start_of_the_gaza_war", date: "March 2024; accessed 29 December 2026" }, films: ["Salt of This Sea", "The Present"], images: ["assets/images/Bethlehem1.jpeg", "assets/images/Bethlehem2.jpeg", "assets/images/Bethlehem3.jpg", "assets/images/Bethlehem4.jpeg", "assets/images/Bethlehem5.jpeg", "assets/images/Bethlehem6.jpeg", "assets/images/Bethlehem7.jpg"], seed: true },
-  { id: 'cp_4', coords: [35.1975, 31.6768], title: "Container Checkpoint", arabic: "حاجز الكونتينر", district: "Bethlehem–Hebron road (Wadi Nar)", type: "Internal checkpoint", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "Junction checkpoint linking Bethlehem and Hebron districts", analysis: "Present in the geographic archive without direct film cross-references; marks a gap between mapped space and cinematic representation.", films: [], images: [], seed: true },
-  { id: 'cp_5', coords: [35.5428, 31.8784], title: "Allenby Bridge", arabic: "جسر اللنبي", district: "Jericho", type: "Border Crossing", filterType: "entry", staffing: "Permanently staffed", filterStaff: "permanent", detail: "Border crossing between the West Bank and Jordan.", analysis: "", films: [], images: [], seed: true },
-  { id: 'cp_6', coords: [34.2820, 31.2290], title: "Kerem Shalom", arabic: "معبر كرم أبو سالم", district: "Rafah", type: "Border Crossing", filterType: "entry", staffing: "Previously recorded as permanently staffed for goods; current conditions not verified", filterStaff: "permanent", detail: "Goods crossing between Israel and the Gaza Strip. An undated archive note attributed to Gisha described Zikim and Kisufim operating on an alternating basis; its source and date still need verification. This is not a current status report.", analysis: "", films: [], images: [], seed: true },
-  { id: 'cp_7', coords: [34.2455, 31.2394], title: "Rafah", arabic: "معبر رفح", district: "Rafah", type: "Border Crossing", filterType: "entry", staffing: "Previously recorded as permanently staffed; current conditions not verified", filterStaff: "permanent", detail: "A border crossing between the Gaza Strip and Egypt. The archive records a limited reopening on 2 February 2026 and attributes details of restricted movement to Gisha; the complete source and current conditions still need checking. This is not a live status report.", analysis: "", films: [], images: [], seed: true },
+  { id: 'cp_1', coords: [35.2219, 31.8654], title: "Qalandia Checkpoint", arabic: "حاجز قلنديا", district: "Ramallah", type: "Entry / Exit to Israel", filterType: "entry", staffing: "Permanently staffed", filterStaff: "permanent", detail: "Main crossing terminal", analysis: "The archive's film links to this checkpoint need checking.", films: ["Salt of This Sea", "The Present"], images: ["assets/images/Qalandiya1.jpg", "assets/images/Qalandiya2.jpg", "assets/images/Qalandiya3.jpg", "assets/images/Qalandiya4.jpg"], seed: true },
+  { id: 'cp_2', coords: [35.2345, 32.1234], title: "Huwwara Checkpoint", arabic: "حاجز حوارة", district: "Nablus", type: "Internal checkpoint", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "Southern entry to Nablus", analysis: "The archive's film links and earlier film notes for this checkpoint need checking.", films: ["Salt of this Sea", "The Present"], images: ["assets/images/hucheck.jpg"], seed: true },
+  { id: 'cp_3', coords: [35.2033, 31.7046], title: "Rachel Crossing (Checkpoint 300)", arabic: "معبر راحيل (حاجز ٣٠٠)", district: "Bethlehem", type: "Entry / Exit to Israel", filterType: "entry", staffing: "Previously recorded as permanently staffed; current conditions need checking", filterStaff: "permanent", detail: "Crossing in Bethlehem. B'Tselem documented restricted opening hours in March 2024; this is not a current status report.", analysis: "The opening checkpoint sequence of The Present was filmed here. The archive's link to Salt of This Sea needs checking.", research: { source: "B'Tselem, restrictions on movement in the West Bank, 20 March 2024", url: "https://www.btselem.org/video/20240305_israel_drastically_restricting_movement_in_the_west_bank_since_start_of_the_gaza_war", date: "March 2024; accessed 29 December 2026" }, films: ["Salt of This Sea", "The Present"], images: ["assets/images/Bethlehem1.jpeg", "assets/images/Bethlehem2.jpeg", "assets/images/Bethlehem3.jpg", "assets/images/Bethlehem4.jpeg", "assets/images/Bethlehem5.jpeg", "assets/images/Bethlehem6.jpeg", "assets/images/Bethlehem7.jpg"], seed: true },
+  { id: 'cp_4', coords: [35.1975, 31.6768], title: "Container Checkpoint", arabic: "حاجز الكونتينر", district: "Bethlehem–Hebron road (Wadi Nar)", type: "Internal checkpoint", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "Junction checkpoint linking Bethlehem and Hebron districts", analysis: "This archive has no recorded film cross-references for this checkpoint; that does not establish its absence from cinema.", films: [], images: [], seed: true },
+  { id: 'cp_5', coords: [35.5428, 31.8784], title: "Allenby Bridge", arabic: "جسر اللنبي", district: "Jericho", type: "Border Crossing", filterType: "entry", staffing: "Previously recorded as permanently staffed; current conditions need checking", filterStaff: "permanent", detail: "Border crossing between the West Bank and Jordan. OCHA reported aid convoys using King Hussein (Allenby) Bridge in late May 2026; this is not a current status report.", analysis: "", research: { source: "OCHA, Humanitarian Situation Report, published 6 June 2026", url: "https://www.ochaopt.org/content/humanitarian-situation-report-5-june-2026", date: "Late May 2026; accessed 29 December 2026" }, films: [], images: [], seed: true },
+  { id: 'cp_6', coords: [34.2820, 31.2290], title: "Kerem Shalom", arabic: "معبر كرم أبو سالم", district: "Rafah", type: "Border Crossing", filterType: "entry", staffing: "Previously recorded as permanently staffed for goods; current conditions need checking", filterStaff: "permanent", detail: "Goods crossing between Israel and the Gaza Strip. OCHA reported that on 4 June 2026 it was the only crossing point for approved cargo entering Gaza. This is not a current status report.", analysis: "", research: { source: "OCHA, Humanitarian Situation Report, published 6 June 2026", url: "https://www.ochaopt.org/content/humanitarian-situation-report-5-june-2026", date: "4 June 2026; accessed 29 December 2026" }, films: [], images: [], seed: true },
+  { id: 'cp_7', coords: [34.2455, 31.2394], title: "Rafah", arabic: "معبر رفح", district: "Rafah", type: "Border Crossing", filterType: "entry", staffing: "Previously recorded as permanently staffed; current conditions need checking", filterStaff: "permanent", detail: "A border crossing between the Gaza Strip and Egypt. AFP reported that sick and wounded people began crossing to Egypt for treatment on 2 February 2026 after a limited reopening. This is not a current status report.", analysis: "", research: { source: "AFP via RFI, 2 February 2026", url: "https://www.rfi.fr/en/international-news/20260202-gaza-s-rafah-crossing-makes-limited-reopening-after-two-year-war", date: "2 February 2026; accessed 29 December 2026" }, films: [], images: [], seed: true },
   { id: 'cp_8', coords: [35.2203, 31.9606], title: "Ein Siniya", arabic: "عين سينيا", district: "Ramallah and al-Bira", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "After 7 October 2023: The military installed a checkpoint on the way to the village, where random checks are carried out – mostly from 7:00 A.M. to 9:00 A.M., and again in the afternoon from 2:30 P.M. to 4:30 P.M.", analysis: "", films: [], images: [], seed: true },
   { id: 'cp_9', coords: [34.9739, 31.4142], title: "a-Dhahiriyah (Main Entrance)", arabic: "الظاهرية (المدخل الرئيسي)", district: "Hebron", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "The military closes the gate from 5:00 P.M. to 5:00 A.M.", analysis: "", films: [], images: [], seed: true },
   { id: 'cp_10', coords: [35.2897, 31.9531], title: "a-Taybah", arabic: "الطيبة", district: "Ramallah and al-Bira", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "After 7 October 2023: The military installed a checkpoint on the way to the village, where random checks are carried out – mostly from 7:00 A.M. to 9:00 A.M., and again in the afternoon from 2:30 P.M. to 4:30 P.M.", analysis: "", films: [], images: [], seed: true },
@@ -1187,15 +1228,15 @@ let checkpoints = [
   { id: 'cp_13', coords: [35.276, 32.149], title: "Beita", arabic: "بيتا", district: "Nablus", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Open road gate (Since 7 Oct. 2023)", filterStaff: "intermittent", detail: "In early October 2025, the military installed a gate that is open most of the time at the western entrance, which leads to Road 60.", analysis: "", films: [], images: [], seed: true },
   { id: 'cp_14', coords: [35.255, 32.238], title: "Checkpoint 17", arabic: "حاجز 17", district: "Nablus", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "Located on Route 5715 leading from ‘Asirah a-Shamaliyah, Zawata and other villages to Nablus, soldiers randomly frisk pedestrians and search vehicles.", analysis: "", films: [], images: [], seed: true },
   { id: 'cp_15', coords: [35.183, 32.235], title: "Deir Sharaf (Western entrance)", arabic: "دير شرف (المدخل الغربي)", district: "Nablus", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Permanently staffed", filterStaff: "permanent", detail: "After 7 Oct. 2023: The military put up a manned checkpoint at the western entrance to the village, which leads to Route 60.", analysis: "", films: [], images: [], seed: true },
-  { id: 'cp_16', coords: [35.0381, 32.4547], title: "Hermesh checkpoint", arabic: "حاجز حرميش", district: "Jenin", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Permanently staffed", filterStaff: "permanent", detail: "Located on Route 585 at the entrance to the settlement of Hermesh. As of 29 May 2024: The checkpoint has a lookout tower that was previously unstaffed. Closed to Palestinians on October 7 and reopened in March 2024, subject to inspection.", analysis: "", films: [], images: [], seed: true },
+  { id: 'cp_16', coords: [35.12042, 32.427497], title: "Hermesh checkpoint", arabic: "حاجز حرميش", district: "Jenin", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Listed as permanently staffed by B'Tselem; current conditions need checking", filterStaff: "permanent", detail: "B'Tselem describes a checkpoint on Route 585 at the entrance to the settlement of Hermesh. Its record says it reopened to Palestinians in March 2024 subject to inspection, after closing on 7 October 2023. Marker coordinates come from that record and need independent confirmation.", analysis: "", research: { source: "B'Tselem, Hermesh checkpoint record; publication date not stated", url: "https://www.btselem.org/node/216068", date: "As of 29 May 2024; accessed 29 December 2026" }, films: [], images: [], seed: true },
   { id: 'cp_17', coords: [35.069, 31.936], title: "Kafr Ni'ma", arabic: "كفر نعمة", district: "Ramallah and al-Bira", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "After 7 October 2023: The military installed a checkpoint on the way to the village, where random checks are carried out – mostly from 7:00 A.M. to 9:00 A.M., and again in the afternoon from 2:30 P.M. to 4:30 P.M.", analysis: "", films: [], images: [], seed: true },
-  { id: 'cp_18', coords: [35.29, 32.18], title: "Kh. Sarra", arabic: "خربة سارة", district: "Nablus", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Permanently staffed", filterStaff: "permanent", detail: "After 7 Oct. 2023: The military blocked the only entrance to the village with dirt mounds, and since then all 35 residents have been able to move around on foot only. In early October 2025, the military replaced the dirt mounds it had placed at the eastern entrance to the village, which leads to Road 60, with a gate that is open most of the time and installed a staffed checkpoint there, where cars are inspected.", analysis: "", films: [], images: [], seed: true },
+  { id: 'cp_18', coords: [35.30751, 32.056078], title: "Kh. Sarra", arabic: "خربة سارة", district: "Nablus", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Listed as permanently staffed by B'Tselem; current conditions need checking", filterStaff: "permanent", detail: "B'Tselem reports that after 7 October 2023 the military blocked the village entrance with dirt mounds. Its record says that in early October 2025 these were replaced with a gate and a staffed checkpoint where cars were inspected. Marker coordinates come from that record and need independent confirmation.", analysis: "", research: { source: "B'Tselem, Kh. Sarra checkpoint record; publication date not stated", url: "https://www.btselem.org/node/215771", date: "Early October 2025; accessed 29 December 2026" }, films: [], images: [], seed: true },
   { id: 'cp_19', coords: [35.195, 32.022], title: "Rawabi", arabic: "روابي", district: "Ramallah and al-Bira", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "After 7 October 2023: The military installed a checkpoint on the way to the village, where random checks are carried out – mostly from 7:00 A.M. to 9:00 A.M., and again in the afternoon from 2:30 P.M. to 4:30 P.M.", analysis: "", films: [], images: [], seed: true },
   { id: 'cp_20', coords: [35.2594, 32.0372], title: "Sinjil", arabic: "سنجل", district: "Ramallah and al-Bira", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "After 7 October 2023: The military installed a checkpoint on the way to the village, where random checks are carried out – mostly from 7:00 A.M. to 9:00 A.M., and again in the afternoon from 2:30 P.M. to 4:30 P.M.", analysis: "", films: [], images: [], seed: true },
   { id: 'cp_21', coords: [35.279, 31.976], title: "Yabrud - Silwad", arabic: "يبرود - سلواد", district: "Ramallah and al-Bira", type: "Internal Checkpoint (Since 7 Oct. 2023)", filterType: "internal", staffing: "Intermittently staffed", filterStaff: "intermittent", detail: "After 7 October 2023: The military installed a checkpoint on the way to the village, where random checks are carried out – mostly from 7:00 A.M. to 9:00 A.M., and again in the afternoon from 2:30 P.M. to 4:30 P.M.", analysis: "", films: [], images: [], seed: true }
 ];
 
-const historicalCheckpointIds = new Set(['cp_1', 'cp_2', 'cp_4', 'cp_8', 'cp_10', 'cp_11', 'cp_12', 'cp_13', 'cp_14', 'cp_15', 'cp_17', 'cp_18', 'cp_19', 'cp_20', 'cp_21']);
+const historicalCheckpointIds = new Set(['cp_1', 'cp_2', 'cp_4', 'cp_8', 'cp_10', 'cp_11', 'cp_12', 'cp_13', 'cp_14', 'cp_15', 'cp_17', 'cp_19', 'cp_20', 'cp_21']);
 checkpoints.forEach(cp => {
   if (historicalCheckpointIds.has(cp.id)) {
     cp.research = {
@@ -1207,8 +1248,8 @@ checkpoints.forEach(cp => {
 });
 
 let films = [
-  { id: 'film_3', title: "Salt of This Sea", director: "Annemarie Jacir", year: 2008, country: "Palestine", genre: "Narrative feature", notes: "Explores barriers to return and movement. The archive's links to Qalandiya and Rachel/Bethlehem need verification.", checkpointIds: ["cp_1", "cp_3"], seed: true },
-  { id: 'film_4', title: "The Present", director: "Farah Nabulsi", year: 2020, country: "Palestine", genre: "Short film", notes: "A father and daughter encounter checkpoints while shopping for an anniversary gift.", checkpointIds: ["cp_1", "cp_2", "cp_3"], connectionResearch: { cp_3: { verified: true, type: "Filming location for the opening checkpoint sequence", source: "Farah Nabulsi interview, Awards Daily, 13 April 2021", url: "https://www.awardsdaily.com/2021/04/13/farah-nabulsi-interview/", date: "2021 interview; accessed 29 December 2026" } }, seed: true },
+  { id: 'film_3', title: "Salt of This Sea", director: "Annemarie Jacir", year: 2008, country: "Palestine", genre: "Narrative feature", notes: "Explores barriers to return and movement. The archive's links to Qalandiya and Rachel/Bethlehem need checking.", checkpointIds: ["cp_1", "cp_3"], seed: true },
+  { id: 'film_4', title: "The Present", director: "Farah Nabulsi", year: 2020, country: "Palestine", genre: "Short film", notes: "A father and daughter encounter checkpoints while shopping for an anniversary gift.", checkpointIds: ["cp_1", "cp_2", "cp_3"], connectionResearch: { cp_3: { status: "Sourced", type: "Filming location for the opening checkpoint sequence", source: "Farah Nabulsi interview, Awards Daily, 13 April 2021", url: "https://www.awardsdaily.com/2021/04/13/farah-nabulsi-interview/", date: "2021 interview; accessed 29 December 2026" } }, seed: true },
   { id: 'film_5', title: "When I Saw You", director: "Annemarie Jacir", year: 2012, country: "Palestine", genre: "Narrative feature", notes: "Set in a Jordanian refugee camp in 1967; treats Palestine as something across a border.", checkpointIds: [], seed: true },
   { id: 'film_6', title: "3000 Nights", director: "Mai Masri", year: 2015, country: "Palestine", genre: "Narrative feature", notes: "Set entirely within an Israeli prison; examines how imprisonment lands differently on Palestinian women.", checkpointIds: [], seed: true },
   { id: 'film_7', title: "The Teacher", director: "Farah Nabulsi", year: 2023, country: "Palestine", genre: "Narrative feature", notes: "Analysis coming soon.", checkpointIds: [], seed: true },
@@ -1485,7 +1526,6 @@ window.clearCheckpointFilters = function () {
 ══════════════════════════════ */
 function buildList() {
   cpListEl.innerHTML = '';
-  document.getElementById('traceLaunch').hidden = !checkpoints.some(cp => cp.id === 'cp_3');
   checkpoints.forEach(cp => {
     const li = document.createElement('li'); li.className = 'cp-list-item'; li.setAttribute('data-id', cp.id);
     li.setAttribute('data-filter-type', cp.filterType || 'internal'); li.setAttribute('data-filter-staff', cp.filterStaff || 'permanent');
@@ -1571,6 +1611,12 @@ function buildConnectionsView() {
         linkedCheckpointIds.add(cp.id);
         const item = document.createElement('li');
         item.appendChild(detailButton(isAr && cp.arabic ? cp.arabic : cp.title, 'checkpoint', cp.id));
+        const traceButton = document.createElement('button');
+        traceButton.type = 'button';
+        traceButton.className = 'trace-follow-btn';
+        traceButton.textContent = isAr ? 'اتبع هذا الأثر' : 'Follow trace';
+        traceButton.addEventListener('click', () => openArchiveTrace(cp.id, film.id));
+        item.appendChild(traceButton);
         const research = film.connectionResearch?.[cp.id] || {};
         const details = document.createElement('details');
         details.className = 'connection-research';
@@ -1578,9 +1624,9 @@ function buildConnectionsView() {
         details.dataset.checkpointId = cp.id;
         details.open = openResearch.has(JSON.stringify([film.id, cp.id]));
         const summary = document.createElement('summary');
-        summary.textContent = research.verified
-          ? (isAr ? 'تفاصيل الرابط المدعوم بمصدر' : 'Connection details · sourced')
-          : (isAr ? 'تفاصيل الرابط · يحتاج إلى مراجعة' : 'Connection details · needs checking');
+        summary.textContent = (research.status === 'Sourced')
+          ? (isAr ? 'تفاصيل الرابط · مدعوم بمصدر' : 'Connection details · Sourced')
+          : (isAr ? 'تفاصيل الرابط · Needs checking' : 'Connection details · Needs checking');
         details.appendChild(summary);
         [
           [isAr ? 'نوع العلاقة' : 'Relationship type', research.type],
@@ -1779,7 +1825,7 @@ function openCheckpoint(id) {
     : `<div class="cp-panel-carousel" style="display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:rgba(232,245,240,0.35);letter-spacing:0.08em;">No photo yet</div>`;
   detailScroll.innerHTML = photo + `
     <div class="cp-detail-header"><span class="cp-detail-eyebrow">Checkpoint</span><h2 class="cp-detail-title">${cp.title}</h2>${cp.arabic ? `<p class="cp-detail-arabic">${cp.arabic}</p>` : ''}</div>
-    ${cp.id === 'cp_3' ? checkpointTrace() : ''}
+    ${cp.id === 'cp_3' ? checkpointTrace() : archiveTraceForCheckpoint(cp)}
     <div class="cp-detail-row"><span class="cp-detail-row-label">Coordinates</span>${lat}, ${lng}</div>
     <div class="cp-detail-row"><span class="cp-detail-row-label">District</span>${cp.district}</div>
     ${cp.staffing ? `<div class="cp-detail-row"><span class="cp-detail-row-label">Staffing</span>${cp.staffing}</div>` : ''}
@@ -1802,9 +1848,11 @@ function renderCheckpointResearch(cp) {
   section.lang = currentLang;
   section.dir = isAr ? 'rtl' : 'ltr';
   section.replaceChildren();
-  const heading = document.createElement('h3');
-  heading.textContent = isAr ? 'ملاحظات المصدر والتاريخ' : 'Source and date notes';
-  section.appendChild(heading);
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = (isAr ? 'المصدر وتاريخ المعلومة' : 'Source and date notes') +
+    (historicalCheckpointIds.has(cp.id) ? (isAr ? ' · Historical note' : ' · Historical note') : '');
+  details.appendChild(summary);
   [
     [isAr ? 'المصدر' : 'Source', research.source],
     [isAr ? 'تاريخ المعلومة' : 'Information date', research.date]
@@ -1821,8 +1869,49 @@ function renderCheckpointResearch(cp) {
     } else {
       row.appendChild(document.createTextNode(value || (isAr ? 'غير مسجّل بشكل منفصل بعد؛ قد ترد معلومات في التفاصيل أعلاه.' : 'Not recorded separately yet; see details above for any information.')));
     }
-    section.appendChild(row);
+    details.appendChild(row);
   });
+  section.appendChild(details);
+}
+
+function archiveTraceForCheckpoint(cp) {
+  const linkedFilms = films.filter(f => (f.checkpointIds || []).includes(cp.id));
+  if (!linkedFilms.length) return '';
+  const isAr = currentLang === 'ar';
+  const cpName = isAr && cp.arabic ? cp.arabic : cp.title;
+  const filmDetails = linkedFilms.map(film => {
+    const research = film.connectionResearch?.[cp.id] || {};
+    return `
+      <details data-trace-film="${film.id}">
+        <summary>${film.title}</summary>
+        <p>${isAr
+          ? `الأرشيف يربط هذا الفيلم بـ${cpName}.`
+          : `The archive connects ${film.title} with ${cpName}.`}</p>
+        <p>${research.status === 'Sourced'
+          ? (isAr ? 'الحالة: Sourced — مدعوم بمصدر مسجّل.' : 'Status: Sourced')
+          : (isAr ? 'الحالة: Needs checking — يحتاج إلى مزيد من المراجعة والتوثيق.' : 'Status: Needs checking')}</p>
+        ${research.source ? `<p><strong>${isAr ? 'المصدر:' : 'Source:'}</strong> ${research.url ? `<a href="${research.url}" target="_blank" rel="noopener">${research.source}</a>` : research.source}</p>` : ''}
+        ${research.date ? `<p><strong>${isAr ? 'تاريخ المعلومة:' : 'Information date:'}</strong> ${research.date}</p>` : ''}
+      </details>`;
+  }).join('');
+  return `
+    <section class="archive-trace" id="checkpoint-trace" aria-labelledby="trace-heading">
+      <h3 id="trace-heading" tabindex="-1">${isAr ? 'آثار تربط المكان والفيلم' : 'Traces between place and film'}</h3>
+      <p class="archive-trace-intro">${isAr
+        ? 'اتبع الرابط المسجّل في الأرشيف؛ لا يعني مساراً للسفر ولا تصوير مشهد شخصياً.'
+        : 'Follow a relationship recorded in the archive. This is not a travel route or proof that a scene was filmed on site.'}</p>
+      <p class="archive-trace-intro">${isAr
+        ? 'الحالة: Interpretive connection · تحليل تفسيري، وليس شهادة أو سجل تاريخي.'
+        : 'Status: Interpretive connection — an interpretive reading, not testimony or a historical record.'}</p>
+      <div class="trace-graph" aria-label="${isAr ? 'خريطة رابط الأثر' : 'Trace relationship'}">
+        <span class="trace-node checkpoint">${isAr ? 'مكان' : 'Place'}</span>
+        <span class="trace-line"></span>
+        <span class="trace-node film">${isAr ? 'فيلم' : 'Film'}</span>
+        <span class="trace-line"></span>
+        <span class="trace-node reading">${isAr ? 'قراءة' : 'Reading'}</span>
+      </div>
+      ${filmDetails}
+    </section>`;
 }
 
 function checkpointTrace() {
@@ -1830,6 +1919,13 @@ function checkpointTrace() {
     <section class="archive-trace" id="checkpoint-trace" aria-labelledby="trace-heading">
       <h3 id="trace-heading" tabindex="-1" data-en="A trace through the archive" data-ar="أثر عبر الأرشيف">A trace through the archive</h3>
       <p class="archive-trace-intro" data-en="Follow this reading from a checkpoint to a film and an embodied experience. This is not a travel route or a personal testimony." data-ar="تتبّع هذه القراءة من الحاجز إلى الفيلم والتجربة المعاشة عبر الجسد. هذا ليس مسار سفر ولا شهادة شخصية.">Follow this reading from a checkpoint to a film and an embodied experience. This is not a travel route or a personal testimony.</p>
+      <div class="trace-graph" aria-label="Trace relationship">
+        <span class="trace-node checkpoint" data-en="Place" data-ar="مكان">Place</span>
+        <span class="trace-line"></span>
+        <span class="trace-node film" data-en="Film" data-ar="فيلم">Film</span>
+        <span class="trace-line"></span>
+        <span class="trace-node reading" data-en="Reading" data-ar="قراءة">Reading</span>
+      </div>
       <ol>
         <li><details open>
           <summary><span data-en="The checkpoint" data-ar="الحاجز">The checkpoint</span></summary>
@@ -1837,7 +1933,7 @@ function checkpointTrace() {
           <p data-en="B'Tselem documented restrictions here in March 2024. Conditions may have changed; this archive is not a live status report." data-ar="وثّقت بتسيلم قيوداً هنا في آذار ٢٠٢٤. قد تكون الظروف تغيّرت؛ هذا الأرشيف ليس تقريراً آنياً عن وضع الحاجز.">B'Tselem documented restrictions here in March 2024. Conditions may have changed; this archive is not a live status report.</p>
           <a href="https://www.btselem.org/video/20240305_israel_drastically_restricting_movement_in_the_west_bank_since_start_of_the_gaza_war" data-en="Source: B'Tselem, 20 March 2024" data-ar="المصدر: بتسيلم، ٢٠ آذار ٢٠٢٤">Source: B'Tselem, 20 March 2024</a>
         </details></li>
-        <li><details>
+        <li><details data-trace-film="film_4">
           <summary><span data-en="The film" data-ar="الفيلم">The film</span></summary>
           <p data-en="Farah Nabulsi's The Present follows a father and daughter encountering checkpoints while buying an anniversary gift. Nabulsi identifies Checkpoint 300 as the location of the opening checkpoint sequence." data-ar="يتابع فيلم الهدية لفرح نابلسي أباً وابنته يواجهان الحواجز أثناء شراء هدية لذكرى الزواج. تحدّد نابلسي حاجز ٣٠٠ بوصفه موقع مشهد الحاجز الافتتاحي.">Farah Nabulsi's The Present follows a father and daughter encountering checkpoints while buying an anniversary gift. Nabulsi identifies Checkpoint 300 as the location of the opening checkpoint sequence.</p>
           <p data-en="The story is fiction; this connection does not document a personal testimony or current checkpoint conditions." data-ar="القصة متخيّلة؛ ولا يوثّق هذا الرابط شهادة شخصية أو ظروف الحاجز الحالية.">The story is fiction; this connection does not document a personal testimony or current checkpoint conditions.</p>
@@ -1859,9 +1955,8 @@ function checkpointTrace() {
 }
 
 function updateTraceLanguage() {
-  const launch = document.getElementById('traceLaunch');
   const trace = document.getElementById('checkpoint-trace');
-  [launch, trace].filter(Boolean).forEach(el => {
+  [trace].filter(Boolean).forEach(el => {
     el.lang = currentLang;
     el.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
   });
@@ -1869,6 +1964,24 @@ function updateTraceLanguage() {
     el.textContent = el.getAttribute(currentLang === 'ar' ? 'data-ar' : 'data-en');
   });
 }
+
+window.openArchiveTrace = function(checkpointId, filmId) {
+  const checkpoint = checkpoints.find(cp => cp.id === checkpointId);
+  const film = films.find(f => f.id === filmId);
+  if (!checkpoint || !film) {
+    showToast(currentLang === 'ar' ? 'هذا الأثر غير متاح حالياً.' : 'This trace is currently unavailable.', 'error');
+    return;
+  }
+  openCheckpoint(checkpointId);
+  requestAnimationFrame(() => {
+    const trace = document.getElementById('checkpoint-trace');
+    const filmDetail = trace?.querySelector(`[data-trace-film="${filmId}"]`);
+    if (filmDetail) filmDetail.open = true;
+    const heading = document.getElementById('trace-heading');
+    (heading || trace)?.focus?.({ preventScroll: true });
+    (heading || trace)?.scrollIntoView({ block: 'start' });
+  });
+};
 
 window.openCheckpointTrace = function() {
   if (!checkpoints.some(cp => cp.id === 'cp_3')) {
@@ -1882,9 +1995,16 @@ window.openCheckpointTrace = function() {
 };
 
 function openTraceFromLocation() {
-  if (location.hash !== '#checkpoint-300-trace') return;
-  document.getElementById('infoModule').classList.add('hidden');
-  window.openCheckpointTrace();
+  if (location.hash === '#connections') {
+    document.getElementById('infoModule').classList.add('hidden');
+    openPanel();
+    switchPanelTab('connections');
+    return;
+  }
+  if (location.hash === '#checkpoint-300-trace') {
+    document.getElementById('infoModule').classList.add('hidden');
+    window.openCheckpointTrace();
+  }
 }
 window.addEventListener('hashchange', openTraceFromLocation);
 
@@ -1909,7 +2029,7 @@ function openFilmDetail(id) {
     <div class="cp-detail-row"><span class="cp-detail-row-label">Genre</span>${f.genre || '-'}</div>
     <div class="cp-detail-row"><span class="cp-detail-row-label">Country</span>${f.country || '-'}</div>
     <div class="cp-detail-row"><span class="cp-detail-row-label">Synopsis</span>${f.notes}</div>
-    ${linkedCps.length ? `<div class="cp-detail-films"><span class="cp-detail-row-label">Checkpoints</span>${linkedCps.map(c => `<span class="cp-film-tag" style="cursor:pointer" onclick="openCheckpoint('${c.id}')">${c.title}</span>`).join('')}</div>` : ''}
+    ${linkedCps.length ? `<div class="cp-detail-films"><span class="cp-detail-row-label">Checkpoints</span>${linkedCps.map(c => `<span class="cp-film-tag" style="cursor:pointer" onclick="openArchiveTrace('${c.id}','${f.id}')">${c.title} · trace</span>`).join('')}</div>` : ''}
     ${filmPage ? `<a class="film-page-link" href="${filmPage}">Full film page · صفحة الفيلم</a>` : ''}
     ${isAdmin ? `<div class="cp-detail-admin-row"><button class="cp-detail-edit-btn" onclick="editFilm('${f.id}')">Edit</button><button class="cp-detail-delete-btn" onclick="deleteFilm('${f.id}')">Delete</button></div>` : ''}
   `;
@@ -2156,12 +2276,25 @@ function setAdminUI() {
   const displayStyle = isAdmin ? '' : 'none';
   document.getElementById('addFilmBtn').style.display = displayStyle;
   document.getElementById('addCheckpointBtn').style.display = displayStyle;
-  document.getElementById('adminLockBtn').textContent = isAdmin ? 'Log out' : 'Admin';
-  document.getElementById('adminLockBtn').setAttribute('aria-label', isAdmin ? 'Log out of admin mode' : 'Open admin login');
+  document.getElementById('adminLockBtn').style.display = '';
+  document.getElementById('adminLockBtn').textContent = isAdmin ? 'Log out of editor mode' : 'Editor login';
+  document.getElementById('adminLockBtn').setAttribute('aria-label', isAdmin ? 'Log out of editor mode' : 'Open editor login');
   document.getElementById('tabSubmissions').style.display = isAdmin ? '' : 'none';
   if (!isAdmin && activePanelTab === 'submissions') switchPanelTab('checkpoints');
   renderSubmissions();
 }
+
+setAdminUI();
+
+try {
+  if (localStorage.getItem('ccc-first-visit-dismissed') === 'true') {
+    document.getElementById('firstVisitGuide')?.remove();
+  }
+} catch (e) {}
+document.getElementById('dismissFirstVisitGuide')?.addEventListener('click', () => {
+  document.getElementById('firstVisitGuide')?.remove();
+  try { localStorage.setItem('ccc-first-visit-dismissed', 'true'); } catch (e) {}
+});
 
 /* ══ SEARCH & TEXT AUTOCOMPLETE ══ */
 const searchInput = document.getElementById('searchInput'), resultsList = document.getElementById('searchResults');
@@ -2222,6 +2355,9 @@ document.addEventListener('click', (e) => {
 function setupLanguageToggle() {
   function applyMapLanguage(lang) {
     currentLang = lang;
+    document.getElementById('translateBtn').textContent = lang === 'ar'
+      ? 'Arabic — partial / English'
+      : 'English / Arabic — partial';
     document.querySelectorAll('[data-en]').forEach(el => {
       el.textContent = currentLang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
     });
